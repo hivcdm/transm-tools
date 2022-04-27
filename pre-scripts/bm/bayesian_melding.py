@@ -11,7 +11,7 @@
 # Same parameter names exist in the .XML template file with a prefix of "@", and the script replace them with the values
 # randomly drawn by the script.
 #
-# Example of executing the script:
+# Example of executing the script
 #
 # python3 bayesian_melding.py -r example -o FIRST_100 -n 20 -m 5
 #
