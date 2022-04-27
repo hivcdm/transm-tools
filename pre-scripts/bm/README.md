@@ -27,6 +27,6 @@ Other flags:
 ## Example
 In the following example, the template XML file is named `example.xml` and the parameter file is named `example.bm`. The script will pull values from the ranges in the parameter file to create 200 batches and 5 input files each (total of 1000 files) in one folder named `MIA_1K`.
 
-    python3 beysian_melding.py -r example -o MIA_1K -n 200 -m 5
+    python3 bayesian_melding.py -r example -o MIA_1K -n 200 -m 5
 
 NOTE: Code is tested with python `3.9.2` on both OSX and Linux. Depends on the machine `python3` should be used instead of `python` in the example above.
