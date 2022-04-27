@@ -1,4 +1,4 @@
-# beysian-melding
+# bayesian_melding.py
 
 It's a pre-processing script generating a set of batches each contains numbers of hiv-CDM input files. The script draws random samples from a list of uncertain input parameters (a.k.a BM parametes). The ranges and the distribution (could also be an equation) of each parameter is defined in an input `.bm` file to fill in the parameters of the same name (starts with @) in the template `.XML` file of the same name. The script also creates `BM_list.csv` containging the summary of all files created and their drawn values for each BM parameters.
 ![alt text for screen readers](B-Melder.png)
