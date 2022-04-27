@@ -33,3 +33,14 @@ submits 2000 runs with batch IDs from 0 to 1999.
 
 ## grab_passed_runs.py
 This script grabs all the runs passed the behavioral checks
+
+Example:
+
+    python3 grab_passed_runs.py -g <template_name> -i <path_to_runs> -o <path_to_results> -f <directory_to_save_results>
+    
+## find_failed_ids.py
+This script finds all the job IDs that were failed during submission by the scheduler. The output can be used to resubmit the jobs using the same `transm_array.sbatch` script.
+
+Example:
+
+    sbatch -array=34,57,78,86 transm_array.sbatch MIA_1K MIAMI_test0_
