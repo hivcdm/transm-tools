@@ -80,6 +80,10 @@ if __name__ == '__main__':
     new_diag_table_2018 = []
     new_diag_table_2019 = []
 
+    # Grab Passed ids
+    passed_ids = pd.read_csv("PassedIDs_list.csv")
+    passed_id_list = passed_ids["passed_id"].tolist()
+
     for root, dirs, files in os.walk(arg_path_to_batch):
         for file in files:
 
@@ -88,213 +92,217 @@ if __name__ == '__main__':
                 # Hopefully for ART is the same !!!
                 run_id = extracting_id_from_file(generic, file, "-Population")
 
-                population_file_name_with_path = os.path.join(root, file)
+                if run_id in passed_id_list:
 
-                print('Extracting data from Population file:', population_file_name_with_path)
-                curr_pop_dataframe = pd.read_csv(population_file_name_with_path, delimiter='\t', skiprows=2)
+                    population_file_name_with_path = os.path.join(root, file)
 
-                population_male = curr_pop_dataframe[curr_pop_dataframe.columns[11]]  # Male
-                population_female = curr_pop_dataframe[curr_pop_dataframe.columns[12]]  # Female
+                    print('Extracting data from Population file:', population_file_name_with_path)
+                    curr_pop_dataframe = pd.read_csv(population_file_name_with_path, delimiter='\t', skiprows=2)
 
-                population_msw = curr_pop_dataframe[curr_pop_dataframe.columns[13]]  # MSW
-                population_msmw = curr_pop_dataframe[curr_pop_dataframe.columns[14]]  # MSMW
-                population_msm = curr_pop_dataframe[curr_pop_dataframe.columns[15]]  # MSM
+                    population_male = curr_pop_dataframe[curr_pop_dataframe.columns[11]]  # Male
+                    population_female = curr_pop_dataframe[curr_pop_dataframe.columns[12]]  # Female
 
-                population_black = curr_pop_dataframe[curr_pop_dataframe.columns[16]]  # Black
-                population_hispanic = curr_pop_dataframe[curr_pop_dataframe.columns[19]]  # Hispanic
-                population_white = curr_pop_dataframe[curr_pop_dataframe.columns[18]]  # White
-                population_other = curr_pop_dataframe[curr_pop_dataframe.columns[20]]  # Other
+                    population_msw = curr_pop_dataframe[curr_pop_dataframe.columns[13]]  # MSW
+                    population_msmw = curr_pop_dataframe[curr_pop_dataframe.columns[14]]  # MSMW
+                    population_msm = curr_pop_dataframe[curr_pop_dataframe.columns[15]]  # MSM
 
-                number_of_years_after = int((len(curr_pop_dataframe) - arg_month) / 12)
-                year = arg_year
-                for i in range(0, number_of_years_after):
-                    december_of_i_year = arg_month + (i + 1) * 12 - 4
-                    male_pop_on_december = np.array(population_male[december_of_i_year]).astype(int)
-                    female_pop_on_december = np.array(population_female[december_of_i_year]).astype(int)
-                    black_pop_on_december = np.array(population_black[december_of_i_year]).astype(int)
-                    hispanic_pop_on_december = np.array(population_hispanic[december_of_i_year]).astype(int)
-                    white_pop_on_december = np.array(population_white[december_of_i_year]).astype(int)
-                    year = year + 1
+                    population_black = curr_pop_dataframe[curr_pop_dataframe.columns[16]]  # Black
+                    population_hispanic = curr_pop_dataframe[curr_pop_dataframe.columns[19]]  # Hispanic
+                    population_white = curr_pop_dataframe[curr_pop_dataframe.columns[18]]  # White
+                    population_other = curr_pop_dataframe[curr_pop_dataframe.columns[20]]  # Other
 
-                    # If it's year 2014 record it!
-                    if year == 2014:
-                        # Creating a table of all populations
-                        pop_table_2014.append([run_id, male_pop_on_december, female_pop_on_december,
-                                               black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
-                        # Writing them into a file
-                        f_pop2014.write(str(run_id) + "\t"
-                                        + str(male_pop_on_december) + "\t"
-                                        + str(female_pop_on_december) + "\t"
-                                        + str(black_pop_on_december) + "\t"
-                                        + str(hispanic_pop_on_december) + "\t"
-                                        + str(white_pop_on_december) + "\n")
+                    number_of_years_after = int((len(curr_pop_dataframe) - arg_month) / 12)
+                    year = arg_year
+                    for i in range(0, number_of_years_after):
+                        december_of_i_year = arg_month + (i + 1) * 12 - 4
+                        male_pop_on_december = np.array(population_male[december_of_i_year]).astype(int)
+                        female_pop_on_december = np.array(population_female[december_of_i_year]).astype(int)
+                        black_pop_on_december = np.array(population_black[december_of_i_year]).astype(int)
+                        hispanic_pop_on_december = np.array(population_hispanic[december_of_i_year]).astype(int)
+                        white_pop_on_december = np.array(population_white[december_of_i_year]).astype(int)
+                        year = year + 1
 
-                    if year == 2015:
-                        # Creating a table of all populations
-                        pop_table_2015.append([run_id, male_pop_on_december, female_pop_on_december,
-                                               black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
-                        # Writing them into a file
-                        f_pop2015.write(str(run_id) + "\t"
-                                        + str(male_pop_on_december) + "\t"
-                                        + str(female_pop_on_december) + "\t"
-                                        + str(black_pop_on_december) + "\t"
-                                        + str(hispanic_pop_on_december) + "\t"
-                                        + str(white_pop_on_december) + "\n")
-                    if year == 2016:
-                        # Creating a table of all populations
-                        pop_table_2016.append([run_id, male_pop_on_december, female_pop_on_december,
-                                               black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
-                        # Writing them into a file
-                        f_pop2016.write(str(run_id) + "\t"
-                                        + str(male_pop_on_december) + "\t"
-                                        + str(female_pop_on_december) + "\t"
-                                        + str(black_pop_on_december) + "\t"
-                                        + str(hispanic_pop_on_december) + "\t"
-                                        + str(white_pop_on_december) + "\n")
+                        # If it's year 2014 record it!
+                        if year == 2014:
+                            # Creating a table of all populations
+                            pop_table_2014.append([run_id, male_pop_on_december, female_pop_on_december,
+                                                   black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
+                            # Writing them into a file
+                            f_pop2014.write(str(run_id) + "\t"
+                                            + str(male_pop_on_december) + "\t"
+                                            + str(female_pop_on_december) + "\t"
+                                            + str(black_pop_on_december) + "\t"
+                                            + str(hispanic_pop_on_december) + "\t"
+                                            + str(white_pop_on_december) + "\n")
 
-                    if year == 2017:
-                        # Creating a table of all populations
-                        pop_table_2017.append([run_id, male_pop_on_december, female_pop_on_december,
-                                               black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
-                        # Writing them into a file
-                        f_pop2017.write(str(run_id) + "\t"
-                                        + str(male_pop_on_december) + "\t"
-                                        + str(female_pop_on_december) + "\t"
-                                        + str(black_pop_on_december) + "\t"
-                                        + str(hispanic_pop_on_december) + "\t"
-                                        + str(white_pop_on_december) + "\n")
+                        if year == 2015:
+                            # Creating a table of all populations
+                            pop_table_2015.append([run_id, male_pop_on_december, female_pop_on_december,
+                                                   black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
+                            # Writing them into a file
+                            f_pop2015.write(str(run_id) + "\t"
+                                            + str(male_pop_on_december) + "\t"
+                                            + str(female_pop_on_december) + "\t"
+                                            + str(black_pop_on_december) + "\t"
+                                            + str(hispanic_pop_on_december) + "\t"
+                                            + str(white_pop_on_december) + "\n")
+                        if year == 2016:
+                            # Creating a table of all populations
+                            pop_table_2016.append([run_id, male_pop_on_december, female_pop_on_december,
+                                                   black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
+                            # Writing them into a file
+                            f_pop2016.write(str(run_id) + "\t"
+                                            + str(male_pop_on_december) + "\t"
+                                            + str(female_pop_on_december) + "\t"
+                                            + str(black_pop_on_december) + "\t"
+                                            + str(hispanic_pop_on_december) + "\t"
+                                            + str(white_pop_on_december) + "\n")
 
-                    if year == 2018:
-                        # Creating a table of all populations
-                        pop_table_2018.append([run_id, male_pop_on_december, female_pop_on_december,
-                                               black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
-                        # Writing them into a file
-                        f_pop2018.write(str(run_id) + "\t"
-                                        + str(male_pop_on_december) + "\t"
-                                        + str(female_pop_on_december) + "\t"
-                                        + str(black_pop_on_december) + "\t"
-                                        + str(hispanic_pop_on_december) + "\t"
-                                        + str(white_pop_on_december) + "\n")
+                        if year == 2017:
+                            # Creating a table of all populations
+                            pop_table_2017.append([run_id, male_pop_on_december, female_pop_on_december,
+                                                   black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
+                            # Writing them into a file
+                            f_pop2017.write(str(run_id) + "\t"
+                                            + str(male_pop_on_december) + "\t"
+                                            + str(female_pop_on_december) + "\t"
+                                            + str(black_pop_on_december) + "\t"
+                                            + str(hispanic_pop_on_december) + "\t"
+                                            + str(white_pop_on_december) + "\n")
 
-                    if year == 2019:
-                        # Creating a table of all populations
-                        pop_table_2019.append([run_id, male_pop_on_december, female_pop_on_december,
-                                               black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
-                        # Writing them into a file
-                        f_pop2019.write(str(run_id) + "\t"
-                                        + str(male_pop_on_december) + "\t"
-                                        + str(female_pop_on_december) + "\t"
-                                        + str(black_pop_on_december) + "\t"
-                                        + str(hispanic_pop_on_december) + "\t"
-                                        + str(white_pop_on_december) + "\n")
+                        if year == 2018:
+                            # Creating a table of all populations
+                            pop_table_2018.append([run_id, male_pop_on_december, female_pop_on_december,
+                                                   black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
+                            # Writing them into a file
+                            f_pop2018.write(str(run_id) + "\t"
+                                            + str(male_pop_on_december) + "\t"
+                                            + str(female_pop_on_december) + "\t"
+                                            + str(black_pop_on_december) + "\t"
+                                            + str(hispanic_pop_on_december) + "\t"
+                                            + str(white_pop_on_december) + "\n")
+
+                        if year == 2019:
+                            # Creating a table of all populations
+                            pop_table_2019.append([run_id, male_pop_on_december, female_pop_on_december,
+                                                   black_pop_on_december, hispanic_pop_on_december, white_pop_on_december])
+                            # Writing them into a file
+                            f_pop2019.write(str(run_id) + "\t"
+                                            + str(male_pop_on_december) + "\t"
+                                            + str(female_pop_on_december) + "\t"
+                                            + str(black_pop_on_december) + "\t"
+                                            + str(hispanic_pop_on_december) + "\t"
+                                            + str(white_pop_on_december) + "\n")
 
             # This condition makes sure it only takes ARTRollout excel files
             if file.endswith('.xls') and file.__contains__("ARTRollout"):
 
                 run_id = extracting_id_from_file(generic, file, "-ARTRollout")
 
-                art_file_name_with_path = os.path.join(root, file)
+                if run_id in passed_id_list:
 
-                print('Extracting data from ARTRollout file:', art_file_name_with_path)
-                curr_art_dataframe = pd.read_csv(art_file_name_with_path, delimiter='\t', skiprows=3)
+                    art_file_name_with_path = os.path.join(root, file)
 
-                new_diagnosis_male = curr_art_dataframe[curr_art_dataframe.columns[39]]  # Male
-                new_diagnosis_female = curr_art_dataframe[curr_art_dataframe.columns[40]]  # Female
+                    print('Extracting data from ARTRollout file:', art_file_name_with_path)
+                    curr_art_dataframe = pd.read_csv(art_file_name_with_path, delimiter='\t', skiprows=3)
 
-                new_diagnosis_msw = curr_art_dataframe[curr_art_dataframe.columns[41]]  # MSW
-                new_diagnosis_msmw = curr_art_dataframe[curr_art_dataframe.columns[42]]  # MSMW
-                new_diagnosis_msm = curr_art_dataframe[curr_art_dataframe.columns[43]]  # MSM
+                    new_diagnosis_male = curr_art_dataframe[curr_art_dataframe.columns[39]]  # Male
+                    new_diagnosis_female = curr_art_dataframe[curr_art_dataframe.columns[40]]  # Female
 
-                new_diagnosis_black = curr_art_dataframe[curr_art_dataframe.columns[44]]  # Black
-                new_diagnosis_hispanic = curr_art_dataframe[curr_art_dataframe.columns[47]]  # Hispanic
-                new_diagnosis_white = curr_art_dataframe[curr_art_dataframe.columns[46]]  # White
-                new_diagnosis_other = curr_art_dataframe[curr_art_dataframe.columns[48]]  # Other
+                    new_diagnosis_msw = curr_art_dataframe[curr_art_dataframe.columns[41]]  # MSW
+                    new_diagnosis_msmw = curr_art_dataframe[curr_art_dataframe.columns[42]]  # MSMW
+                    new_diagnosis_msm = curr_art_dataframe[curr_art_dataframe.columns[43]]  # MSM
 
-                number_of_years_after = int((len(curr_art_dataframe) - arg_month) / 12)
-                year = arg_year
-                for i in range(0, number_of_years_after):
-                    january_of_i_year = arg_month + i * 12 - 4
-                    december_of_i_year = arg_month + (i + 1) * 12 - 4
-                    sum_male = np.array(new_diagnosis_male[january_of_i_year:december_of_i_year]).astype(int).sum()
-                    sum_female = np.array(new_diagnosis_female[january_of_i_year:december_of_i_year]).astype(int).sum()
-                    sum_black = np.array(new_diagnosis_black[january_of_i_year:december_of_i_year]).astype(int).sum()
-                    sum_hispanic = np.array(new_diagnosis_hispanic[january_of_i_year:december_of_i_year]).astype(
-                        int).sum()
-                    sum_white = np.array(new_diagnosis_white[january_of_i_year:december_of_i_year]).astype(int).sum()
-                    year = year + 1
+                    new_diagnosis_black = curr_art_dataframe[curr_art_dataframe.columns[44]]  # Black
+                    new_diagnosis_hispanic = curr_art_dataframe[curr_art_dataframe.columns[47]]  # Hispanic
+                    new_diagnosis_white = curr_art_dataframe[curr_art_dataframe.columns[46]]  # White
+                    new_diagnosis_other = curr_art_dataframe[curr_art_dataframe.columns[48]]  # Other
 
-                    # If it's year 2014 record it!
-                    if year == 2014:
-                        # Creating a table of all populations
-                        new_diag_table_2014.append([run_id, sum_male, sum_female,
-                                                    sum_black, sum_hispanic, sum_white])
-                        # Writing them into a file
-                        f_diag2014.write(str(run_id) + "\t"
-                                         + str(sum_male) + "\t"
-                                         + str(sum_female) + "\t"
-                                         + str(sum_black) + "\t"
-                                         + str(sum_hispanic) + "\t"
-                                         + str(sum_white) + "\n")
+                    number_of_years_after = int((len(curr_art_dataframe) - arg_month) / 12)
+                    year = arg_year
+                    for i in range(0, number_of_years_after):
+                        january_of_i_year = arg_month + i * 12 - 4
+                        december_of_i_year = arg_month + (i + 1) * 12 - 4
+                        sum_male = np.array(new_diagnosis_male[january_of_i_year:december_of_i_year]).astype(int).sum()
+                        sum_female = np.array(new_diagnosis_female[january_of_i_year:december_of_i_year]).astype(int).sum()
+                        sum_black = np.array(new_diagnosis_black[january_of_i_year:december_of_i_year]).astype(int).sum()
+                        sum_hispanic = np.array(new_diagnosis_hispanic[january_of_i_year:december_of_i_year]).astype(
+                            int).sum()
+                        sum_white = np.array(new_diagnosis_white[january_of_i_year:december_of_i_year]).astype(int).sum()
+                        year = year + 1
 
-                    if year == 2015:
-                        # Creating a table of all populations
-                        new_diag_table_2015.append([run_id, sum_male, sum_female,
-                                                    sum_black, sum_hispanic, sum_white])
-                        # Writing them into a file
-                        f_diag2015.write(str(run_id) + "\t"
-                                         + str(sum_male) + "\t"
-                                         + str(sum_female) + "\t"
-                                         + str(sum_black) + "\t"
-                                         + str(sum_hispanic) + "\t"
-                                         + str(sum_white) + "\n")
+                        # If it's year 2014 record it!
+                        if year == 2014:
+                            # Creating a table of all populations
+                            new_diag_table_2014.append([run_id, sum_male, sum_female,
+                                                        sum_black, sum_hispanic, sum_white])
+                            # Writing them into a file
+                            f_diag2014.write(str(run_id) + "\t"
+                                             + str(sum_male) + "\t"
+                                             + str(sum_female) + "\t"
+                                             + str(sum_black) + "\t"
+                                             + str(sum_hispanic) + "\t"
+                                             + str(sum_white) + "\n")
 
-                    if year == 2016:
-                        # Creating a table of all populations
-                        new_diag_table_2016.append([run_id, sum_male, sum_female,
-                                                    sum_black, sum_hispanic, sum_white])
-                        # Writing them into a file
-                        f_diag2016.write(str(run_id) + "\t"
-                                         + str(sum_male) + "\t"
-                                         + str(sum_female) + "\t"
-                                         + str(sum_black) + "\t"
-                                         + str(sum_hispanic) + "\t"
-                                         + str(sum_white) + "\n")
+                        if year == 2015:
+                            # Creating a table of all populations
+                            new_diag_table_2015.append([run_id, sum_male, sum_female,
+                                                        sum_black, sum_hispanic, sum_white])
+                            # Writing them into a file
+                            f_diag2015.write(str(run_id) + "\t"
+                                             + str(sum_male) + "\t"
+                                             + str(sum_female) + "\t"
+                                             + str(sum_black) + "\t"
+                                             + str(sum_hispanic) + "\t"
+                                             + str(sum_white) + "\n")
 
-                    if year == 2017:
-                        # Creating a table of all populations
-                        new_diag_table_2017.append([run_id, sum_male, sum_female,
-                                                    sum_black, sum_hispanic, sum_white])
-                        # Writing them into a file
-                        f_diag2017.write(str(run_id) + "\t"
-                                         + str(sum_male) + "\t"
-                                         + str(sum_female) + "\t"
-                                         + str(sum_black) + "\t"
-                                         + str(sum_hispanic) + "\t"
-                                         + str(sum_white) + "\n")
+                        if year == 2016:
+                            # Creating a table of all populations
+                            new_diag_table_2016.append([run_id, sum_male, sum_female,
+                                                        sum_black, sum_hispanic, sum_white])
+                            # Writing them into a file
+                            f_diag2016.write(str(run_id) + "\t"
+                                             + str(sum_male) + "\t"
+                                             + str(sum_female) + "\t"
+                                             + str(sum_black) + "\t"
+                                             + str(sum_hispanic) + "\t"
+                                             + str(sum_white) + "\n")
 
-                    if year == 2018:
-                        # Creating a table of all populations
-                        new_diag_table_2018.append([run_id, sum_male, sum_female,
-                                                    sum_black, sum_hispanic, sum_white])
-                        # Writing them into a file
-                        f_diag2018.write(str(run_id) + "\t"
-                                         + str(sum_male) + "\t"
-                                         + str(sum_female) + "\t"
-                                         + str(sum_black) + "\t"
-                                         + str(sum_hispanic) + "\t"
-                                         + str(sum_white) + "\n")
+                        if year == 2017:
+                            # Creating a table of all populations
+                            new_diag_table_2017.append([run_id, sum_male, sum_female,
+                                                        sum_black, sum_hispanic, sum_white])
+                            # Writing them into a file
+                            f_diag2017.write(str(run_id) + "\t"
+                                             + str(sum_male) + "\t"
+                                             + str(sum_female) + "\t"
+                                             + str(sum_black) + "\t"
+                                             + str(sum_hispanic) + "\t"
+                                             + str(sum_white) + "\n")
 
-                    if year == 2019:
-                        # Creating a table of all populations
-                        new_diag_table_2019.append([run_id, sum_male, sum_female,
-                                                    sum_black, sum_hispanic, sum_white])
-                        # Writing them into a file
-                        f_diag2019.write(str(run_id) + "\t"
-                                         + str(sum_male) + "\t"
-                                         + str(sum_female) + "\t"
-                                         + str(sum_black) + "\t"
-                                         + str(sum_hispanic) + "\t"
-                                         + str(sum_white) + "\n")
+                        if year == 2018:
+                            # Creating a table of all populations
+                            new_diag_table_2018.append([run_id, sum_male, sum_female,
+                                                        sum_black, sum_hispanic, sum_white])
+                            # Writing them into a file
+                            f_diag2018.write(str(run_id) + "\t"
+                                             + str(sum_male) + "\t"
+                                             + str(sum_female) + "\t"
+                                             + str(sum_black) + "\t"
+                                             + str(sum_hispanic) + "\t"
+                                             + str(sum_white) + "\n")
+
+                        if year == 2019:
+                            # Creating a table of all populations
+                            new_diag_table_2019.append([run_id, sum_male, sum_female,
+                                                        sum_black, sum_hispanic, sum_white])
+                            # Writing them into a file
+                            f_diag2019.write(str(run_id) + "\t"
+                                             + str(sum_male) + "\t"
+                                             + str(sum_female) + "\t"
+                                             + str(sum_black) + "\t"
+                                             + str(sum_hispanic) + "\t"
+                                             + str(sum_white) + "\n")
 
     # Calculating HIV rates
     f_hiv_rate2014 = open("HIV_rate_2014.txt", 'w')
