@@ -17,8 +17,6 @@ def extracting_id_from_file(generic, filename, file_ends_with):
     return int(removed_end.replace(generic, ''))
 
 
-generic = "MIAMI_test0_"
-
 # MIAMI-DADE HIV rate per 100K data
 # [Male, Female, Black, Hispanic, White]
 hiv_rate_2014_targets = [77.8, 14.4, 89.3, 38.2, 31.5]
@@ -33,15 +31,19 @@ if __name__ == '__main__':
     # Command arguments:
     # Variables have "arg_" prefix showing the values are taken from the command line arguments:
     #
-    # ~$: python3 RUN-Weighter.py <arg_year> <arg_month> <arg_path_to_batch>
+    # ~$: python3 RUN-Weighter.py <arg_year> <arg_month> <arg_path_to_batch> <arg_generic_filename>
     #
     #   first: arg_year) is the year and the (e.g. 1990)
     #   second: arg_month) is the time step that corresponds to that year (e.g. 600)
     #   third: arg_path_to_batch) is path to the batch results giving the current path (e.g results/)
-    # Default arguments if nothing entered
+    #   fourth: arg_generic_filename) is a string to input the generic filenames
     arg_year = int(sys.argv[1])
     arg_month = int(sys.argv[2])
     arg_path_to_batch = sys.argv[3]
+    arg_generic = sys.argv[4]
+
+    # getting the generic filename
+    generic = arg_generic
 
     # Creating population datasets
     f_pop2014 = open("HIV_pop_2014.txt", 'w')
