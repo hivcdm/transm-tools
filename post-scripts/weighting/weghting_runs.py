@@ -141,13 +141,6 @@ if __name__ == '__main__':
                                                   + str(black_pop_on_december) + "\t"
                                                   + str(hispanic_pop_on_december) + "\t"
                                                   + str(white_pop_on_december) + "\n")
-                    f_pop2014.close()
-                    f_pop2015.close()
-                    f_pop2016.close()
-                    f_pop2017.close()
-                    f_pop2018.close()
-                    f_pop2019.close()
-                    f_pop2020.close()
 
             # This condition makes sure it only takes ARTRollout excel files
             if file.endswith('.xls') and file.__contains__("ARTRollout"):
@@ -198,13 +191,24 @@ if __name__ == '__main__':
                                              + str(sum_black) + "\t"
                                              + str(sum_hispanic) + "\t"
                                              + str(sum_white) + "\n")
-                    f_diag2014.close()
-                    f_diag2015.close()
-                    f_diag2016.close()
-                    f_diag2017.close()
-                    f_diag2018.close()
-                    f_diag2019.close()
-                    f_diag2020.close()
+
+    # Closing al the population data files!
+    f_pop2014.close()
+    f_pop2015.close()
+    f_pop2016.close()
+    f_pop2017.close()
+    f_pop2018.close()
+    f_pop2019.close()
+    f_pop2020.close()
+
+    # Closing al the new diagnosis data files!
+    f_diag2014.close()
+    f_diag2015.close()
+    f_diag2016.close()
+    f_diag2017.close()
+    f_diag2018.close()
+    f_diag2019.close()
+    f_diag2020.close()
 
     # Calculating HIV rates
     f_hiv_rate2014 = open("HIV_rate_2014.txt", 'w')
