@@ -349,14 +349,15 @@ if __name__ == '__main__':
         plt.plot([2014,2015,2016,2017,2018,2019,2020], [hiv_rate_2014_targets[index-1], hiv_rate_2015_targets[index-1],
                                          hiv_rate_2016_targets[index-1], hiv_rate_2017_targets[index-1],
                                          hiv_rate_2018_targets[index-1], hiv_rate_2019_targets[index-1],
-                                         hiv_rate_2020_targets[index-1]], color=color)
+                                         hiv_rate_2020_targets[index-1]], color=color, marker='o', linewidth=5,
+                 markersize=8, markerfacecolor="yellow", markeredgewidth=2)
 
         plt.savefig(demographic+'.png')
         plt.close()
 
 
     plotting(hiv_rate_males, 'males', 'blue')
-    plotting(hiv_rate_females, 'females', 'red')
+    plotting(hiv_rate_females, 'females', 'coral')
     plotting(hiv_rate_blacks, 'blacks', 'green')
     plotting(hiv_rate_hispanics, 'hispanics', 'purple')
     plotting(hiv_rate_whites, 'whites', 'orange')
