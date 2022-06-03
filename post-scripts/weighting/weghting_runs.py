@@ -27,6 +27,12 @@ hiv_rate_2018_targets = [72.7, 13.9, 77.3, 36.7, 34.5]
 hiv_rate_2019_targets = [69.8, 14.3, 70.1, 38.7, 24.8]
 hiv_rate_2020_targets = [49.7, 8.2, 46.8, 26.3, 20.0]
 
+index_whites = 5
+index_hispanics = 4
+index_blacks = 3
+index_females = 2
+index_males = 1
+
 if __name__ == '__main__':
     # Command arguments:
     # Variables have "arg_" prefix showing the values are taken from the command line arguments:
@@ -277,11 +283,7 @@ if __name__ == '__main__':
 
     run_ids = list(set(run_ids))
     for i in range(0, len(run_ids)):
-        index_whites = 5
-        index_hispanics = 4
-        index_blacks = 3
-        index_females = 2
-        index_males = 1
+
         for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
                     hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0]):
@@ -330,6 +332,31 @@ if __name__ == '__main__':
         if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
                 hiv_rate_whites[i][0] == run_ids[i]):
             f_hiv_rate_weight.write(str(run_ids[i]) + "\t" +
-                                    str((1.0/6) * (hiv_rate_males[i][8] + hiv_rate_females[i][8] +
+                                    str((1.0/5) * (hiv_rate_males[i][8] + hiv_rate_females[i][8] +
                                                hiv_rate_blacks[i][8] + hiv_rate_hispanics[i][8] + hiv_rate_whites[i][
                                                    8])) + "\n")
+
+
+    def plotting(hiv_rate, demographic, color):
+
+        index = eval('index_'+demographic)
+        plt.xlabel('Year')
+        plt.ylabel('HIV+ Rate (per 10K)')
+        plt.xlim([2013,2021])
+        plt.ylim([0,100])
+        for i in range(0, len(run_ids)):
+            plt.plot([2014,2015,2016,2017,2018,2019,2020], eval('hiv_rate_'+str(demographic))[i][1:8], color=color, alpha=0.1)
+        plt.plot([2014,2015,2016,2017,2018,2019,2020], [hiv_rate_2014_targets[index-1], hiv_rate_2015_targets[index-1],
+                                         hiv_rate_2016_targets[index-1], hiv_rate_2017_targets[index-1],
+                                         hiv_rate_2018_targets[index-1], hiv_rate_2019_targets[index-1],
+                                         hiv_rate_2020_targets[index-1]], color=color)
+
+        plt.savefig(demographic+'.png')
+        plt.close()
+
+
+    plotting(hiv_rate_males, 'males', 'blue')
+    plotting(hiv_rate_females, 'females', 'red')
+    plotting(hiv_rate_blacks, 'blacks', 'green')
+    plotting(hiv_rate_hispanics, 'hispanics', 'purple')
+    plotting(hiv_rate_whites, 'whites', 'orange')
