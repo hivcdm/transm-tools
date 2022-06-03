@@ -284,7 +284,7 @@ if __name__ == '__main__':
         for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
 
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
-                    hiv_rate_2018[i][0] == hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == run_ids[i]):
+                    hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == run_ids[i]):
                 index_demographic = eval('index_'+demographic)
                 mean_rates = np.mean([hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
                                      hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
