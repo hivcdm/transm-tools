@@ -192,6 +192,7 @@ if __name__ == '__main__':
                                              + str(sum_hispanic) + "\t"
                                              + str(sum_white) + "\n")
 
+
     # Closing al the population data files!
     f_pop2014.close()
     f_pop2015.close()
@@ -274,7 +275,7 @@ if __name__ == '__main__':
     hiv_rate_blacks = []
     hiv_rate_hispanics = []
 
-
+    run_ids = list(set(run_ids))
     for i in range(0, len(run_ids)):
         index_whites = 5
         index_hispanics = 4
@@ -282,29 +283,29 @@ if __name__ == '__main__':
         index_females = 2
         index_males = 1
         for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
-
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
-                    hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == run_ids[i]):
-                index_demographic = eval('index_'+demographic)
-                mean_rates = np.mean([hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
-                                     hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
-                                     hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
-                                     hiv_rate_2020[i][index_demographic]])
-                r_squared = ((hiv_rate_2014[i][index_demographic] - hiv_rate_2014_targets[index_demographic-1]) ** 2 + \
+                    hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0]):
+
+                index_demographic = int(eval('index_'+demographic))
+                mean_rates = np.mean([hiv_rate_2014_targets[index_demographic-1], hiv_rate_2015_targets[index_demographic-1],
+                                     hiv_rate_2016_targets[index_demographic-1], hiv_rate_2017_targets[index_demographic-1],
+                                     hiv_rate_2018_targets[index_demographic-1], hiv_rate_2019_targets[index_demographic-1],
+                                     hiv_rate_2020_targets[index_demographic-1]])
+                r_squared = 1.0 - (((hiv_rate_2014[i][index_demographic] - hiv_rate_2014_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2015[i][index_demographic] - hiv_rate_2015_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2016[i][index_demographic] - hiv_rate_2016_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2017[i][index_demographic] - hiv_rate_2017_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2018[i][index_demographic] - hiv_rate_2018_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2019[i][index_demographic] - hiv_rate_2019_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2020[i][index_demographic] - hiv_rate_2020_targets[index_demographic-1]) ** 2) / (
-                                 (hiv_rate_2014[i][index_demographic] - mean_rates) ** 2 + \
-                                 (hiv_rate_2015[i][index_demographic] - mean_rates) ** 2 + \
-                                 (hiv_rate_2016[i][index_demographic] - mean_rates) ** 2 + \
-                                 (hiv_rate_2017[i][index_demographic] - mean_rates) ** 2 + \
-                                 (hiv_rate_2018[i][index_demographic] - mean_rates) ** 2 + \
-                                 (hiv_rate_2019[i][index_demographic] - mean_rates) ** 2 + \
-                                 (hiv_rate_2020[i][index_demographic] - mean_rates) ** 2)
-
+                                 (hiv_rate_2014_targets[index_demographic-1] - mean_rates) ** 2 + \
+                                 (hiv_rate_2015_targets[index_demographic-1] - mean_rates) ** 2 + \
+                                 (hiv_rate_2016_targets[index_demographic-1] - mean_rates) ** 2 + \
+                                 (hiv_rate_2017_targets[index_demographic-1] - mean_rates) ** 2 + \
+                                 (hiv_rate_2018_targets[index_demographic-1] - mean_rates) ** 2 + \
+                                 (hiv_rate_2019_targets[index_demographic-1] - mean_rates) ** 2 + \
+                                 (hiv_rate_2020_targets[index_demographic-1] - mean_rates) ** 2))
+                print(r_squared)
                 eval('hiv_rate_'+demographic).append(
                     [run_ids[i], hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
                         hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
@@ -319,6 +320,7 @@ if __name__ == '__main__':
                                     + str(hiv_rate_2017[i][index_demographic]) + "\t"
                                     + str(hiv_rate_2018[i][index_demographic]) + "\t"
                                     + str(hiv_rate_2019[i][index_demographic]) + "\t"
+                                    + str(hiv_rate_2020[i][index_demographic]) + "\t"
                                     + str(r_squared) + "\n")
 
 
@@ -329,6 +331,6 @@ if __name__ == '__main__':
         if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
                 hiv_rate_whites[i][0] == run_ids[i]):
             f_hiv_rate_weight.write(str(run_ids[i]) + "\t" +
-                                    str(0.2 * (hiv_rate_males[i][7] + hiv_rate_females[i][7] +
-                                               hiv_rate_blacks[i][7] + hiv_rate_hispanics[i][7] + hiv_rate_whites[i][
-                                                   7])) + "\n")
+                                    str((1.0/6) * (hiv_rate_males[i][8] + hiv_rate_females[i][8] +
+                                               hiv_rate_blacks[i][8] + hiv_rate_hispanics[i][8] + hiv_rate_whites[i][
+                                                   8])) + "\n")
