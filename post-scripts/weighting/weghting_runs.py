@@ -103,8 +103,8 @@ if __name__ == '__main__':
                     print('Extracting data from Population file:', population_file_name_with_path)
                     curr_pop_dataframe = pd.read_csv(population_file_name_with_path, delimiter='\t', skiprows=2)
 
-                    population_male = curr_pop_dataframe[curr_pop_dataframe.columns[11]]  # Male
-                    population_female = curr_pop_dataframe[curr_pop_dataframe.columns[12]]  # Female
+                    population_male = curr_pop_dataframe[curr_pop_dataframe.columns[12]]  # Male
+                    population_female = curr_pop_dataframe[curr_pop_dataframe.columns[11]]  # Female
 
                     population_msw = curr_pop_dataframe[curr_pop_dataframe.columns[13]]  # MSW
                     population_msmw = curr_pop_dataframe[curr_pop_dataframe.columns[14]]  # MSMW
@@ -118,7 +118,7 @@ if __name__ == '__main__':
                     number_of_years_after = int((len(curr_pop_dataframe) - arg_month) / 12)
                     year = arg_year
                     for i in range(0, number_of_years_after):
-                        december_of_i_year = arg_month + (i + 1) * 12 - 4
+                        december_of_i_year = arg_month + (i + 1) * 12
                         male_pop_on_december = np.array(population_male[december_of_i_year]).astype(int)
                         female_pop_on_december = np.array(population_female[december_of_i_year]).astype(int)
                         black_pop_on_december = np.array(population_black[december_of_i_year]).astype(int)
@@ -169,8 +169,8 @@ if __name__ == '__main__':
                     number_of_years_after = int((len(curr_art_dataframe) - arg_month) / 12)
                     year = arg_year
                     for i in range(0, number_of_years_after):
-                        january_of_i_year = arg_month + i * 12 - 4
-                        december_of_i_year = arg_month + (i + 1) * 12 - 4
+                        january_of_i_year = arg_month + i * 12
+                        december_of_i_year = arg_month + (i + 1) * 12
                         sum_male = np.array(new_diagnosis_male[january_of_i_year:december_of_i_year]).astype(int).sum()
                         sum_female = np.array(new_diagnosis_female[january_of_i_year:december_of_i_year]).astype(int).sum()
                         sum_black = np.array(new_diagnosis_black[january_of_i_year:december_of_i_year]).astype(int).sum()
@@ -305,7 +305,6 @@ if __name__ == '__main__':
                                  (hiv_rate_2018_targets[index_demographic-1] - mean_rates) ** 2 + \
                                  (hiv_rate_2019_targets[index_demographic-1] - mean_rates) ** 2 + \
                                  (hiv_rate_2020_targets[index_demographic-1] - mean_rates) ** 2))
-                print(r_squared)
                 eval('hiv_rate_'+demographic).append(
                     [run_ids[i], hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
                         hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
