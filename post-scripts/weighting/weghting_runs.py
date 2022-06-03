@@ -286,10 +286,10 @@ if __name__ == '__main__':
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
                     hiv_rate_2018[i][0] == hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == run_ids[i]):
                 index_demographic = eval('index_'+demographic)
-                mean_rates = np.mean(hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
+                mean_rates = np.mean([hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
                                      hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
                                      hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
-                                     hiv_rate_2020[i][index_demographic])
+                                     hiv_rate_2020[i][index_demographic]])
                 r_squared = ((hiv_rate_2014[i][index_demographic] - hiv_rate_2014_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2015[i][index_demographic] - hiv_rate_2015_targets[index_demographic-1]) ** 2 + \
                             (hiv_rate_2016[i][index_demographic] - hiv_rate_2016_targets[index_demographic-1]) ** 2 + \
