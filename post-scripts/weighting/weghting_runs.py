@@ -226,129 +226,41 @@ if __name__ == '__main__':
     hiv_rate_2017 = []
     hiv_rate_2018 = []
     hiv_rate_2019 = []
+    hiv_rate_2020 = []
+
 
     run_ids = []
 
-    for i in new_diag_table_2014:
-        for j in pop_table_2014:
-            if i[0] == j[0]:
-                run_id = i[0]
-                hiv_rate_male = (i[1] / j[1]) * 100000
-                hiv_rate_female = (i[2] / j[2]) * 100000
-                hiv_rate_black = (i[3] / j[3]) * 100000
-                hiv_rate_hispanic = (i[4] / j[4]) * 100000
-                hiv_rate_white = (i[5] / j[5]) * 100000
-                hiv_rate_2014.append([run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
-                                      hiv_rate_white])
+    for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020]:
+        for i in eval('new_diag_table_'+str(year)):
+            for j in eval('pop_table_'+str(year)):
+                if i[0] == j[0]:
+                    run_id = i[0]
+                    hiv_rate_male = (i[1] / j[1]) * 100000
+                    hiv_rate_female = (i[2] / j[2]) * 100000
+                    hiv_rate_black = (i[3] / j[3]) * 100000
+                    hiv_rate_hispanic = (i[4] / j[4]) * 100000
+                    hiv_rate_white = (i[5] / j[5]) * 100000
+                    eval('hiv_rate_'+str(year)).append([run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
+                                          hiv_rate_white])
 
-                run_ids.append(run_id)
+                    run_ids.append(run_id)
 
-                # Writing them into a file
-                f_hiv_rate2014.write(str(run_id) + "\t"
-                                     + str(hiv_rate_male) + "\t"
-                                     + str(hiv_rate_female) + "\t"
-                                     + str(hiv_rate_black) + "\t"
-                                     + str(hiv_rate_hispanic) + "\t"
-                                     + str(hiv_rate_white) + "\n")
-    for i in new_diag_table_2015:
-        for j in pop_table_2015:
-            if i[0] == j[0]:
-                run_id = i[0]
-                hiv_rate_male = (i[1] / j[1]) * 100000
-                hiv_rate_female = (i[2] / j[2]) * 100000
-                hiv_rate_black = (i[3] / j[3]) * 100000
-                hiv_rate_hispanic = (i[4] / j[4]) * 100000
-                hiv_rate_white = (i[5] / j[5]) * 100000
-                hiv_rate_2015.append([run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
-                                      hiv_rate_white])
+                    # Writing them into a file
+                    eval('f_hiv_rate'+str(year)).write(str(run_id) + "\t"
+                                         + str(hiv_rate_male) + "\t"
+                                         + str(hiv_rate_female) + "\t"
+                                         + str(hiv_rate_black) + "\t"
+                                         + str(hiv_rate_hispanic) + "\t"
+                                         + str(hiv_rate_white) + "\n")
 
-                # Writing them into a file
-                f_hiv_rate2015.write(str(run_id) + "\t"
-                                     + str(hiv_rate_male) + "\t"
-                                     + str(hiv_rate_female) + "\t"
-                                     + str(hiv_rate_black) + "\t"
-                                     + str(hiv_rate_hispanic) + "\t"
-                                     + str(hiv_rate_white) + "\n")
-
-    for i in new_diag_table_2016:
-        for j in pop_table_2016:
-            if i[0] == j[0]:
-                run_id = i[0]
-                hiv_rate_male = (i[1] / j[1]) * 100000
-                hiv_rate_female = (i[2] / j[2]) * 100000
-                hiv_rate_black = (i[3] / j[3]) * 100000
-                hiv_rate_hispanic = (i[4] / j[4]) * 100000
-                hiv_rate_white = (i[5] / j[5]) * 100000
-                hiv_rate_2016.append([run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
-                                      hiv_rate_white])
-
-                # Writing them into a file
-                f_hiv_rate2016.write(str(run_id) + "\t"
-                                     + str(hiv_rate_male) + "\t"
-                                     + str(hiv_rate_female) + "\t"
-                                     + str(hiv_rate_black) + "\t"
-                                     + str(hiv_rate_hispanic) + "\t"
-                                     + str(hiv_rate_white) + "\n")
-
-    for i in new_diag_table_2017:
-        for j in pop_table_2017:
-            if i[0] == j[0]:
-                run_id = i[0]
-                hiv_rate_male = (i[1] / j[1]) * 100000
-                hiv_rate_female = (i[2] / j[2]) * 100000
-                hiv_rate_black = (i[3] / j[3]) * 100000
-                hiv_rate_hispanic = (i[4] / j[4]) * 100000
-                hiv_rate_white = (i[5] / j[5]) * 100000
-                hiv_rate_2017.append([run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
-                                      hiv_rate_white])
-
-                # Writing them into a file
-                f_hiv_rate2017.write(str(run_id) + "\t"
-                                     + str(hiv_rate_male) + "\t"
-                                     + str(hiv_rate_female) + "\t"
-                                     + str(hiv_rate_black) + "\t"
-                                     + str(hiv_rate_hispanic) + "\t"
-                                     + str(hiv_rate_white) + "\n")
-
-    for i in new_diag_table_2018:
-        for j in pop_table_2018:
-            if i[0] == j[0]:
-                run_id = i[0]
-                hiv_rate_male = (i[1] / j[1]) * 100000
-                hiv_rate_female = (i[2] / j[2]) * 100000
-                hiv_rate_black = (i[3] / j[3]) * 100000
-                hiv_rate_hispanic = (i[4] / j[4]) * 100000
-                hiv_rate_white = (i[5] / j[5]) * 100000
-                hiv_rate_2018.append([run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
-                                      hiv_rate_white])
-
-                # Writing them into a file
-                f_hiv_rate2018.write(str(run_id) + "\t"
-                                     + str(hiv_rate_male) + "\t"
-                                     + str(hiv_rate_female) + "\t"
-                                     + str(hiv_rate_black) + "\t"
-                                     + str(hiv_rate_hispanic) + "\t"
-                                     + str(hiv_rate_white) + "\n")
-
-    for i in new_diag_table_2019:
-        for j in pop_table_2019:
-            if i[0] == j[0]:
-                run_id = i[0]
-                hiv_rate_male = (i[1] / j[1]) * 100000
-                hiv_rate_female = (i[2] / j[2]) * 100000
-                hiv_rate_black = (i[3] / j[3]) * 100000
-                hiv_rate_hispanic = (i[4] / j[4]) * 100000
-                hiv_rate_white = (i[5] / j[5]) * 100000
-                hiv_rate_2019.append([run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
-                                      hiv_rate_white])
-
-                # Writing them into a file
-                f_hiv_rate2019.write(str(run_id) + "\t"
-                                     + str(hiv_rate_male) + "\t"
-                                     + str(hiv_rate_female) + "\t"
-                                     + str(hiv_rate_black) + "\t"
-                                     + str(hiv_rate_hispanic) + "\t"
-                                     + str(hiv_rate_white) + "\n")
+    f_hiv_rate2014.close()
+    f_hiv_rate2015.close()
+    f_hiv_rate2016.close()
+    f_hiv_rate2017.close()
+    f_hiv_rate2018.close()
+    f_hiv_rate2019.close()
+    f_hiv_rate2020.close()
 
     f_hiv_rate_males = open("HIV_rate_males.txt", 'w')
     f_hiv_rate_females = open("HIV_rate_females.txt", 'w')
@@ -362,130 +274,53 @@ if __name__ == '__main__':
     hiv_rate_blacks = []
     hiv_rate_hispanics = []
 
+
     for i in range(0, len(run_ids)):
-        if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
-                hiv_rate_2018[i][0]
-                == hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == run_ids[i]):
-            mean_rates = (hiv_rate_2014[i][5] + hiv_rate_2015[i][5] + hiv_rate_2016[i][5] + hiv_rate_2017[i][5] +
-                          hiv_rate_2018[i][5] + hiv_rate_2014[i][5]) / 6
-            weight = ((hiv_rate_2014[i][5] - hiv_rate_2014_targets[4]) ** 2 + \
-                      (hiv_rate_2015[i][5] - hiv_rate_2015_targets[4]) ** 2 + \
-                      (hiv_rate_2016[i][5] - hiv_rate_2016_targets[4]) ** 2 + \
-                      (hiv_rate_2017[i][5] - hiv_rate_2017_targets[4]) ** 2 + \
-                      (hiv_rate_2018[i][5] - hiv_rate_2018_targets[4]) ** 2 + \
-                      (hiv_rate_2019[i][5] - hiv_rate_2019_targets[4]) ** 2) / (
-                                 (hiv_rate_2014[i][5] - mean_rates) ** 2 + \
-                                 (hiv_rate_2015[i][5] - mean_rates) ** 2 + \
-                                 (hiv_rate_2016[i][5] - mean_rates) ** 2 + \
-                                 (hiv_rate_2017[i][5] - mean_rates) ** 2 + \
-                                 (hiv_rate_2018[i][5] - mean_rates) ** 2 + \
-                                 (hiv_rate_2019[i][5] - mean_rates) ** 2)
+        index_whites = 5
+        index_hispanics = 4
+        index_blacks = 3
+        index_females = 2
+        index_males = 1
+        for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
 
-            hiv_rate_whites.append(
-                [run_ids[i], hiv_rate_2014[i][5], hiv_rate_2015[i][5], hiv_rate_2016[i][5], hiv_rate_2017[i][5]
-                    , hiv_rate_2018[i][5], hiv_rate_2019[i][5], weight])
+            if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
+                    hiv_rate_2018[i][0] == hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == run_ids[i]):
+                index_demographic = eval('index_'+demographic)
+                mean_rates = np.mean(hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
+                                     hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
+                                     hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
+                                     hiv_rate_2020[i][index_demographic])
+                r_squared = ((hiv_rate_2014[i][index_demographic] - hiv_rate_2014_targets[index_demographic-1]) ** 2 + \
+                            (hiv_rate_2015[i][index_demographic] - hiv_rate_2015_targets[index_demographic-1]) ** 2 + \
+                            (hiv_rate_2016[i][index_demographic] - hiv_rate_2016_targets[index_demographic-1]) ** 2 + \
+                            (hiv_rate_2017[i][index_demographic] - hiv_rate_2017_targets[index_demographic-1]) ** 2 + \
+                            (hiv_rate_2018[i][index_demographic] - hiv_rate_2018_targets[index_demographic-1]) ** 2 + \
+                            (hiv_rate_2019[i][index_demographic] - hiv_rate_2019_targets[index_demographic-1]) ** 2 + \
+                            (hiv_rate_2020[i][index_demographic] - hiv_rate_2020_targets[index_demographic-1]) ** 2) / (
+                                 (hiv_rate_2014[i][index_demographic] - mean_rates) ** 2 + \
+                                 (hiv_rate_2015[i][index_demographic] - mean_rates) ** 2 + \
+                                 (hiv_rate_2016[i][index_demographic] - mean_rates) ** 2 + \
+                                 (hiv_rate_2017[i][index_demographic] - mean_rates) ** 2 + \
+                                 (hiv_rate_2018[i][index_demographic] - mean_rates) ** 2 + \
+                                 (hiv_rate_2019[i][index_demographic] - mean_rates) ** 2 + \
+                                 (hiv_rate_2020[i][index_demographic] - mean_rates) ** 2)
 
-            # Writing them into a file
-            f_hiv_rate_whites.write(str(run_ids[i]) + "\t"
-                                    + str(hiv_rate_2014[i][5]) + "\t"
-                                    + str(hiv_rate_2015[i][5]) + "\t"
-                                    + str(hiv_rate_2016[i][5]) + "\t"
-                                    + str(hiv_rate_2017[i][5]) + "\t"
-                                    + str(hiv_rate_2018[i][5]) + "\t"
-                                    + str(hiv_rate_2019[i][5]) + "\t"
-                                    + str(weight) + "\n")
+                eval('hiv_rate_'+demographic).append(
+                    [run_ids[i], hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
+                        hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
+                        hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
+                        hiv_rate_2020[i][index_demographic], r_squared])
 
-            weight = np.sqrt((hiv_rate_2014[i][4] - hiv_rate_2014_targets[3]) ** 2 + \
-                             (hiv_rate_2015[i][4] - hiv_rate_2015_targets[3]) ** 2 + \
-                             (hiv_rate_2016[i][4] - hiv_rate_2016_targets[3]) ** 2 + \
-                             (hiv_rate_2017[i][4] - hiv_rate_2017_targets[3]) ** 2 + \
-                             (hiv_rate_2018[i][4] - hiv_rate_2018_targets[3]) ** 2 + \
-                             (hiv_rate_2019[i][4] - hiv_rate_2019_targets[3]) ** 2) / \
-                     (hiv_rate_2014_targets[3] ** 2 + hiv_rate_2015_targets[3] ** 2 + hiv_rate_2016_targets[3] ** 2 +
-                      hiv_rate_2017_targets[3] ** 2 + hiv_rate_2018_targets[3] ** 2 + hiv_rate_2019_targets[3])
+                # Writing them into a file
+                eval('f_hiv_rate_'+demographic).write(str(run_ids[i]) + "\t"
+                                    + str(hiv_rate_2014[i][index_demographic]) + "\t"
+                                    + str(hiv_rate_2015[i][index_demographic]) + "\t"
+                                    + str(hiv_rate_2016[i][index_demographic]) + "\t"
+                                    + str(hiv_rate_2017[i][index_demographic]) + "\t"
+                                    + str(hiv_rate_2018[i][index_demographic]) + "\t"
+                                    + str(hiv_rate_2019[i][index_demographic]) + "\t"
+                                    + str(r_squared) + "\n")
 
-            hiv_rate_hispanics.append(
-                [run_ids[i], hiv_rate_2014[i][4], hiv_rate_2015[i][4], hiv_rate_2016[i][4], hiv_rate_2017[i][4]
-                    , hiv_rate_2018[i][4], hiv_rate_2019[i][4], weight])
-
-            # Writing them into a file
-            f_hiv_rate_hispanics.write(str(run_ids[i]) + "\t"
-                                       + str(hiv_rate_2014[i][4]) + "\t"
-                                       + str(hiv_rate_2015[i][4]) + "\t"
-                                       + str(hiv_rate_2016[i][4]) + "\t"
-                                       + str(hiv_rate_2017[i][4]) + "\t"
-                                       + str(hiv_rate_2018[i][4]) + "\t"
-                                       + str(hiv_rate_2019[i][4]) + "\t"
-                                       + str(weight) + "\n")
-
-            weight = np.sqrt((hiv_rate_2014[i][3] - hiv_rate_2014_targets[2]) ** 2 + \
-                             (hiv_rate_2015[i][3] - hiv_rate_2015_targets[2]) ** 2 + \
-                             (hiv_rate_2016[i][3] - hiv_rate_2016_targets[2]) ** 2 + \
-                             (hiv_rate_2017[i][3] - hiv_rate_2017_targets[2]) ** 2 + \
-                             (hiv_rate_2018[i][3] - hiv_rate_2018_targets[2]) ** 2 + \
-                             (hiv_rate_2019[i][3] - hiv_rate_2019_targets[2]) ** 2) / \
-                     (hiv_rate_2014_targets[2] ** 2 + hiv_rate_2015_targets[2] ** 2 + hiv_rate_2016_targets[2] ** 2 +
-                      hiv_rate_2017_targets[2] ** 2 + hiv_rate_2018_targets[2] ** 2 + hiv_rate_2019_targets[2])
-
-            hiv_rate_blacks.append(
-                [run_ids[i], hiv_rate_2014[i][3], hiv_rate_2015[i][3], hiv_rate_2016[i][3], hiv_rate_2017[i][3]
-                    , hiv_rate_2018[i][3], hiv_rate_2019[i][3], weight])
-
-            # Writing them into a file
-            f_hiv_rate_blacks.write(str(run_ids[i]) + "\t"
-                                    + str(hiv_rate_2014[i][3]) + "\t"
-                                    + str(hiv_rate_2015[i][3]) + "\t"
-                                    + str(hiv_rate_2016[i][3]) + "\t"
-                                    + str(hiv_rate_2017[i][3]) + "\t"
-                                    + str(hiv_rate_2018[i][3]) + "\t"
-                                    + str(hiv_rate_2019[i][3]) + "\t"
-                                    + str(weight) + "\n")
-
-            weight = np.sqrt((hiv_rate_2014[i][2] - hiv_rate_2014_targets[1]) ** 2 + \
-                             (hiv_rate_2015[i][2] - hiv_rate_2015_targets[1]) ** 2 + \
-                             (hiv_rate_2016[i][2] - hiv_rate_2016_targets[1]) ** 2 + \
-                             (hiv_rate_2017[i][2] - hiv_rate_2017_targets[1]) ** 2 + \
-                             (hiv_rate_2018[i][2] - hiv_rate_2018_targets[1]) ** 2 + \
-                             (hiv_rate_2019[i][2] - hiv_rate_2019_targets[1]) ** 2) / \
-                     (hiv_rate_2014_targets[1] ** 2 + hiv_rate_2015_targets[1] ** 2 + hiv_rate_2016_targets[1] ** 2 +
-                      hiv_rate_2017_targets[1] ** 2 + hiv_rate_2018_targets[1] ** 2 + hiv_rate_2019_targets[1])
-
-            hiv_rate_females.append(
-                [run_ids[i], hiv_rate_2014[i][2], hiv_rate_2015[i][2], hiv_rate_2016[i][2], hiv_rate_2017[i][2]
-                    , hiv_rate_2018[i][2], hiv_rate_2019[i][2], weight])
-
-            # Writing them into a file
-            f_hiv_rate_females.write(str(run_ids[i]) + "\t"
-                                     + str(hiv_rate_2014[i][2]) + "\t"
-                                     + str(hiv_rate_2015[i][2]) + "\t"
-                                     + str(hiv_rate_2016[i][2]) + "\t"
-                                     + str(hiv_rate_2017[i][2]) + "\t"
-                                     + str(hiv_rate_2018[i][2]) + "\t"
-                                     + str(hiv_rate_2019[i][2]) + "\t"
-                                     + str(weight) + "\n")
-
-            weight = np.sqrt((hiv_rate_2014[i][1] - hiv_rate_2014_targets[0]) ** 2 + \
-                             (hiv_rate_2015[i][1] - hiv_rate_2015_targets[0]) ** 2 + \
-                             (hiv_rate_2016[i][1] - hiv_rate_2016_targets[0]) ** 2 + \
-                             (hiv_rate_2017[i][1] - hiv_rate_2017_targets[0]) ** 2 + \
-                             (hiv_rate_2018[i][1] - hiv_rate_2018_targets[0]) ** 2 + \
-                             (hiv_rate_2019[i][1] - hiv_rate_2019_targets[0]) ** 2) / \
-                     (hiv_rate_2014_targets[0] ** 2 + hiv_rate_2015_targets[0] ** 2 + hiv_rate_2016_targets[0] ** 2 +
-                      hiv_rate_2017_targets[0] ** 2 + hiv_rate_2018_targets[0] ** 2 + hiv_rate_2019_targets[0])
-
-            hiv_rate_males.append(
-                [run_ids[i], hiv_rate_2014[i][1], hiv_rate_2015[i][1], hiv_rate_2016[i][1], hiv_rate_2017[i][1]
-                    , hiv_rate_2018[i][1], hiv_rate_2019[i][1], weight])
-
-            # Writing them into a file
-            f_hiv_rate_males.write(str(run_ids[i]) + "\t"
-                                   + str(hiv_rate_2014[i][1]) + "\t"
-                                   + str(hiv_rate_2015[i][1]) + "\t"
-                                   + str(hiv_rate_2016[i][1]) + "\t"
-                                   + str(hiv_rate_2017[i][1]) + "\t"
-                                   + str(hiv_rate_2018[i][1]) + "\t"
-                                   + str(hiv_rate_2019[i][1]) + "\t"
-                                   + str(weight) + "\n")
 
     f_hiv_rate_weight = open("HIV_rate_all_weights.txt", 'w')
 
