@@ -118,7 +118,7 @@ if __name__ == '__main__':
                     number_of_years_after = int((len(curr_pop_dataframe) - arg_month) / 12)
                     year = arg_year
                     for i in range(0, number_of_years_after):
-                        december_of_i_year = arg_month + (i + 1) * 12
+                        december_of_i_year = arg_month + (i + 1) * 12 - 1
                         male_pop_on_december = np.array(population_male[december_of_i_year]).astype(int)
                         female_pop_on_december = np.array(population_female[december_of_i_year]).astype(int)
                         black_pop_on_december = np.array(population_black[december_of_i_year]).astype(int)
@@ -169,8 +169,8 @@ if __name__ == '__main__':
                     number_of_years_after = int((len(curr_art_dataframe) - arg_month) / 12)
                     year = arg_year
                     for i in range(0, number_of_years_after):
-                        january_of_i_year = arg_month + i * 12
-                        december_of_i_year = arg_month + (i + 1) * 12
+                        january_of_i_year = arg_month + i * 12 - 1
+                        december_of_i_year = arg_month + (i + 1) * 12 - 1
                         sum_male = np.array(new_diagnosis_male[january_of_i_year:december_of_i_year]).astype(int).sum()
                         sum_female = np.array(new_diagnosis_female[january_of_i_year:december_of_i_year]).astype(int).sum()
                         sum_black = np.array(new_diagnosis_black[january_of_i_year:december_of_i_year]).astype(int).sum()
