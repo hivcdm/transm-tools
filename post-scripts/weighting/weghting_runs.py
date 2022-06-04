@@ -289,29 +289,20 @@ if __name__ == '__main__':
                     hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0]):
 
                 index_demographic = int(eval('index_'+demographic))
-                mean_rates = np.mean([hiv_rate_2014_targets[index_demographic-1], hiv_rate_2015_targets[index_demographic-1],
-                                     hiv_rate_2016_targets[index_demographic-1], hiv_rate_2017_targets[index_demographic-1],
-                                     hiv_rate_2018_targets[index_demographic-1], hiv_rate_2019_targets[index_demographic-1],
-                                     hiv_rate_2020_targets[index_demographic-1]])
-                r_squared = 1.0 - (((hiv_rate_2014[i][index_demographic] - hiv_rate_2014_targets[index_demographic-1]) ** 2 + \
-                            (hiv_rate_2015[i][index_demographic] - hiv_rate_2015_targets[index_demographic-1]) ** 2 + \
-                            (hiv_rate_2016[i][index_demographic] - hiv_rate_2016_targets[index_demographic-1]) ** 2 + \
-                            (hiv_rate_2017[i][index_demographic] - hiv_rate_2017_targets[index_demographic-1]) ** 2 + \
-                            (hiv_rate_2018[i][index_demographic] - hiv_rate_2018_targets[index_demographic-1]) ** 2 + \
-                            (hiv_rate_2019[i][index_demographic] - hiv_rate_2019_targets[index_demographic-1]) ** 2 + \
-                            (hiv_rate_2020[i][index_demographic] - hiv_rate_2020_targets[index_demographic-1]) ** 2) / (
-                                 (hiv_rate_2014_targets[index_demographic-1] - mean_rates) ** 2 + \
-                                 (hiv_rate_2015_targets[index_demographic-1] - mean_rates) ** 2 + \
-                                 (hiv_rate_2016_targets[index_demographic-1] - mean_rates) ** 2 + \
-                                 (hiv_rate_2017_targets[index_demographic-1] - mean_rates) ** 2 + \
-                                 (hiv_rate_2018_targets[index_demographic-1] - mean_rates) ** 2 + \
-                                 (hiv_rate_2019_targets[index_demographic-1] - mean_rates) ** 2 + \
-                                 (hiv_rate_2020_targets[index_demographic-1] - mean_rates) ** 2))
-                eval('hiv_rate_'+demographic).append(
-                    [run_ids[i], hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
-                        hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
-                        hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
-                        hiv_rate_2020[i][index_demographic], r_squared])
+                observed_targets = [hiv_rate_2014_targets[index_demographic-1], hiv_rate_2015_targets[index_demographic-1],
+                                    hiv_rate_2016_targets[index_demographic-1], hiv_rate_2017_targets[index_demographic-1],
+                                    hiv_rate_2018_targets[index_demographic-1], hiv_rate_2019_targets[index_demographic-1],
+                                    hiv_rate_2020_targets[index_demographic-1]]
+                simulated_predicts = [hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic], hiv_rate_2016[i][index_demographic],
+                                      hiv_rate_2017[i][index_demographic], hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
+                                      hiv_rate_2020[i][index_demographic]]
+                r_squared = np.corrcoef(observed_targets, simulated_predicts)[0,1]**2
+                eval('hiv_rate_'+demographic).append([run_ids[i], 
+                                                      hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
+                                                      hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
+                                                      hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
+                                                      hiv_rate_2020[i][index_demographic], 
+                                                      r_squared])
 
                 # Writing them into a file
                 eval('f_hiv_rate_'+demographic).write(str(run_ids[i]) + "\t"
@@ -329,12 +320,10 @@ if __name__ == '__main__':
 
     average_weights = []
     for i in range(0, len(run_ids)):
-        if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
-                hiv_rate_whites[i][0] == run_ids[i]):
-            f_hiv_rate_weight.write(str(run_ids[i]) + "\t" +
-                                    str((1.0/5) * (hiv_rate_males[i][8] + hiv_rate_females[i][8] +
-                                               hiv_rate_blacks[i][8] + hiv_rate_hispanics[i][8] + hiv_rate_whites[i][
-                                                   8])) + "\n")
+        if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] == hiv_rate_whites[i][0] == run_ids[i]):
+            f_hiv_rate_weight.write(str(run_ids[i]) + "\t" + str((1.0/5) * (hiv_rate_males[i][8] + hiv_rate_females[i][8] + 
+                                                                            hiv_rate_blacks[i][8] + hiv_rate_hispanics[i][8] + 
+                                                                            hiv_rate_whites[i][8])) + "\n")
 
 
     def plotting(hiv_rate, demographic, color):
@@ -346,11 +335,10 @@ if __name__ == '__main__':
         plt.ylim([0,100])
         for i in range(0, len(run_ids)):
             plt.plot([2014,2015,2016,2017,2018,2019,2020], eval('hiv_rate_'+str(demographic))[i][1:8], color=color, alpha=0.1)
-        plt.plot([2014,2015,2016,2017,2018,2019,2020], [hiv_rate_2014_targets[index-1], hiv_rate_2015_targets[index-1],
-                                         hiv_rate_2016_targets[index-1], hiv_rate_2017_targets[index-1],
-                                         hiv_rate_2018_targets[index-1], hiv_rate_2019_targets[index-1],
-                                         hiv_rate_2020_targets[index-1]], color=color, marker='o', linewidth=5,
-                 markersize=8, markerfacecolor="yellow", markeredgewidth=2)
+        plt.plot([2014,2015,2016,2017,2018,2019,2020], 
+                 [hiv_rate_2014_targets[index-1], hiv_rate_2015_targets[index-1], hiv_rate_2016_targets[index-1], hiv_rate_2017_targets[index-1], 
+                  hiv_rate_2018_targets[index-1], hiv_rate_2019_targets[index-1], hiv_rate_2020_targets[index-1]], 
+                 color=color, marker='o', linewidth=5, markersize=8, markerfacecolor="yellow", markeredgewidth=2)
 
         plt.savefig(demographic+'.png')
         plt.close()
