@@ -296,7 +296,10 @@ if __name__ == '__main__':
                 simulated_predicts = [hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic], hiv_rate_2016[i][index_demographic],
                                       hiv_rate_2017[i][index_demographic], hiv_rate_2018[i][index_demographic], hiv_rate_2019[i][index_demographic],
                                       hiv_rate_2020[i][index_demographic]]
-                r_squared = np.corrcoef(observed_targets, simulated_predicts)[0,1]**2
+                ss_res = np.sum((np.array(simulated_predicts) - np.array(observed_targets))**2)
+                ss_tot = np.sum((np.array(simulated_predicts) - np.mean(simulated_predicts))**2)
+                r_squared = 1.0 - ss_res/ss_tot
+                
                 eval('hiv_rate_'+demographic).append([run_ids[i], 
                                                       hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
                                                       hiv_rate_2016[i][index_demographic], hiv_rate_2017[i][index_demographic],
