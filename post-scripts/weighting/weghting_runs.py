@@ -339,8 +339,10 @@ if __name__ == '__main__':
 
     average_weights = []
     total_weights = []
-    all_observed_targets = []
+
     for i in range(0, len(run_ids)):
+        all_observed_targets = []
+        all_simulated_predicted = []
         if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
                 hiv_rate_whites[i][0] == run_ids[i]):
 
