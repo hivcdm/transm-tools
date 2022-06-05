@@ -344,8 +344,8 @@ if __name__ == '__main__':
         if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
                 hiv_rate_whites[i][0] == run_ids[i]):
 
-            all_simulated_predicted = hiv_rate_males[i][1:7] + hiv_rate_females[i][1:7] + hiv_rate_blacks[i][1:7] + \
-                                      hiv_rate_hispanics[i][1:7] + hiv_rate_whites[i][1:7]
+            all_simulated_predicted = hiv_rate_males[i][1:8] + hiv_rate_females[i][1:8] + hiv_rate_blacks[i][1:8] + \
+                                      hiv_rate_hispanics[i][1:8] + hiv_rate_whites[i][1:8]
             for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
                 for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020]:
                     all_observed_targets.append(eval('hiv_rate_'+str(year)+'_targets')[eval('index_'+demographic)-1])
