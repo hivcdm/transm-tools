@@ -28,7 +28,7 @@ echo "+------------------------------------------+"
 echo "| ALL OF .IN FILES WERE COPIED TO SCRATCH. |" 
 echo "+------------------------------------------+"
 
-module load gcc
+module load gcc/9.3.0-fasrc01
 module load gperftools
 echo "+-----------------+"
 echo "| MODULES LOADED! |"
