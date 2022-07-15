@@ -11,17 +11,20 @@ import csv
 
 # This is the headers of the CalibStats excel output file
 fields = ['ID', 'Steady Partnership Prevalence', 'Casual Partnership Prevalence', 'CSW Partnership Prevalence',
+          'MSM Steady Partnership Prevalence', 'MSM Regular Partnership Prevalence', 'MSM Casual Partnership Prevalence',
           'Prop in Concurrent', 'Num Acts (per person per month)', 'Casual Partnership Prev Ratio (FtM)',
           'Prop in Concurrent Ratio (FtM)', 'Avg Num Acts Ratio (LR to HR Females)', 'Steady Partnership Prev',
-          'Casual Partnership Prevalence', 'CSW Partnership Prevalence', 'Prop In Concurrent', 'Num Acts',
+          'Casual Partnership Prevalence', 'CSW Partnership Prevalence', 'MSM Steady Partnership Prev',
+          'MSM Regular Partnership Prev', 'MSM Casual Partnership Prev', 'Prop In Concurrent', 'Num Acts',
           'Casual Partnership Prev Ratio (FtM)', 'Prop in Concurrent Ratio (FtM)',
           'Avg Num Acts Ratio (LR to HR Females)']
 
 
 # This function creates a new column of pass/fail of the calibration run
 def check_pass_fail(calib_output_row):
-    if (calib_output_row[8] == calib_output_row[9] == calib_output_row[10] == calib_output_row[11] ==
-            calib_output_row[12] == calib_output_row[13] == calib_output_row[14] == calib_output_row[15] == "1"):
+    if (calib_output_row[11] == calib_output_row[12] == calib_output_row[13] == calib_output_row[14] ==
+        calib_output_row[15] == calib_output_row[16] == calib_output_row[17] == calib_output_row[18] == 
+        calib_output_row[19] == calib_output_row[20] == calib_output_row[21] == "1"):
         return True
 
 
