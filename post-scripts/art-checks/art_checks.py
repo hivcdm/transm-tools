@@ -1,7 +1,7 @@
 #!/usr/local/bin/python3
 
 # This is a script to process ARTRollOut data to compare against the care continuum data for Miami:
-# HIV INTEGRATED EPIDEMIOLOGICAL PROFILE, Florida, 2020
+# HIV INTEGRATED EPIDEMIOLOGICAL PROFILE, Florida, 2019
 
 import sys
 import os
@@ -381,6 +381,9 @@ if __name__ == '__main__':
                 newdiag = 0
                 newenroll = 0
 
+                # this ignores the failed runs in calibrations
+                if len(nodal_data) <= 600:
+                    continue
                 # Create the yearly data table
                 # TODO: It discounts the last two months of simulation
                 for i in range(0, len(nodal_data) - 4):  # Forgets the last two months of the simulation
