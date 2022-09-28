@@ -1,7 +1,7 @@
 #!/usr/local/bin/python3
 
 # This is a script to process ARTRollOut data to compare against the care continuum data for Miami:
-# HIV INTEGRATED EPIDEMIOLOGICAL PROFILE, Florida, 2019
+# HIV INTEGRATED EPIDEMIOLOGICAL PROFILE, Florida, 2020
 
 import sys
 import os
@@ -259,19 +259,19 @@ def perform_all_checks(nodal_table_element, year_baselines):
 
 def plotting(all_data, filename, file_format, x_label, y_label):
     """ Plotting all the runs in a single plot"""
-    years = np.array([2014, 2015, 2016, 2017, 2018, 2019])
+    years = np.array([2014, 2015, 2016, 2017, 2018, 2019, 2020])
     fig = plt.figure()
     for i in range(0, len(all_data) - 1):  # Loop through all the simulated data
-        year_data = all_data[i][0:6]  # for 2014 to 2019 data stored
+        year_data = all_data[i][0:7]  # for 2014 to 2020 data stored
         plt.plot(years, year_data, '--', linewidth=0.5, color='tab:gray')
 
     # Make the Numpy array out of list for creating confidence intervals
-    baseline_arr = np.array(all_data[len(all_data) - 1][0:6])
+    baseline_arr = np.array(all_data[len(all_data) - 1][0:7])
     baseline_upper_interval = baseline_arr * (1.1)  # 10% percent upper interval
     baseline_lower_interval = baseline_arr * (0.9)  # 10% percent lower interval
 
     # The last in the data list is the baseline so plot it with different coloring!
-    plt.plot(years, all_data[len(all_data) - 1][0:6], 'bo-', linewidth=1.5)
+    plt.plot(years, all_data[len(all_data) - 1][0:7], 'bo-', linewidth=1.5)
     # Fill the plots between upper and lower intervals!
     plt.fill_between(years, baseline_upper_interval, baseline_lower_interval, color='tab:blue', alpha=0.1)
 
@@ -293,13 +293,13 @@ def plotting(all_data, filename, file_format, x_label, y_label):
 # 2019     0.73           0.62            0.85
 #
 # Note: The these numbers are entered manually in the following check procedure
-year_2014 = [0.67, 0.52, 0.64]
-year_2015 = [0.68, 0.57, 0.68]
-year_2016 = [0.70, 0.59, 0.70]
-year_2017 = [0.71, 0.60, 0.79]
-year_2018 = [0.72, 0.62, 0.84]
-year_2019 = [0.73, 0.62, 0.85]
-
+year_2014 = [0.67, 0.519, 0.636]
+year_2015 = [0.697, 0.569, 0.683]
+year_2016 = [0.705, 0.587, 0.696]
+year_2017 = [0.714, 0.604, 0.790]
+year_2018 = [0.724, 0.626, 0.839]
+year_2019 = [0.726, 0.621, 0.848]
+year_2020 = [0.719, 0.616, 0.834]
 # Main Program!
 if __name__ == '__main__':
 
@@ -413,13 +413,14 @@ if __name__ == '__main__':
                 f1.write('Year\t In Care%\t Suppr. VL%\t In Care in 30 days% \n')
                 f2.write('Year\t In Care%\t Suppr. VL%\t In Care in 30 days% \n')
 
-                # Only checks against years 2014, 2015, 2016, 2017, 2018 and 2019
+                # Only checks against years 2014, 2015, 2016, 2017, 2018 and 2019 and 2020
                 checks_2014 = []
                 checks_2015 = []
                 checks_2016 = []
                 checks_2017 = []
                 checks_2018 = []
                 checks_2019 = []
+                checks_2020 = []
 
                 # First loop through all of the yearly data!
                 for i in range(0, len(nodal_table)):
@@ -498,18 +499,30 @@ if __name__ == '__main__':
                         f2.write("2019:\t " + reduce_digits(checks_2019[0][1]) + "\t\t" +
                                  reduce_digits(checks_2019[1][1]) + "\t\t" + reduce_digits(checks_2019[2][1]) + "\n")
 
+                    if nodal_table[i].year == 2020:
+                        checks_2020 = perform_all_checks(nodal_table[i], year_2020)
+
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2020:\t " + checks_2020[0][0] + "\t\t" + checks_2020[1][0] + "\t\t" +
+                                 checks_2020[2][0] + "\n")
+
+                        # Then outputs the numerics
+                        f2.write("2020:\t " + reduce_digits(checks_2020[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2020[1][1]) + "\t\t" + reduce_digits(checks_2020[2][1]) + "\n")
+
+
                 # Appending numerics for plotting
                 all_checks_incare.append([checks_2014[0][1], checks_2015[0][1],
                                           checks_2016[0][1], checks_2017[0][1],
-                                          checks_2018[0][1], checks_2019[0][1], file])
+                                          checks_2018[0][1], checks_2019[0][1], checks_2020[0][1], file])
 
                 all_checks_suppvl.append([checks_2014[1][1], checks_2015[1][1],
                                           checks_2016[1][1], checks_2017[1][1],
-                                          checks_2018[1][1], checks_2019[1][1], file])
+                                          checks_2018[1][1], checks_2019[1][1], checks_2020[1][1], file])
 
                 all_checks_thirty.append([checks_2014[2][1], checks_2015[2][1],
                                           checks_2016[2][1], checks_2017[2][1],
-                                          checks_2018[2][1], checks_2019[2][1], file])
+                                          checks_2018[2][1], checks_2019[2][1], checks_2020[2][1], file])
 
                 # End of loop through yearly data
 
@@ -530,11 +543,11 @@ if __name__ == '__main__':
 
     # Adding (the last item in the list) the base line to all of data before sending for plotting
     all_thirty = all_checks_thirty
-    all_thirty.append([year_2014[2], year_2015[2], year_2016[2], year_2017[2], year_2018[2], year_2019[2]])
+    all_thirty.append([year_2014[2], year_2015[2], year_2016[2], year_2017[2], year_2018[2], year_2019[2], year_2020[2]])
     all_incare = all_checks_incare
-    all_incare.append([year_2014[0], year_2015[0], year_2016[0], year_2017[0], year_2018[0], year_2019[0]])
+    all_incare.append([year_2014[0], year_2015[0], year_2016[0], year_2017[0], year_2018[0], year_2019[0], year_2020[0]])
     all_suppvl = all_checks_suppvl
-    all_suppvl.append([year_2014[1], year_2015[1], year_2016[1], year_2017[1], year_2018[1], year_2019[1]])
+    all_suppvl.append([year_2014[1], year_2015[1], year_2016[1], year_2017[1], year_2018[1], year_2019[1], year_2020[1]])
 
     # Now sending for plotting specifying filename, format, xlabel, ylabel
     print("Generating plots...")
