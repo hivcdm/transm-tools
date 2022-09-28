@@ -382,7 +382,7 @@ if __name__ == '__main__':
                 newenroll = 0
 
                 # this ignores the failed runs in calibrations
-                if len(nodal_data) <= 600:
+                if len(nodal_data) <= 1000:
                     continue
                 # Create the yearly data table
                 # TODO: It discounts the last two months of simulation
