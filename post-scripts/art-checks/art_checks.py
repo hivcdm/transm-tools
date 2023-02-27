@@ -425,93 +425,24 @@ if __name__ == '__main__':
                 checks_2019 = []
                 checks_2020 = []
 
-                # First loop through all of the yearly data!
-                for i in range(0, len(nodal_table)):
-                    # Perform Checks!
+                # First loop through all of the yearly data!# Define a list of years to check
+                years = [2014, 2015, 2016, 2017, 2018, 2019, 2020]
 
-                    # 2014 Checks!
-                    if nodal_table[i].year == 2014:
-                        checks_2014 = perform_all_checks(nodal_table[i], year_2014)
+                # Loop over each year in the list
+                for year in years:
+                    # Loop over each nodal_table object
+                    for nodal in nodal_table:
+                        # Check if the nodal_table object corresponds to the current year
+                        if nodal.year == year:
+                            # Perform the checks for the current year
+                            checks = perform_all_checks(nodal, year)
 
-                        # First outputs the Pass/Fail outputs
-                        f1.write("2014:\t " + checks_2014[0][0] + "\t\t" + checks_2014[1][0] + "\t\t" +
-                                 checks_2014[2][0] + "\n")
+                            # Print the results to file f1
+                            f1.write(str(year) + ":\t " + checks[0][0] + "\t\t" + checks[1][0] + "\t\t" + checks[2][0] + "\n")
 
-                        # Then outputs the numerics
-                        f2.write("2014:\t " + reduce_digits(checks_2014[0][1]) + "\t\t" +
-                                 reduce_digits(checks_2014[1][1]) + "\t\t" + reduce_digits(checks_2014[2][1]) + "\n")
+                            # Print the results to file f2
+                            f2.write(str(year) + ":\t " + reduce_digits(checks[0][1]) + "\t\t" + reduce_digits(checks[1][1]) + "\t\t" + reduce_digits(checks[2][1]) + "\n")
 
-                    # 2015 Checks!
-                    if nodal_table[i].year == 2015:
-                        checks_2015 = perform_all_checks(nodal_table[i], year_2015)
-
-                        # First outputs the Pass/Fail outputs
-                        f1.write("2015:\t " + checks_2015[0][0] + "\t\t" + checks_2015[1][0] + "\t\t" +
-                                 checks_2015[2][0] + "\n")
-
-                        # Then outputs the numerics
-                        f2.write("2015:\t " + reduce_digits(checks_2015[0][1]) + "\t\t" +
-                                 reduce_digits(checks_2015[1][1]) + "\t\t" + reduce_digits(checks_2015[2][1]) + "\n")
-
-                    # 2016 Checks!
-                    if nodal_table[i].year == 2016:
-                        checks_2016 = perform_all_checks(nodal_table[i], year_2016)
-
-                        # First outputs the Pass/Fail outputs
-                        f1.write("2016:\t " + checks_2016[0][0] + "\t\t" + checks_2016[1][0] + "\t\t" +
-                                 checks_2016[2][0] + "\n")
-
-                        # Then outputs the numerics
-                        f2.write("2016:\t " + reduce_digits(checks_2016[0][1]) + "\t\t" +
-                                 reduce_digits(checks_2016[1][1]) + "\t\t" + reduce_digits(checks_2016[2][1]) + "\n")
-
-                    # 2017 Checks!
-                    if nodal_table[i].year == 2017:
-                        checks_2017 = perform_all_checks(nodal_table[i], year_2017)
-
-                        # First outputs the Pass/Fail outputs
-                        f1.write("2017:\t " + checks_2017[0][0] + "\t\t" + checks_2017[1][0] + "\t\t" +
-                                 checks_2017[2][0] + "\n")
-
-                        # Then outputs the numerics
-                        f2.write("2017:\t " + reduce_digits(checks_2017[0][1]) + "\t\t" +
-                                 reduce_digits(checks_2017[1][1]) + "\t\t" +
-                                 reduce_digits(checks_2017[2][1]) + "\n")
-
-                    # 2018 Checks!
-                    if nodal_table[i].year == 2018:
-                        checks_2018 = perform_all_checks(nodal_table[i], year_2018)
-
-                        # First outputs the Pass/Fail outputs
-                        f1.write("2018:\t " + checks_2018[0][0] + "\t\t" + checks_2018[1][0] + "\t\t" +
-                                 checks_2018[2][0] + "\n")
-
-                        # Then outputs the numerics
-                        f2.write("2018:\t " + reduce_digits(checks_2018[0][1]) + "\t\t" +
-                                 reduce_digits(checks_2018[1][1]) + "\t\t" + reduce_digits(checks_2018[2][1]) + "\n")
-
-                    # 2019 Checks!
-                    if nodal_table[i].year == 2019:
-                        checks_2019 = perform_all_checks(nodal_table[i], year_2019)
-
-                        # First outputs the Pass/Fail outputs
-                        f1.write("2019:\t " + checks_2019[0][0] + "\t\t" + checks_2019[1][0] + "\t\t" +
-                                 checks_2019[2][0] + "\n")
-
-                        # Then outputs the numerics
-                        f2.write("2019:\t " + reduce_digits(checks_2019[0][1]) + "\t\t" +
-                                 reduce_digits(checks_2019[1][1]) + "\t\t" + reduce_digits(checks_2019[2][1]) + "\n")
-
-                    if nodal_table[i].year == 2020:
-                        checks_2020 = perform_all_checks(nodal_table[i], year_2020)
-
-                        # First outputs the Pass/Fail outputs
-                        f1.write("2020:\t " + checks_2020[0][0] + "\t\t" + checks_2020[1][0] + "\t\t" +
-                                 checks_2020[2][0] + "\n")
-
-                        # Then outputs the numerics
-                        f2.write("2020:\t " + reduce_digits(checks_2020[0][1]) + "\t\t" +
-                                 reduce_digits(checks_2020[1][1]) + "\t\t" + reduce_digits(checks_2020[2][1]) + "\n")
 
 
                 # Appending numerics for plotting
