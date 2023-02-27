@@ -1,2 +1,2 @@
 # transm-tools
-Toolbox for pre/post-processing the CDM models
+This is a collection of Python and BASH scripts that cover model preparation, job submission, and post-processing for transm code.
