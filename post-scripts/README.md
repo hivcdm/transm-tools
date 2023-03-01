@@ -1,4 +1,5 @@
 ##Post Processing Tools
+
 ###art_checks.py
 This is the script to analyse the ART output from the CDM code (a.k.a `ARTRollOut.xls`). It gives out two separate `txt` files one shows checks either passed or failed `check_summary_passfail_<DEMSTR>.txt` and the other shows the numerical outputs `check_summary_numerics_<DEMSTR>.txt`. Also it generates the plots showing the outcome of simulation between 2014 and 2019 and compare to baseline data. The `<DEMSTR>` is a suffix for racial demography of interest.
 
@@ -17,6 +18,7 @@ An example of running the script:
 an example of the script for MAMI analysis is:
 
     python3 art-checks.py 2007 600 . WHITE
+
 ### grab_calib_stats.py
 The following script retrieves the PASS/FAIL status of the behavioral checks performed during calibration runs. It produces two output files: `CalibOutputs_list.csv`, which gathers the calculated created population characteristics (e.g. prevalence of different partnerships) and whether they passed or failed the behavioral checks; and `PassedID_list.csv`, which records the run IDs of the successful runs.
 
