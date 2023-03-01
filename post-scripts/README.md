@@ -2,7 +2,7 @@
 
 ### art_checks.py
 
-This is the script to analyse the ART output from the CDM code (a.k.a `ARTRollOut.xls`). It gives out two separate `txt` files one shows checks either passed or failed `check_summary_passfail_<DEMSTR>.txt` and the other shows the numerical outputs `check_summary_numerics_<DEMSTR>.txt`. Also it generates the plots showing the outcome of simulation between 2014 and 2019 and compare to baseline data. The `<DEMSTR>` is a suffix for racial demography of interest.
+This script analyzes the ART output from the CDM code, also known as `ARTRollOut.xls`. It generates two separate txt files, one indicating whether checks have passed or failed (`check_summary_passfail_<demographic_type>.txt`), and the other displaying the numerical outputs (`check_summary_numerics_<demographic_type>.txt`). In addition, the script creates plots that show the simulation results between 2014 and 2019 and compares them to baseline data. The `<demographic_type>` suffix corresponds to the racial demography of interest.
 
 An example of running the script:
 
