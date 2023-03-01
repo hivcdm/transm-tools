@@ -21,6 +21,7 @@ an example of the script for MAMI analysis is:
     python3 art-checks.py 2007 600 . WHITE
 
 ### grab_calib_stats.py
+
 The following script retrieves the PASS/FAIL status of the behavioral checks performed during calibration runs. It produces two output files: `CalibOutputs_list.csv`, which gathers the calculated created population characteristics (e.g. prevalence of different partnerships) and whether they passed or failed the behavioral checks; and `PassedID_list.csv`, which records the run IDs of the successful runs.
 
 An example of running the script:
@@ -29,17 +30,19 @@ An example of running the script:
 
 which looks for results to grab in `tests/` directory and store the output file in `./`
 
-###combine_csv.py
+### combine_csv.py
+
 This small script generates an output file called `combined.csv`, which contains the input parameters selected during the Bayesian Melding process (as listed in `BM_list.csv`) and their corresponding results (as found in `CalibOutputs_list.csv`), all merged together.
 
 This will be helpful for running learner codes where machine learning codes reconstruct passing runs!
 
 ### weights_runs.py
+
 This script weights all passed runs after the calibration run is finished. By calling the `PassedID_list.csv` and locating passed files and look inside the population and art rollout solution files.
 
 and example of running the script:
 
-    python3 run-Weighter.py <arg_year> <arg_month> <arg_path_to_batch> <arg_generic_filename>
+    python3 weights_run.py <arg_year> <arg_month> <arg_path_to_batch> <arg_generic_filename>
 
 where
 
@@ -50,3 +53,7 @@ where
 `<arg_path_to_batch>`: is path to the batch results giving the current path (e.g. results/)
 
 `<arg_generic_filename>`: is a string to input the generic filenames. (e.g. MIAMI_test0_)
+
+an example of the script for MAMI analysis is:
+
+    python3 weights_run.py 2007 600 test/ MIAMI_test_
