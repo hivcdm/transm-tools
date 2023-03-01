@@ -1,0 +1,1068 @@
+<simulation version="4.5">
+  <debugLevel>0</debugLevel>
+  <duration>1200xy</duration>
+  <fixedSeed>0</fixedSeed>
+  <monthOf1990>600</monthOf1990>
+  <traceFiles>
+    <population enabled="true" tossIfCalibFail="false">
+      <extension>Population.xls</extension>
+    </population>
+    <infection enabled="true" tossIfCalibFail="false">
+      <extension>Infections.xls</extension>
+    </infection>
+    <partnership enabled="true" tossIfCalibFail="false">
+      <extension>Partnership.xls</extension>
+    </partnership>
+    <survival enabled="false" tossIfCalibFail="true">
+      <extension>Survival.xls</extension>
+    </survival>
+    <costEffectiveness enabled="false" tossIfCalibFail="true">
+      <extension>CE.xls</extension>
+      <condomCost>0.5</condomCost>
+      <circumcisionCost>500</circumcisionCost>
+      <prEPCost>1</prEPCost>
+      <vaginalMicrobicideCost>1</vaginalMicrobicideCost>
+    </costEffectiveness>
+    <clinical enabled="true" tossIfCalibFail="true">
+      <extension>Clinical.xls</extension>
+    </clinical>
+    <events enabled="false" tossIfCalibFail="true">
+      <extension>Events.xls</extension>
+    </events>
+    <singlePerson enabled="false" tossIfCalibFail="true">
+      <extension>SinglePerson.xls</extension>
+      <numberToTracePerAgeRange>15</numberToTracePerAgeRange>
+      <numberNewbornsToTrace>500</numberNewbornsToTrace>
+      <monthTraceNewborns>600</monthTraceNewborns>
+      <tracePrevalentCases>1</tracePrevalentCases>
+    </singlePerson>
+    <lifeExpectancy enabled="false" tossIfCalibFail="true">
+      <extension>LE.xls</extension>
+      <medianConfidenceInterval>0.95</medianConfidenceInterval>
+      <time>660</time>
+      <time>780</time>
+      <time>900</time>
+      <time>1020</time>
+      <time>1140</time>
+    </lifeExpectancy>
+    <prepOutcomes enabled="true" tossIfCalibFail="false">
+      <extension>PrepOutcomes.xls</extension>
+    </prepOutcomes>
+    <partnerAcquisition enabled="false" tossIfCalibFail="true">
+      <extension>PartAcq.xls</extension>
+      <time>6</time>
+      <time>60</time>
+      <time>120</time>
+      <time>599</time>
+      <time>660</time>
+    </partnerAcquisition>
+    <partnerNetwork enabled="false" tossIfCalibFail="false">
+      <time>6</time>
+      <time>60</time>
+      <time>120</time>
+      <time>599</time>
+      <time>660</time>
+      <time>1020</time>
+    </partnerNetwork>
+    <calibrationStatistics enabled="true" tossIfCalibFail="false">
+      <extension>CalibStats.xls</extension>
+    </calibrationStatistics>
+    <artRollout enabled="true" tossIfCalibFail="false">
+      <extension>ARTRollout.xls</extension>
+    </artRollout>
+    <shiftedOutcomes enabled="false" tossIfCalibFail="true">
+      <extension>ShiftedOutcomes.xls</extension>
+    </shiftedOutcomes>
+  </traceFiles>
+  <concurrencyDefinition>
+    <definition id="0">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="1">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="2">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="3">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="4">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="5">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="6">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="7">
+      <minNeeded>2</minNeeded>
+      <allow>0</allow>
+    </definition>
+    <definition id="8">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="9">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="10">
+      <minNeeded>2</minNeeded>
+      <allow>1</allow>
+    </definition>
+    <definition id="11">
+      <minNeeded>2</minNeeded>
+      <allow>0</allow>
+    </definition>
+    <definition id="12">
+      <minNeeded>2</minNeeded>
+      <allow>0</allow>
+    </definition>
+    <definition id="13">
+      <minNeeded>2</minNeeded>
+      <allow>0</allow>
+    </definition>
+    <definition id="14">
+      <minNeeded>2</minNeeded>
+      <allow>0</allow>
+    </definition>
+    <definition id="15">
+      <minNeeded>2</minNeeded>
+      <allow>0</allow>
+    </definition>
+  </concurrencyDefinition>
+  <calibration enabled="true">
+    <monthOfCalibration>600</monthOfCalibration> 
+    <partnershipOutcomes>
+      <steadyPrev> <!-- NMR-->
+        <popOfInterest>0</popOfInterest>
+        <lwrBound>0.340</lwrBound> <!--Total Married Miami,2020,  NMR-->
+        <uprBound>0.570</uprBound> <!-- Total Married living and not living together Herbenick NMR-->
+      </steadyPrev>
+      <casualPrev><!-- NMR-->
+        <popOfInterest>0</popOfInterest>  
+        <lwrBound>0.056</lwrBound> <!-- Women Herbenick, NMR-->
+        <uprBound>0.203</uprBound> <!-- Male, Sataras at al, NMR-->
+      </casualPrev>
+      <steadyMSMPrev>
+        <popOfInterest>0</popOfInterest>  
+        <lwrBound>0.053</lwrBound> 
+        <uprBound>0.428</uprBound> 
+      </steadyMSMPrev>    
+      <regularMSMPrev>
+        <popOfInterest>0</popOfInterest>  
+        <lwrBound>0.019</lwrBound> 
+        <uprBound>0.394</uprBound> 
+      </regularMSMPrev>
+      <casualMSMPrev>
+        <popOfInterest>0</popOfInterest>  
+        <lwrBound>0.073</lwrBound> 
+        <uprBound>0.518</uprBound> 
+      </casualMSMPrev>
+      <cswPrev> <!-- Proportion of Male that had sex with a CSW, NMR-->
+        <popOfInterest>0</popOfInterest>
+        <lwrBound>0.032</lwrBound> <!-- Herbenick, NMR-->
+        <uprBound>0.087</uprBound> <!-- Decker, overall, NMR-->
+      </cswPrev>
+      <propInCon> <!-- Concurrency??? NMR-->
+        <popOfInterest>1</popOfInterest>
+        <lwrBound>0.113</lwrBound> <!-- Hamiltona, NMR-->
+        <uprBound>0.190</uprBound> <!-- Hamiltona, NMR-->
+      </propInCon> 
+      <femaleCasualPrev> 
+        <ratio>1</ratio>
+      </femaleCasualPrev>
+      <femalePropInCon> 
+        <ratio>1</ratio>
+      </femalePropInCon>
+      <femaleNumActsLRtoHR> 
+        <ratio>1</ratio>
+      </femaleNumActsLRtoHR>
+      <numActs> 
+        <popOfInterest>0</popOfInterest>
+        <lwrBound>0</lwrBound>
+        <uprBound>31</uprBound>
+      </numActs>
+    </partnershipOutcomes>
+    <yearlyIncidenceRanges> <!-- NMR --> 
+      <yearlyIncidenceRange time="648" lower="0.0001518" upper="0.0013660"/> <!-- 2011,Changed to Miami data, previously: time="816" lower="0.0066" upper="0.0224"-->
+      <!--<yearlyIncidenceRange time="696" lower="0.0003712" upper="0.0014849"/> 2004,Changed to Miami data, check notes, previoulsy: "864" lower="0.0043" upper="0.0227"-->
+    </yearlyIncidenceRanges>
+  </calibration>
+  <population id="Miami">
+    <ageOfMajority>17</ageOfMajority>
+    <initialState useCounts="false">
+      <size>1000000</size>
+      <useCounts>false</useCounts>
+      <entityDistributions>
+        <ageRangeDistributions>
+          <ageRange lower="0" upper="14">0.17</ageRange> <!-- Florida Health Charts 2019 NMR-->
+          <ageRange lower="15" upper="19">0.06</ageRange>
+          <ageRange lower="20" upper="24">0.06</ageRange>
+          <ageRange lower="25" upper="34">0.14</ageRange>
+          <ageRange lower="35" upper="44">0.14</ageRange>
+          <ageRange lower="45" upper="54">0.15</ageRange>
+          <ageRange lower="55" upper="100">0.28</ageRange>
+        </ageRangeDistributions>
+        <demographicDistributions>
+          <gender MALE="0.49" FEMALE="0.51"/> <!-- Florida Health Charts 2019 NMR-->
+          <orientation MSW="0.925" MSM="0.053" MSMW="0.022"/> <!-- LIEB 2007, and NHBS NMR-->
+          <raceAndEthnicityProfiles>
+            <raceAndEthnicity type="WHITE:NON_HISPANIC">0.13</raceAndEthnicity> <!-- Florida Health Charts 2019 NMR, POPULATION TAB CDM PARAMETERS-->
+            <raceAndEthnicity type="WHITE:HISPANIC">0.69</raceAndEthnicity>
+            <raceAndEthnicity type="BLACK:NON_HISPANIC">0.16</raceAndEthnicity>
+            <raceAndEthnicity type="OTHER:NON_HISPANIC">0.02</raceAndEthnicity>
+          </raceAndEthnicityProfiles>
+        </demographicDistributions>
+      </entityDistributions>
+    </initialState>
+    <births useBirthRate="false"> <!-- I'm using the Fertility Rate, NMR-->
+      <birthRate>0.0111</birthRate>
+      <fertilityRate>
+        <rateForAgeRange lower="15" upper="44">0.00520</rateForAgeRange> <!-- monthly, MIAMI, florida health charts rate 2019-->
+      </fertilityRate>
+      <demographicDistributions>
+        <gender MALE="0.49" FEMALE="0.51"/> <!-- Florida Health Charts 2019 NMR-->
+        <orientation MSW="0.925" MSM="0.053" MSMW="0.022"/> <!-- LIEB and NHBS NMR-->
+        <raceAndEthnicityProfiles>
+          <raceAndEthnicity type="WHITE:NON_HISPANIC">0.13</raceAndEthnicity> <!-- Florida Health Charts 2019 NMR-->
+          <raceAndEthnicity type="WHITE:HISPANIC">0.69</raceAndEthnicity>
+          <raceAndEthnicity type="BLACK:NON_HISPANIC">0.16</raceAndEthnicity>
+          <raceAndEthnicity type="OTHER:NON_HISPANIC">0.02</raceAndEthnicity>
+        </raceAndEthnicityProfiles>
+      </demographicDistributions>
+    </births>
+    <initialInfections>
+      <delay>600</delay>
+      <chanceSeedChronicInfection>0.98</chanceSeedChronicInfection> <!-- no info for 1996 (prior 2014), ratio:ND/(Prev-ND) 2007, FROM Irene Hall 2010, AND FDOH, NMR -->
+      <useCoefficients>true</useCoefficients> 
+      <seedPrevalence>0.0097</seedPrevalence> <!-- FDOH, Change to 1996 Miami, NO data for 1996, for now seed at 2007, Cases:23,704, Pop: 2,455,829, NMR-->
+      <!-- FEMALE --> <!-- previous comments, NMR -->
+      <!-- male are 5x female; black 3x white and latino set = 1 (same as whites); high risk is 3x low; msm/msmw is 67x msw , DAN and NMR 02 13 2023-->
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">1</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">1</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">3</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">1</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">3</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">3</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">9</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">3</profile>
+      <!-- CSW are 10x more than NON_CSW -->
+      <profile bucket="SA:FEMALE:MSW:*:CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">30</profile>
+      <profile bucket="SA:FEMALE:MSW:*:CSW:WHITE:HISPANIC" risk="high" age-range="17-49">30</profile>
+      <profile bucket="SA:FEMALE:MSW:*:CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">90</profile>
+      <profile bucket="SA:FEMALE:MSW:*:CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">30</profile>
+      <!-- Low Risk Male -->
+      <!-- male are 5x female; black 3x white and latino set = 1 (same as whites); high risk is 3x low; msm/msmw is 67x msw , DAN and NMR 02 13 2023-->
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">5</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">5</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">5</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <!-- High Risk Male -->
+      <!-- male are 5x female; black 3x white and latino set = 1 (same as whites); high risk is 3x low; msm/msmw is 67x msw , DAN and NMR 02 13 2023-->
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">45</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">3015</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">3015</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+    </initialInfections>
+    <transmissionCoefficients>
+      <maleToFemale> <!-- Changed using Dan's Table, NMR-->
+        <hvl0>0.0001</hvl0>
+        <hvl1>0.0001</hvl1>
+        <hvl2>0.0011</hvl2>
+        <hvl3>0.0012</hvl3>
+        <hvl4>0.0014</hvl4>
+        <hvl5>0.0023</hvl5>
+        <hvl6>0.0023</hvl6>
+        <primary>0.00810</primary>
+        <lateStage>0.00430</lateStage>
+      </maleToFemale>
+      <femaleToMale>
+        <hvl0>0.0001</hvl0>
+        <hvl1>0.0001</hvl1>
+        <hvl2>0.0011</hvl2>
+        <hvl3>0.0012</hvl3>
+        <hvl4>0.0014</hvl4>
+        <hvl5>0.0023</hvl5>
+        <hvl6>0.0023</hvl6>
+        <primary>0.00810</primary>
+        <lateStage>0.00430</lateStage>
+      </femaleToMale>
+      <maleToMale>
+        <hvl0>0.0008</hvl0>
+        <hvl1>0.0008</hvl1>
+        <hvl2>0.0088</hvl2>
+        <hvl3>0.0096</hvl3>
+        <hvl4>0.0110</hvl4>
+        <hvl5>0.0180</hvl5>
+        <hvl6>0.0180</hvl6>
+        <primary>0.0650</primary>
+        <lateStage>0.0344</lateStage>
+      </maleToMale>
+    </transmissionCoefficients>
+    <preExposureProphylaxis>
+      <prepEfficacy>0.80</prepEfficacy>
+      <prepDefaults>
+        <prepEligibility>
+          <!-- monthSinceLastHIVTest -->
+          <!-- HIVStatus (unknown if passed 6 months) -->
+          <partnerCount>1</partnerCount> <!-- ???? what is this. EXPLAIN THIS SECTION, NMR -->
+          <partnerStatus>any-positive</partnerStatus>
+          <partnerRiskLevel>high</partnerRiskLevel>
+          <monthsSinceUnprotectedAct>12</monthsSinceUnprotectedAct>
+        </prepEligibility>
+        <prepAccess>0.0166</prepAccess> <!-- THIS SECTION IS GOING TO CHANGE, I HAVEN'T MODIFIED THESE ESTIMATES, NMR -->
+        <prepAdherence>1</prepAdherence>       
+        <prepRetention>0.0516</prepRetention>       
+        <prepReturnToCare>0.0166</prepReturnToCare>
+      </prepDefaults>
+      <prepProfiles>
+        <demographic bucket="SA:MALE:MSW:*:*:*:*"> <!--Remove what you don't have, NMR-->
+          <prepAccess>0.0025</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0233</prepRetention>
+          <prepReturnToCare>0.0025</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSMW:*:*:WHITE:NON_HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSMW:*:*:WHITE:HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSMW:*:*:BLACK:NON_HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSMW:*:*:BLACK:HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSM:*:*:WHITE:NON_HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSM:*:*:WHITE:HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSM:*:*:BLACK:NON_HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:MALE:MSM:*:*:BLACK:HISPANIC">
+          <prepAccess>0.0166</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0516</prepRetention>
+          <prepReturnToCare>0.0166</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:NON_CSW:BLACK:HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:CSW:WHITE:NON_HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:CSW:WHITE:HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:CSW:BLACK:NON_HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+        <demographic bucket="SA:FEMALE:MSW:*:CSW:BLACK:HISPANIC">
+          <prepAccess>0.0033</prepAccess>
+          <prepAdherence>1</prepAdherence>
+          <prepRetention>0.0183</prepRetention>
+          <prepReturnToCare>0.0033</prepReturnToCare>
+        </demographic>
+      </prepProfiles>
+    </preExposureProphylaxis>
+    <entities>
+      <entity type="male">
+        <allowedRaceAndEthnicities>
+          <allowedRace race="BLACK">
+            <allowedEthnicity ethnicity="NON_HISPANIC"/>
+          </allowedRace>
+          <allowedRace race="WHITE">
+            <allowedEthnicity ethnicity="NON_HISPANIC"/>
+            <allowedEthnicity ethnicity="HISPANIC"/>
+          </allowedRace>
+          <allowedRace race="OTHER">
+            <allowedEthnicity ethnicity="NON_HISPANIC"/>
+          </allowedRace>
+        </allowedRaceAndEthnicities>
+        <behavior>
+          <cswEndAge>50</cswEndAge>
+          <!-- chanceBecomeSexWorker can't be 0.00. Include just enough to ignore -->
+          <chanceBecomeSexWorker>0.001</chanceBecomeSexWorker> <!-- Leve it like it is, 03 21 2022 (value from Botswana, seemms ok) 03 21 2022, NMR-->
+          <partnerAcqMultWithSteadyHighRisk>1</partnerAcqMultWithSteadyHighRisk> <!-- set it equak = 1, 04 12 2022, NMR-->
+          <partnerAcqMultWithSteadyLowRisk>0.1650410094018775</partnerAcqMultWithSteadyLowRisk> <!--Use the same BM in both low and high risk, 04 07 2022 Changed on 03 21 2022, Saman,NMR-->
+          <highRiskAcqRateMultiplier enabled="true">1.436716789768092</highRiskAcqRateMultiplier> <!-- BM 03 21 2022, NMR-->
+          <highRiskCswAcqRateMultiplier enabled="true">76.59087613163251</highRiskCswAcqRateMultiplier> <!-- BM 03 21 2022, NMR-->
+          <proportionHighRiskCsw>1</proportionHighRiskCsw>
+          <proportionHighRiskNonCsw>0.09360632946558686</proportionHighRiskNonCsw> <!-- BM, 03 21 2022, NMR-->
+          <chanceMsmwChooseMale>0.5</chanceMsmwChooseMale> <!-- Not changed, does have to change??? NMR-->
+          <chanceMsmChooseMsmw>0.29</chanceMsmChooseMsmw> <!-- Not changed, does have to change??? NMR-->
+          <ageDiscounting>
+            <startAgeYrs>50</startAgeYrs>
+            <acquisitionDiscByYr>0.10</acquisitionDiscByYr>
+            <coitalActsDiscByYr>0.10</coitalActsDiscByYr>
+          </ageDiscounting>
+          <assortivity>
+            <riskAssortivity>0.39037345469175244</riskAssortivity> <!-- BM 03 21 2022, NMR - previously : White Males, Hamiltona, I have this for white, black and other, also for females, and MSM, but here is just one line, so used White-Males NMR-->
+            <raceEthnicAssortivity baseline="1.0" useCoefficients="false"> <!-- Not changed, does have to change??? NMR-->
+              <raceAndEthnicity race="WHITE" ethnicity="NON_HISPANIC">0.8390373454691753</raceAndEthnicity><!-- based on Hamiltona 2015 and Laumann 1999-->
+              <raceAndEthnicity race="WHITE" ethnicity="HISPANIC">0.5546522836568454</raceAndEthnicity>
+              <raceAndEthnicity race="BLACK" ethnicity="NON_HISPANIC">0.7556149381876701</raceAndEthnicity>
+              <raceAndEthnicity race="OTHER" ethnicity="NON_HISPANIC">0.8390373454691753</raceAndEthnicity>
+            </raceEthnicAssortivity>
+          </assortivity>
+          <partnershipTypes>
+            <partnership type="steady">
+	      <BreakupRateForMSW>0.002466</BreakupRateForMSW>
+	      <BreakupRateForMSM>0.004233</BreakupRateForMSM>
+              <selectionCriteria>
+                <chanceChooseWithSteady>0.00</chanceChooseWithSteady>
+                <averageYearsYounger>
+                  <distribution type="normal">
+                    <mean>0.3</mean> <!-- Married, husband and wife whithin 1 yr, US Census 2009, NMR-->
+                    <stdDev>6.7</stdDev> <!-- Married, husband 2-3 yrs older, US Census 2009, NMR-->
+                  </distribution>
+                </averageYearsYounger>
+              </selectionCriteria>
+              <lowRisk>
+                <acquisitionRate>
+                  <distribution type="normal">  <!-- NOT changed, in the proposal it says CALIBRATED, NMR-->
+                    <mean>0.006599027408470186</mean> <!-- BM 03 21 2022, previously:I use the lower bound for Steady acq. usin Miami data, NMR-->
+                    <stdDev>0</stdDev> <!-- NOT CHANGED, I DIDN'T FIND IT IN THE EXCEL FILE NMR-->
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth>
+                  <distribution type="poisson">
+                    <mean>9.5</mean>  <!-- From Married Men, Ueda 2020,  own calculation, NMR-->
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal">
+                    <mean>0.198</mean>  <!-- Married vaginal sex,Nasrullah 2017, NMR-->
+                    <stdDev>0.028</stdDev>  <!-- Married vaginal sex,Nasrullah 2017, NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal"> 
+                    <mean>97.2</mean> <!-- Married vaginal sex,Nasrullah, needs to be checked, NMR-->
+                    <stdDev>4.3</stdDev>  <!-- Married vaginal sex,Nasrullah, own calculation, the difference betwen Hisps and Whites, needs to be checked,  NMR-->
+                    <shift>0</shift> <!-- ??? NOT changer, NMR -->
+                  </distribution>
+                </partnershipDurationMth>
+              </lowRisk>
+              <highRisk> <!-- in the Example Input file, the lorisk estimates are used in the hig risk section too, the only difference is the acquisition rate, so I'm copying the above estimates NMR-->
+                <acquisitionRate>
+                  <distribution type="normal"> <!-- NOT changed, in the proposal it says CALIBRATED, NMR-->
+                    <mean>0.009480933473888937</mean> <!-- I use the UPPER bound for Steady acq. usin Miami data, NMR-->
+                    <stdDev>0</stdDev> <!-- NOT CHANGED, I DIDN'T FIND IT IN THE EXCEL FILE NMR-->
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth>
+                  <distribution type="poisson"> <!-- From Married Men, Ueda 2020,  own calculation, NMR-->
+                    <mean>9.5</mean>
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal">
+                    <mean>0.198</mean> <!-- Married vaginal sex,Nasrullah 2017, NMR-->
+                    <stdDev>0.028</stdDev> <!-- Married vaginal sex,Nasrullah 2017, NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal">
+                    <mean>97.2</mean> <!-- Married vaginal sex,Nasrullah, needs to be checked, NMR-->
+                    <stdDev>4.3</stdDev> <!-- Married vaginal sex,Nasrullah, own calculation, the difference betwen Hisps and Whites, neecs to be checked,  NMR-->
+                    <shift>0</shift>  <!-- ??? NOT changer, NMR -->
+                  </distribution>
+                </partnershipDurationMth>
+              </highRisk>
+            </partnership>
+            <partnership type="regular">
+	      <BreakupRateForMSW>0.03049</BreakupRateForMSW>
+	      <BreakupRateForMSM>0.01917</BreakupRateForMSM>	
+              <selectionCriteria>
+                <chanceChooseWithSteady>0.03</chanceChooseWithSteady> <!-- NOT changed, NMR-->
+                <averageYearsYounger>
+                  <distribution type="normal">
+                    <mean>1.06</mean> <!-- Male, Oudekerk 2014, Miami CDM Parameters 2021  NMR-->
+                    <stdDev>1.63</stdDev> <!-- Male, Oudekerk 2014, Miami CDM Parameters 2021  NMR-->
+                  </distribution>
+                </averageYearsYounger>
+              </selectionCriteria>
+              <lowRisk>
+                <acquisitionRate>
+                  <distribution type="normal"> <!-- NOT changed, it the proposal it says CALIBRATED, NMR-->
+                    <mean>0.0017814254270112435</mean> <!--BM 03 21 2022, previously: I use the lower bound for Steady acq. usin Miami data, NMR-->
+                    <stdDev>0</stdDev> <!-- NOT CHANGED, I DIDN'T FIND IT IN THE EXCEL FILE NMR-->
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth> 
+                  <distribution type="poisson"> 
+                    <mean>6.2408252435849825</mean>  <!--BM 03 21 2022, previously: Men, Ueda 2016-2018,  NMR-->
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal"> 
+                    <mean>0.582</mean> <!-- Unmarried Men, Nasrullah 2017,  NMR-->
+                    <stdDev>0.1</stdDev> <!-- calculated as SD between Unmarried Men and Unmarried Women, Nasrullah 2017,  NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal">
+                    <mean>16.8</mean> <!-- average of leangth of romatic realtionships, not married, young adolescents, Lantagne 2017,  NMR-->
+                    <stdDev>11.1</stdDev> <!-- SD of the averages, Lantagne 2017,  NMR-->
+                    <shift>0</shift> <!--??? Not changed, NMR -->
+                  </distribution>
+                </partnershipDurationMth>
+              </lowRisk>
+              <highRisk>
+                <acquisitionRate>
+                  <distribution type="normal"> <!-- NOT changed, it the proposal it says CALIBRATED, NMR-->
+                    <mean>0.0025594038207068463</mean> <!-- I use the UPPER bound for Steady acq. usin Miami data, NMR-->
+                    <stdDev>0</stdDev> <!-- NOT CHANGED, I DIDN'T FIND IT IN THE EXCEL FILE NMR-->
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth>
+                  <distribution type="poisson">
+                    <mean>6.6</mean> <!-- Men, Ueda 2016-2018,  NMR-->
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal">
+                    <mean>0.582</mean> <!-- Unmarried Men, Nasrullah 2017,  NMR-->
+                    <stdDev>0.1</stdDev> <!-- calculated as SD between Unmarried Men and Unmarried Women, Nasrullah 2017,  NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal">
+                    <mean>16.8</mean> <!-- average of leangth of romatic realtionships, not married, young adolescents, Lantagne 2017,  NMR-->
+                    <stdDev>11.1</stdDev> <!-- SD of the averages, Lantagne 2017,  NMR-->
+                    <shift>0</shift> <!--??? Not changed, NMR -->
+                  </distribution>
+                </partnershipDurationMth>
+              </highRisk>
+            </partnership>
+            <partnership type="casual">
+              <selectionCriteria>
+                <chanceChooseWithSteady>0.03</chanceChooseWithSteady> <!-- NOT changed, NMR-->
+                <averageYearsYounger>
+                  <distribution type="normal">
+                    <mean>1.06</mean> <!-- I'm using the same as in Regular partnerships, I (still) dont have date of dration of casual partnership, Male, Oudekerk 2014, Miami CDM Parameters 2021  NMR-->
+                    <stdDev>1.63</stdDev> <!-- The same as above, NMR-->
+                  </distribution>
+                </averageYearsYounger>
+              </selectionCriteria>
+              <lowRisk>
+                <acquisitionRate>
+                  <distribution type="normal">
+                    <mean>0.2312258562964216</mean> <!--BM 03 21 2022, previously: I use the lower bound for Steady acq. usin Miami data, NMR-->
+                    <stdDev>0</stdDev> <!-- NOT CHANGED, I DIDN'T FIND IT IN THE EXCEL FILE NMR-->
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth>
+                  <distribution type="poisson"> <!-- NOT changed, it the proposal it says 1, NMR-->
+                    <mean>1</mean>
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal"> <!-- SAMAN, individul agent: do they sample from this Dist. every time, or do they sample once and then kep it?? -->&gt;
+                    <mean>0.8</mean> <!-- young Male, Staras 2013, Chicago, Other data are similar, except NHBS, NMR-->
+                    <stdDev>0.07</stdDev> <!-- calculated using MALE and FEMALE data, Staras 2013, Chicago, NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal"> <!-- ??? NOT changed, all section left as it was,  NMR-->
+                    <mean>-1</mean>
+                    <stdDev>0</stdDev>
+                    <shift>0</shift>
+                  </distribution>
+                </partnershipDurationMth>
+              </lowRisk>
+              <highRisk>
+                <acquisitionRate>
+                  <distribution type="normal">
+                    <mean>0.33220606996957297</mean> <!-- I use the UPPER bound for Steady acq. usin Miami data, NMR-->
+                    <stdDev>0</stdDev> <!-- NOT CHANGED, I DIDN'T FIND IT IN THE EXCEL FILE NMR-->
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth>
+                  <distribution type="poisson">  <!-- NOT changed, it the proposal it says 1, NMR-->
+                    <mean>1</mean>
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal">
+                    <mean>0.80</mean>  <!-- young Male, Staras 2013, Chicago, Other data are similar, except NHBS, NMR-->
+                    <stdDev>0.07</stdDev> <!-- calculated using MALE and FEMALE data, Staras 2013, Chicago, NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal"> <!-- ??? NOT changed, all section left as it was,  NMR-->
+                    <mean>-1</mean>
+                    <stdDev>0</stdDev>
+                    <shift>0</shift>
+                  </distribution>
+                </partnershipDurationMth>
+              </highRisk>
+            </partnership>
+            <partnership type="csw"> 
+              <selectionCriteria>
+                <chanceChooseWithSteady>0.00</chanceChooseWithSteady> <!-- NOT changed, NMR-->
+                <averageYearsYounger>
+                  <distribution type="normal">
+                    <mean>1.06</mean> <!-- NOT changed, I don't have info abou it, (not yet??) NMR-->
+                    <stdDev>1.63</stdDev> <!-- NOT changed, I don't have info abou it, (not yet??) NMR-->
+                  </distribution>
+                </averageYearsYounger>
+              </selectionCriteria>
+              <lowRisk>
+                <acquisitionRate>
+                  <distribution type="normal">
+                    <mean>0.0002722486051463616</mean> <!--BM 03 21 2022, previously: NOT changed, Excel File (Par_Acq_Conversion) is not clear, NMR-->
+                    <stdDev>0</stdDev>
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth>
+                  <distribution>
+                    <type>Poisson</type> 
+                    <mean>1</mean> <!-- NOT changed, it the proposal it says 1, NMR-->
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal">
+                    <mean>0.76</mean> <!-- Men 18-35 yrs Boston, Decker 2008, I have date Of hispanic immigrants 91.7% reported condom use diffrente paper tough, NMR-->
+                    <stdDev>0.21</stdDev>  <!-- NOT changed, I don't have data to calculate a SD, NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal"> <!-- NOT changed, it the proposal it says 0, NMR-->
+                    <mean>-1</mean>
+                    <stdDev>0</stdDev>
+                    <shift>0</shift>
+                  </distribution>
+                </partnershipDurationMth>
+              </lowRisk>
+              <highRisk>
+                <acquisitionRate>
+                  <distribution type="normal">
+                    <mean>0.020851759193774713</mean> <!-- BM NMR 04 08 2022-->
+                    <stdDev>0</stdDev>
+                  </distribution>
+                </acquisitionRate>
+                <coitalEventsPerMonth>
+                  <distribution type="poisson">
+                    <mean>1</mean> <!-- NOT changed, it the proposal it says 1, NMR-->
+                  </distribution>
+                </coitalEventsPerMonth>
+                <chanceCondomUsePerEvent>
+                  <distribution type="normal">
+                    <mean>0.76</mean> <!-- Men 18-35 yrs Boston, Decker 2008, I have date Of hispanic immigrants 91.7% reported condom use diffrente paper tough, NMR-->
+                    <stdDev>0.21</stdDev> <!-- NOT changed, I don't have data to calculate a SD, NMR-->
+                  </distribution>
+                </chanceCondomUsePerEvent>
+                <partnershipDurationMth>
+                  <distribution type="shifted-log-normal">
+                    <mean>-1</mean> <!-- NOT changed, it the proposal it says 0, NMR-->
+                    <stdDev>0</stdDev>
+                    <shift>0</shift>
+                  </distribution>
+                </partnershipDurationMth>
+              </highRisk>
+            </partnership>
+          </partnershipTypes>
+          <maxPartnershipRejections>0</maxPartnershipRejections>
+        </behavior>
+        <health>
+          <proportionMaleCircumcised>0.378</proportionMaleCircumcised> <!-- Florida Overal Rate, neonates, 2016 NMR-->
+          <circumcisionProtectEfficacy>0.56</circumcisionProtectEfficacy> <!-- NOT changed, don't have data yet, NMR-->
+          <condomProtectEfficacy>0.8</condomProtectEfficacy> <!-- NOT changed, don't have data yet (??), NMR-->
+          <preExposureProphylaxisEfficacy>0.80</preExposureProphylaxisEfficacy> <!-- NOT changed, don't have data yet (??), NMR-->
+        </health>
+      </entity>
+      <entity type="female">
+        <behavior>
+          <cswEndAge>50</cswEndAge> <!-- US referece, NMR-->
+          <chanceBecomeSexWorker>0.008973137299774251</chanceBecomeSexWorker> <!--BM 03 21 2022, NMR-->
+          <!-- Median from Botswana BM Rates -->
+          <proportionHighRiskCsw>1</proportionHighRiskCsw> <!-- ??? NOT changed, NMR-->
+          <proportionHighRiskNonCsw>0.21758229228773127</proportionHighRiskNonCsw> <!--BM 03 21 2022, NMR-->
+          <!-- Median from Botswana BM Rates -->
+        </behavior>
+        <health>
+          <preExposureProphylaxisEfficacy>0.80</preExposureProphylaxisEfficacy> <!-- NOT changed, don't have data yet, NMR-->
+          <vaginalMicrobicideEfficacy>0</vaginalMicrobicideEfficacy> <!-- NOT changed, don't have data yet, NMR-->
+        </health>
+      </entity>
+    </entities>
+  </population>
+  <interventions>
+    <cepacIntervention enabled="true">
+      <cepacTreatmentFiles>
+        <treatmentFile>
+          <time>0</time>
+          <fileName>07212021B_NoART.in</fileName> <!-- I only replaced the NON-AIDS MORTALITY IN THE .IN FILE, HERE i USE THE AVERAGE FROM 2010 TO 2019, Male and Women Separately, NMR-->
+          <fileNumber>0</fileNumber>
+        </treatmentFile>    
+      </cepacTreatmentFiles>
+    </cepacIntervention>
+    <artRolloutIntervention enabled="true"> <!-- FROM THIS LINE UNTIL THE END, I HAVEN'T AND WON'T CHANGE ANYTHIN UNTIL WE TALK WITH DAN, NMR-->
+      <dynamicTreatmentScaling enabled="true">
+        <feedbackPeriod>-1</feedbackPeriod>
+      </dynamicTreatmentScaling>
+      <rolloutTreatmentFiles>
+        <rolloutFile>
+          <time>0</time>
+          <fileName>07212021B_NoART.in</fileName>
+          <fileNumber>0</fileNumber>
+          <popToApply>0</popToApply>
+        </rolloutFile>
+		<!-- Rollout starts in 2007 and continue with the same strategy until all 2013, NMR-->
+		<!-- Feb 1st 2007 (time 600 is January), changed to model #62, NMR-->
+		<rolloutFile>
+          <time>601</time> <!-- OTHERS O-->
+          <fileName>62M_14_H44m.in</fileName>
+          <fileNumber>1</fileNumber>
+          <popToApply>7</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>601</time>
+          <fileName>62M_14_B44m.in</fileName>
+          <fileNumber>2</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>601</time>
+          <fileName>62M_14_H44m.in</fileName>
+          <fileNumber>3</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>601</time>
+          <fileName>62M_14_W44n.in</fileName>
+          <fileNumber>4</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+		
+		<!-- we create a new set of  IN files using linear aproximations for LTC, LTF and RTC between 2013 and 2019, NMR-->
+		<!-- Jan 1st 2014, NMR-->
+		<rolloutFile> <!-- OTHERS O-->
+          <time>684</time> 
+          <fileName>63M_14_H44m.in</fileName>
+          <fileNumber>5</fileNumber>
+          <popToApply>7</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B1-->
+          <time>684</time>
+          <fileName>63M_14_B44m.in</fileName>
+          <fileNumber>6</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H1-->
+          <time>684</time>
+          <fileName>63M_14_H44m.in</fileName>
+          <fileNumber>7</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W1-->
+          <time>684</time>
+          <fileName>63M_14_W44n.in</fileName>
+          <fileNumber>8</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+	
+	<!-- Jan 1st 2015, NMR-->
+		<rolloutFile> <!-- OTHERS O-->
+          <time>696</time> 
+          <fileName>64M_14_H44m.in</fileName>
+          <fileNumber>9</fileNumber>
+          <popToApply>7</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>696</time>
+          <fileName>64M_14_B44m.in</fileName>
+          <fileNumber>10</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>696</time>
+          <fileName>64M_14_H44m.in</fileName>
+          <fileNumber>11</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>696</time>
+          <fileName>64M_14_W44n.in</fileName>
+          <fileNumber>12</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+		
+		<!-- Jan 1st 2016, NMR-->
+		<rolloutFile> 
+          <time>708</time> <!-- OTHERS O-->
+          <fileName>65M_14_H44m.in</fileName>
+          <fileNumber>13</fileNumber>
+          <popToApply>7</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>708</time>
+          <fileName>65M_14_B44m.in</fileName>
+          <fileNumber>14</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>708</time>
+          <fileName>65M_14_H44m.in</fileName>
+          <fileNumber>15</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>708</time>
+          <fileName>65M_14_W44n.in</fileName>
+          <fileNumber>16</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+		
+		<!-- Jan 1st 2017, NMR-->
+		<rolloutFile> <!-- OTHERS O-->
+          <time>720</time>
+          <fileName>66M_14_H44m.in</fileName>
+          <fileNumber>17</fileNumber>
+          <popToApply>7</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>720</time>
+          <fileName>66M_14_B44m.in</fileName>
+          <fileNumber>18</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>720</time>
+          <fileName>66M_14_H44m.in</fileName>
+          <fileNumber>19</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>720</time>
+          <fileName>66M_14_W44n.in</fileName>
+          <fileNumber>20</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+		
+		<!-- Jan 1st 2018, NMR-->
+		<rolloutFile> <!-- OTHERS O-->
+          <time>732</time>
+          <fileName>67M_14_H44m.in</fileName>
+          <fileNumber>21</fileNumber>
+          <popToApply>7</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>732</time>
+          <fileName>67M_14_B44m.in</fileName>
+          <fileNumber>22</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>732</time>
+          <fileName>67M_14_H44m.in</fileName>
+          <fileNumber>23</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>732</time>
+          <fileName>67M_14_W44n.in</fileName>
+          <fileNumber>24</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+		
+		<!-- Jan 1st 2019, NMR-->
+		<rolloutFile> <!-- OTHERS O-->
+          <time>744</time>
+          <fileName>68M_14_H44m.in</fileName>
+          <fileNumber>25</fileNumber>
+          <popToApply>0</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>744</time>
+          <fileName>68M_14_B44m.in</fileName>
+          <fileNumber>26</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>744</time>
+          <fileName>68M_14_H44m.in</fileName>
+          <fileNumber>27</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>744</time>
+          <fileName>68M_14_W44n.in</fileName>
+          <fileNumber>28</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+		
+      </rolloutTreatmentFiles>
+      <rolloutEligibility enabled="false">
+        <criteria name="OIHist">
+          <rank>1</rank>
+          <OI0>0</OI0>
+          <OI1>0</OI1>
+          <OI2>0</OI2>
+          <OI3>0</OI3>
+          <OI4>0</OI4>
+          <OI5>0</OI5>
+          <OI6>0</OI6>
+          <OI7>0</OI7>
+          <OI8>1</OI8>
+          <OI9>1</OI9>
+          <OI10>1</OI10>
+          <OI11>1</OI11>
+          <OI12>0</OI12>
+          <OI13>1</OI13>
+          <OI14>0</OI14>
+          <numOIToStart>1</numOIToStart>
+        </criteria>
+        <criteria name="CD4">
+          <rank>2</rank>
+          <CD4Upp>-1</CD4Upp>
+          <CD4Lwr>-1</CD4Lwr>
+        </criteria>
+        <criteria name="CD4OIHist">
+          <rank>3</rank>
+          <CD4Upp>-1</CD4Upp>
+          <CD4Lwr>-1</CD4Lwr>
+          <OI0>0</OI0>
+          <OI1>0</OI1>
+          <OI2>0</OI2>
+          <OI3>0</OI3>
+          <OI4>0</OI4>
+          <OI5>0</OI5>
+          <OI6>0</OI6>
+          <OI7>0</OI7>
+          <OI8>0</OI8>
+          <OI9>0</OI9>
+          <OI10>0</OI10>
+          <OI11>0</OI11>
+          <OI12>0</OI12>
+          <OI13>0</OI13>
+          <OI14>0</OI14>
+        </criteria>
+        <criteria name="HVL">
+          <rank>4</rank>
+          <HVLUpp>-1</HVLUpp>
+          <HVLLwr>-1</HVLLwr>
+        </criteria>
+        <criteria name="CD4HVL">
+          <rank>5</rank>
+          <CD4Upp>-1</CD4Upp>
+          <CD4Lwr>-1</CD4Lwr>
+          <HVLUpp>-1</HVLUpp>
+          <HVLLwr>-1</HVLLwr>
+        </criteria>
+      </rolloutEligibility>
+      <targetRolloutProportions>
+	    <target year="1989">1</target>
+		<target year="1990">1</target>
+		<target year="1991">1</target>
+		<target year="1992">1</target>
+		<target year="1993">1</target>
+		<target year="1994">1</target>
+		<target year="1995">1</target>
+		<target year="1996">1</target>
+		<target year="1997">1</target>
+		<target year="1998">1</target>
+		<target year="1999">1</target>
+		<target year="2000">1</target>
+		<target year="2001">1</target>
+        <target year="2002">1</target>
+        <target year="2003">1</target>
+        <target year="2004">1</target>
+        <target year="2005">1</target>
+        <target year="2006">1</target>
+        <target year="2007">1</target>
+        <target year="2008">1</target>
+        <target year="2009">1</target>
+        <target year="2010">1</target>
+        <target year="2011">1</target>
+        <target year="2012">1</target>
+        <target year="2013">1</target>
+        <target year="2014">1</target>
+        <target year="2015">1</target>
+      </targetRolloutProportions>
+    </artRolloutIntervention>
+  </interventions>
+</simulation>

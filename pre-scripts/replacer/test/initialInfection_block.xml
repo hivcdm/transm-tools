@@ -1,0 +1,49 @@
+    <initialInfections>
+      <delay>600</delay>
+      <chanceSeedChronicInfection>0.98</chanceSeedChronicInfection> <!-- no info for 1996 (prior 2014), ratio:ND/(Prev-ND) 2007, FROM Irene Hall 2010, AND FDOH, NMR -->
+      <useCoefficients>true</useCoefficients> 
+      <seedPrevalence>0.0097</seedPrevalence> <!-- FDOH, Change to 1996 Miami, NO data for 1996, for now seed at 2007, Cases:23,704, Pop: 2,455,829, NMR-->
+      <!-- FEMALE --> <!-- previous comments, NMR -->
+      <!-- male are 5x female; black 3x white and latino set = 1 (same as whites); high risk is 3x low; msm/msmw is 67x msw , DAN and NMR 02 13 2023-->
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">1</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">1</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">3</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">1</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">3</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">3</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">9</profile>
+      <profile bucket="SA:FEMALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">3</profile>
+      <!-- CSW are 10x more than NON_CSW -->
+      <profile bucket="SA:FEMALE:MSW:*:CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">30</profile>
+      <profile bucket="SA:FEMALE:MSW:*:CSW:WHITE:HISPANIC" risk="high" age-range="17-49">30</profile>
+      <profile bucket="SA:FEMALE:MSW:*:CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">90</profile>
+      <profile bucket="SA:FEMALE:MSW:*:CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">30</profile>
+      <!-- Low Risk Male -->
+      <!-- male are 5x female; black 3x white and latino set = 1 (same as whites); high risk is 3x low; msm/msmw is 67x msw , DAN and NMR 02 13 2023-->
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">5</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">5</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">5</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:HISPANIC" risk="low" age-range="17-49">335</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:BLACK:NON_HISPANIC" risk="low" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:OTHER:NON_HISPANIC" risk="low" age-range="17-49">335</profile>
+      <!-- High Risk Male -->
+      <!-- male are 5x female; black 3x white and latino set = 1 (same as whites); high risk is 3x low; msm/msmw is 67x msw , DAN and NMR 02 13 2023-->
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">45</profile>
+      <profile bucket="SA:MALE:MSW:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">15</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">3015</profile>
+      <profile bucket="SA:MALE:MSMW:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:WHITE:HISPANIC" risk="high" age-range="17-49">1005</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:BLACK:NON_HISPANIC" risk="high" age-range="17-49">3015</profile>
+      <profile bucket="SA:MALE:MSM:*:NON_CSW:OTHER:NON_HISPANIC" risk="high" age-range="17-49">1005</profile>
+    </initialInfections>
