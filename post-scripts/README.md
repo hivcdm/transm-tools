@@ -1,6 +1,7 @@
-##Post Processing Tools
+## Post Processing Tools
 
-###art_checks.py
+### art_checks.py
+
 This is the script to analyse the ART output from the CDM code (a.k.a `ARTRollOut.xls`). It gives out two separate `txt` files one shows checks either passed or failed `check_summary_passfail_<DEMSTR>.txt` and the other shows the numerical outputs `check_summary_numerics_<DEMSTR>.txt`. Also it generates the plots showing the outcome of simulation between 2014 and 2019 and compare to baseline data. The `<DEMSTR>` is a suffix for racial demography of interest.
 
 An example of running the script:
