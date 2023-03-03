@@ -1,5 +1,5 @@
     <initialInfections>
-      <delay>600</delay>
+      <delay>602</delay>
       <chanceSeedChronicInfection>0.98</chanceSeedChronicInfection> <!-- no info for 1996 (prior 2014), ratio:ND/(Prev-ND) 2007, FROM Irene Hall 2010, AND FDOH, NMR -->
       <useCoefficients>true</useCoefficients> 
       <seedPrevalence>0.0097</seedPrevalence> <!-- FDOH, Change to 1996 Miami, NO data for 1996, for now seed at 2007, Cases:23,704, Pop: 2,455,829, NMR-->
