@@ -362,8 +362,8 @@ if __name__ == '__main__':
         if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
                 hiv_rate_whites[i][0] == run_ids[i]):
 
-            all_simulated_predicted = hiv_rate_males[i][1:8] + hiv_rate_females[i][1:8] + hiv_rate_blacks[i][1:8] + \
-                                      hiv_rate_hispanics[i][1:8] + hiv_rate_whites[i][1:8]
+            all_simulated_predicted = hiv_rate_males[i][1:9] + hiv_rate_females[i][1:9] + hiv_rate_blacks[i][1:9] + \
+                                      hiv_rate_hispanics[i][1:9] + hiv_rate_whites[i][1:9]
             for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
                 for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]:
                     all_observed_targets.append(eval('hiv_rate_'+str(year)+'_targets')[eval('index_'+demographic)-1])
@@ -373,8 +373,8 @@ if __name__ == '__main__':
             r_squared = 1.0 - ss_res / ss_tot
 
             f_hiv_rate_weight.write(str(run_ids[i]) + "\t" +
-                                    str(np.mean([hiv_rate_males[i][8], hiv_rate_females[i][8], hiv_rate_blacks[i][8],
-                                                 hiv_rate_hispanics[i][8], hiv_rate_whites[i][8]])) + "\t" +
+                                    str(np.mean([hiv_rate_males[i][9], hiv_rate_females[i][9], hiv_rate_blacks[i][9],
+                                                 hiv_rate_hispanics[i][9], hiv_rate_whites[i][9]])) + "\t" +
                                     str(r_squared) + "\n")
 
     # Plotting observed against all of predicted runs
@@ -385,7 +385,7 @@ if __name__ == '__main__':
         plt.xlim([2013, 2022])
         plt.ylim([0, 100])
         for i in range(0, len(run_ids)):
-            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021], eval('hiv_rate_' + str(demographic))[i][1:8],
+            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021], eval('hiv_rate_' + str(demographic))[i][1:9],
                      color=color, alpha=0.1)
             plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021],
                      [hiv_rate_2014_targets[index - 1],
