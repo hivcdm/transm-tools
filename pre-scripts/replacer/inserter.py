@@ -28,9 +28,9 @@ for number in number_list:
     print("Looking for ID = ", number)
     # Generate the filename pattern for this number
     filename_pattern = f"*_{number}.xml"
-    batch_number = str(int(int(number)/5.0))
+    batch_number = str(int(int(number)))  # str(int(int(number)/5.0))
     # Loop through each XML file in the current directory
-    for root, dirs, files in os.walk("MIA_500K/MIAMI_BM_10_20_2022_EXP_XXIII__batch_"+batch_number):
+    for root, dirs, files in os.walk("modified_files_archive"+batch_number):
         for file in files:
             print ("Looking for ID= ", number)
             # Check if the file name matches the pattern for the current number
