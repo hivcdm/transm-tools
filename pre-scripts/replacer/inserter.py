@@ -24,17 +24,18 @@ if not os.path.exists("modified_files"):
     os.makedirs("modified_files")
 
 # Loop through each number in the number list
-for number in number_list:
-    print("Looking for ID = ", number)
+# for number in number_list:
+#     print("Looking for ID = ", number)
     # Generate the filename pattern for this number
-    filename_pattern = f"*_{number}.xml"
-    batch_number = str(int(int(number)))  # str(int(int(number)/5.0))
+    # filename_pattern = f"*_{number}.xml"
+    # batch_number = str(int(int(number)))  # str(int(int(number)/5.0))
     # Loop through each XML file in the current directory
-    for root, dirs, files in os.walk("modified_files_archive"+batch_number):
+for batch_number in range(1, 273):
+    for root, dirs, files in os.walk("modified_files_archive/MIA_1300/MIAMI_BM_10_20_2022_EXP_XXIII_batch_"+batch_number):
         for file in files:
-            print ("Looking for ID= ", number)
+            # print ("Looking for ID= ", number)
             # Check if the file name matches the pattern for the current number
-            if file.__contains__(str(number)+".xml"):
+            if file.__contains__(".xml"):
                 print("Found!")
                 # Read the XML file into a string
                 with open(os.path.join(root, file), "r") as f:
