@@ -1,0 +1,54 @@
+          <popToApply>4</popToApply>
+        </rolloutFile>
+
+		<!-- THE NEW FILES START HERE, NMR-->
+		<!-- BASELINE WITH 2020 AND 2021 VALUES FOR ltc AND SAME TREND FOR rtc AND ltf, NMR-->
+		<!-- Jan 1st 2020, NMR-->
+		<rolloutFile> <!-- OTHERS O-->
+          <time>756</time>
+          <fileName>69M_14_H44m.in</fileName>
+          <fileNumber>29</fileNumber>
+          <popToApply>0</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>756</time>
+          <fileName>69M_14_B44m.in</fileName>
+          <fileNumber>30</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>756</time>
+          <fileName>69M_14_H44m.in</fileName>
+          <fileNumber>31</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>756</time>
+          <fileName>69M_14_W44n.in</fileName>
+          <fileNumber>32</fileNumber>
+          <popToApply>4</popToApply>
+        </rolloutFile>
+
+		<!-- Jan 1st 2021, NMR-->
+		<rolloutFile> <!-- OTHERS O-->
+          <time>768</time>
+          <fileName>70M_14_H44m.in</fileName>
+          <fileNumber>33</fileNumber>
+          <popToApply>0</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- BLACKS B-->
+          <time>768</time>
+          <fileName>70M_14_B44m.in</fileName>
+          <fileNumber>34</fileNumber>
+          <popToApply>5</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- HISPANICS H-->
+          <time>768</time>
+          <fileName>70M_14_H44m.in</fileName>
+          <fileNumber>35</fileNumber>
+          <popToApply>6</popToApply>
+        </rolloutFile>
+		<rolloutFile> <!-- WHITES W-->
+          <time>768</time>
+          <fileName>70M_14_W44n.in</fileName>
+          <fileNumber>36</fileNumber>
