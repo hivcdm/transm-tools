@@ -302,9 +302,8 @@ if __name__ == '__main__':
     hiv_rate_hispanics = []
 
     # Storing HIV+ rates by demographics
-    run_ids = list(set(run_ids))
+    run_ids = run_ids[0:int(len(run_ids)/8)] # Because the run_ids collects for each year (has to be fixed)
     for i in range(0, len(run_ids)):
-
         for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
                     hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == hiv_rate_2021[i][0]):
