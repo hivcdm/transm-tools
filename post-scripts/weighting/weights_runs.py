@@ -64,6 +64,18 @@ if __name__ == '__main__':
     f_pop2019 = open("HIV_pop_2019.txt", 'w')
     f_pop2020 = open("HIV_pop_2020.txt", 'w')
     f_pop2021 = open("HIV_pop_2021.txt", 'w')
+    f_pop2022 = open("HIV_pop_2022.txt", 'w')
+    f_pop2023 = open("HIV_pop_2023.txt", 'w')
+    f_pop2024 = open("HIV_pop_2024.txt", 'w')
+    f_pop2025 = open("HIV_pop_2025.txt", 'w')
+    f_pop2026 = open("HIV_pop_2026.txt", 'w')
+    f_pop2027 = open("HIV_pop_2027.txt", 'w')
+    f_pop2028 = open("HIV_pop_2028.txt", 'w')
+    f_pop2029 = open("HIV_pop_2029.txt", 'w')
+    f_pop2030 = open("HIV_pop_2030.txt", 'w')
+    f_pop2031 = open("HIV_pop_2031.txt", 'w')
+    f_pop2032 = open("HIV_pop_2032.txt", 'w')
+
 
 
     # Creating new diagnosis datasets
@@ -75,7 +87,17 @@ if __name__ == '__main__':
     f_diag2019 = open("HIV_diag_2019.txt", 'w')
     f_diag2020 = open("HIV_diag_2020.txt", 'w')
     f_diag2021 = open("HIV_diag_2021.txt", 'w')
-
+    f_diag2022 = open("HIV_diag_2022.txt", 'w')
+    f_diag2023 = open("HIV_diag_2023.txt", 'w')
+    f_diag2024 = open("HIV_diag_2024.txt", 'w')
+    f_diag2025 = open("HIV_diag_2025.txt", 'w')
+    f_diag2026 = open("HIV_diag_2026.txt", 'w')
+    f_diag2027 = open("HIV_diag_2027.txt", 'w')
+    f_diag2028 = open("HIV_diag_2028.txt", 'w')
+    f_diag2029 = open("HIV_diag_2029.txt", 'w')
+    f_diag2030 = open("HIV_diag_2030.txt", 'w')
+    f_diag2031 = open("HIV_diag_2031.txt", 'w')
+    f_diag2032 = open("HIV_diag_2032.txt", 'w')
 
     # Population containers
     pop_table_2014 = []
@@ -86,6 +108,17 @@ if __name__ == '__main__':
     pop_table_2019 = []
     pop_table_2020 = []
     pop_table_2021 = []
+    pop_table_2022 = []
+    pop_table_2023 = []
+    pop_table_2024 = []
+    pop_table_2025 = []
+    pop_table_2026 = []
+    pop_table_2027 = []
+    pop_table_2028 = []
+    pop_table_2029 = []
+    pop_table_2030 = []
+    pop_table_2031 = []
+    pop_table_2032 = []
 
     # New Diagnosis containers
     new_diag_table_2014 = []
@@ -96,6 +129,18 @@ if __name__ == '__main__':
     new_diag_table_2019 = []
     new_diag_table_2020 = []
     new_diag_table_2021 = []
+    new_diag_table_2022 = []
+    new_diag_table_2023 = []
+    new_diag_table_2024 = []
+    new_diag_table_2025 = []
+    new_diag_table_2026 = []
+    new_diag_table_2027 = []
+    new_diag_table_2028 = []
+    new_diag_table_2029 = []
+    new_diag_table_2030 = []
+    new_diag_table_2031 = []
+    new_diag_table_2032 = []
+
 
     # Grab Passed ids
     passed_ids = pd.read_csv("PassedIDs_list.csv")
@@ -142,7 +187,7 @@ if __name__ == '__main__':
                         white_pop_on_december = np.array(population_white[december_of_i_year]).astype(int)
                         year = year + 1
 
-                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]:
+                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 ,2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032]:
                             pop_table_year = "pop_table_" + str(year)
                             eval(pop_table_year).append([run_id, male_pop_on_december, female_pop_on_december,
                                                          black_pop_on_december, hispanic_pop_on_december,
@@ -198,7 +243,7 @@ if __name__ == '__main__':
                             int).sum()
                         year = year + 1
 
-                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]:
+                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 ,2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032]:
                             new_diag_table_year = "new_diag_table_" + str(year)
                             eval(new_diag_table_year).append(
                                 [run_id, sum_male, sum_female, sum_black, sum_hispanic, sum_white])
@@ -222,6 +267,17 @@ if __name__ == '__main__':
     f_pop2019.close()
     f_pop2020.close()
     f_pop2021.close()
+    f_pop2022.close()
+    f_pop2023.close()
+    f_pop2024.close()
+    f_pop2025.close()
+    f_pop2026.close()
+    f_pop2027.close()
+    f_pop2028.close()
+    f_pop2029.close()
+    f_pop2030.close()
+    f_pop2031.close()
+    f_pop2032.close()
 
     # Closing al the new diagnosis data files!
     f_diag2014.close()
@@ -232,6 +288,17 @@ if __name__ == '__main__':
     f_diag2019.close()
     f_diag2020.close()
     f_diag2021.close()
+    f_diag2022.close()
+    f_diag2023.close()
+    f_diag2024.close()
+    f_diag2025.close()
+    f_diag2026.close()
+    f_diag2027.close()
+    f_diag2028.close()
+    f_diag2029.close()
+    f_diag2030.close()
+    f_diag2031.close()
+    f_diag2032.close()
 
     # Calculating HIV rates
     f_hiv_rate2014 = open("HIV_rate_2014.txt", 'w')
@@ -242,6 +309,17 @@ if __name__ == '__main__':
     f_hiv_rate2019 = open("HIV_rate_2019.txt", 'w')
     f_hiv_rate2020 = open("HIV_rate_2020.txt", 'w')
     f_hiv_rate2021 = open("HIV_rate_2021.txt", 'w')
+    f_hiv_rate2022 = open("HIV_rate_2022.txt", 'w')
+    f_hiv_rate2023 = open("HIV_rate_2023.txt", 'w')
+    f_hiv_rate2024 = open("HIV_rate_2024.txt", 'w')
+    f_hiv_rate2025 = open("HIV_rate_2025.txt", 'w')
+    f_hiv_rate2026 = open("HIV_rate_2026.txt", 'w')
+    f_hiv_rate2027 = open("HIV_rate_2027.txt", 'w')
+    f_hiv_rate2028 = open("HIV_rate_2028.txt", 'w')
+    f_hiv_rate2029 = open("HIV_rate_2029.txt", 'w')
+    f_hiv_rate2030 = open("HIV_rate_2030.txt", 'w')
+    f_hiv_rate2031 = open("HIV_rate_2031.txt", 'w')
+    f_hiv_rate2032 = open("HIV_rate_2032.txt", 'w')
 
     # HIV rates containers
     hiv_rate_2014 = []
@@ -252,11 +330,22 @@ if __name__ == '__main__':
     hiv_rate_2019 = []
     hiv_rate_2020 = []
     hiv_rate_2021 = []
+    hiv_rate_2022 = []
+    hiv_rate_2023 = []
+    hiv_rate_2024 = []
+    hiv_rate_2025 = []
+    hiv_rate_2026 = []
+    hiv_rate_2027 = []
+    hiv_rate_2028 = []
+    hiv_rate_2029 = []
+    hiv_rate_2030 = []
+    hiv_rate_2031 = []
+    hiv_rate_2032 = []
 
     run_ids = []
 
     # Calculating HIV+ rates by year
-    for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]:
+    for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 ,2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032]:
         for i in eval('new_diag_table_' + str(year)):
             for j in eval('pop_table_' + str(year)):
                 if i[0] == j[0]:
@@ -288,6 +377,17 @@ if __name__ == '__main__':
     f_hiv_rate2019.close()
     f_hiv_rate2020.close()
     f_hiv_rate2021.close()
+    f_hiv_rate2022.close()
+    f_hiv_rate2023.close()
+    f_hiv_rate2024.close()
+    f_hiv_rate2025.close()
+    f_hiv_rate2026.close()
+    f_hiv_rate2027.close()
+    f_hiv_rate2028.close()
+    f_hiv_rate2029.close()
+    f_hiv_rate2030.close()
+    f_hiv_rate2031.close()
+    f_hiv_rate2032.close()
 
     f_hiv_rate_males = open("HIV_rate_males.txt", 'w')
     f_hiv_rate_females = open("HIV_rate_females.txt", 'w')
@@ -302,7 +402,7 @@ if __name__ == '__main__':
     hiv_rate_hispanics = []
 
     # Storing HIV+ rates by demographics
-    run_ids = run_ids[0:int(len(run_ids)/8)] # Because the run_ids collects for each year (has to be fixed)
+    run_ids = run_ids[0:int(len(run_ids)/19)] # Because the run_ids collects for each year (has to be fixed)
     for i in range(0, len(run_ids)):
         for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
