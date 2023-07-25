@@ -32,7 +32,7 @@ The purpose of this concise script is to create a file named "combined.csv," whi
 
 Having this combined file will prove beneficial for executing [lerarner](pre-script/learner) code, where a machine learning algorithm can reconstruct successful runs without running large calibration jobs!
 
-#### Calibrating with [weighting.py](post-scripts/weighting/):
+#### Calibrating with [weights_runs.py](post-scripts/weighting/):
 
 This script represents the concluding phase of calibrated run identification. It assigns ranks or weights to the runs by calculating their Euclidean distance from the calibration points. These calibration points are derived from the HIV positive rates in Miami-Dade for the period 2014-2021, categorized by gender and demographics. 
 

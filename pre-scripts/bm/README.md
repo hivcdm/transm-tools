@@ -1,6 +1,7 @@
 # bayesian_melding.py
 
 This pre-processing script generates batches of TRANSM input files using random sampling from most of known distributions, selecting values for uncertain input parameters (BM parameters). The input `.bm` file defines the parameter ranges and distributions. The script populates the corresponding parameters in the template `.XML` file, marked with '@' symbols. Additionally, it creates `BM_list.csv`, summarizing the generated input files with a unique ID and their BM parameter values. These parameter combinations can then be used in Monte Carlo simulations or Bayesian analyses to evaluate the model's performance and identify optimal parameter ranges that meet specific criteria (a.k.a behavioral check).
+
 ![alt text for screen readers](bm_workflow.png)
 ## Command line arguments:
 This takes the filename of both the `.bm` and `.xml` template files:
