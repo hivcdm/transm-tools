@@ -28,8 +28,9 @@ echo "+------------------------------------------+"
 echo "| ALL OF .IN FILES WERE COPIED TO SCRATCH. |" 
 echo "+------------------------------------------+"
 
-module load gcc/9.3.0-fasrc01
-module load gperftools
+# This is for FASRC later we change to ACCRE this will get changed
+module load gcc/9.5
+
 echo "+-----------------+"
 echo "| MODULES LOADED! |"
 echo "+-----------------+"
