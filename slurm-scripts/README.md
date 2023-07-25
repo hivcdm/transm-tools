@@ -7,20 +7,22 @@ This script is used to submit TRANSM runs in Harvard's FASRC slurm taking advant
     
 For example:
 
-    sbatch --array=0-9 transm_array.sbatch MIA_1K MIAMI_test0_
-  
+    sbatch --array=0-9 transm_array.sbatch MIA_1K MIAMI
+
+![alt text for screen readers](img/transm_array.png)
+
 submits all the follwing batch jobs at the following directories:
 
-    ./MIA_1K/MIAMI_test0__batch_0
-    ./MIA_1K/MIAMI_test0__batch_1
-    ./MIA_1K/MIAMI_test0__batch_2
-    ./MIA_1K/MIAMI_test0__batch_3
-    ./MIA_1K/MIAMI_test0__batch_4
-    ./MIA_1K/MIAMI_test0__batch_5
-    ./MIA_1K/MIAMI_test0__batch_6
-    ./MIA_1K/MIAMI_test0__batch_7
-    ./MIA_1K/MIAMI_test0__batch_8
-    ./MIA_1K/MIAMI_test0__batch_9
+    ./MIA_1K/MIAMI_batch_0
+    ./MIA_1K/MIAMI_batch_1
+    ./MIA_1K/MIAMI_batch_2
+    ./MIA_1K/MIAMI_batch_3
+    ./MIA_1K/MIAMI_batch_4
+    ./MIA_1K/MIAMI_batch_5
+    ./MIA_1K/MIAMI_batch_6
+    ./MIA_1K/MIAMI_batch_7
+    ./MIA_1K/MIAMI_batch_8
+    ./MIA_1K/MIAMI_batch_9
     
 Results of completed runs then copied to `results` directory.
 
