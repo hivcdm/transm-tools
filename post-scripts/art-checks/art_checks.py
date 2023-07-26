@@ -256,8 +256,8 @@ def perform_all_checks(nodal_table_element, year_baselines):
     # Eeach element of this list contains list of two elements [0] is a string: PASS or FAIL [1] is the simulated
     return [in_care_check, suppressed_VL_check, within_30_check]
 
-def print_to_file(nodal_table, file):
-    with open('nodal_table_'+file+'.txt', 'w') as f:
+def print_to_file(nodal_table, file, demographic):
+    with open('nodal_table_'+file+'_'+demographic,'.txt', 'w') as f:
         f.write('Year\tInfected\tDetected\tIn Care\tNew Diagnosis\tEnrolled in 30 Days\tSuppressed VL\n')
         for node in nodal_table:
             f.write(f"{node.year}\t{node.infected}\t{node.detected}\t{node.in_care}\t{node.new_diagnosis}\t"
@@ -422,7 +422,7 @@ if __name__ == '__main__':
                         newenroll = 0
                 
                 # Printing all the yearly dataset!
-                print_to_file(nodal_table, file)
+                print_to_file(nodal_table, file, arg_demographics)
                 
                 #  Write out the header!
                 f1.write('Year\t In Care%\t Suppr. VL%\t In Care in 30 days% \n')
