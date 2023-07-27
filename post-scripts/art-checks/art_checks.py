@@ -257,7 +257,7 @@ def perform_all_checks(nodal_table_element, year_baselines):
     return [in_care_check, suppressed_VL_check, within_30_check]
 
 def print_to_file(nodal_table, file, demographic):
-    with open('nodal_table_'+file+'_'+demographic,'.txt', 'w') as f:
+    with open('nodal_table_'+file+'_'+demographic+'.txt', 'w') as f:
         f.write('Year\tInfected\tDetected\tIn Care\tNew Diagnosis\tEnrolled in 30 Days\tSuppressed VL\n')
         for node in nodal_table:
             f.write(f"{node.year}\t{node.infected}\t{node.detected}\t{node.in_care}\t{node.new_diagnosis}\t"
