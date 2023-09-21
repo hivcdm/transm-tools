@@ -55,7 +55,7 @@ export PYTHONPATH=$EMEWS_PROJECT_ROOT/python:$EMEWS_PROJECT_ROOT/../post-scripts
 
 # TODO: Set MACHINE to your schedule type (e.g. pbs, slurm, cobalt etc.),
 # or empty for an immediate non-queued unscheduled run
-MACHINE=""
+MACHINE="$CFG_MACHINE"
 
 if [ -n "$MACHINE" ]; then
   MACHINE="-m $MACHINE"

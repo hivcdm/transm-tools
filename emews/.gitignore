@@ -37,4 +37,5 @@ experiments/
 *.tic
 
 .vscode
+/scratch
 
