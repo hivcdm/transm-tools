@@ -127,6 +127,6 @@ etc. occurs, but while `scripts/run_transm.sh` sets up to run transm, it only ec
 in line 75 of the swift script.
 * I've tried to infer the transm command line arguments from the slurm scripts, and stage the files
 appropriately, but those were just educated guesses.
-* The submission script will use an existing `emews/experiments` directory is one exists. 
+* The submission script will use an existing `emews/experiments` directory if one exists. 
 I often symlink the experiments directory to a directory on a "project" file system if
 the resource has such a thing.
