@@ -30,7 +30,7 @@ set +e
 echo "Running $MODEL_CMD ${arg_array[@]}"
 echo "TODO: actually run it"
 # TODO: uncomment to actually run it
-# "$MODEL_CMD" "${arg_array[@]}"
+"$MODEL_CMD" "${arg_array[@]}"
 
 # TODO: move results and then delete instance dir?
 

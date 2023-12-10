@@ -70,8 +70,8 @@ cp $U_UPF_FILE $UPF_FILE
 
 cp -r $CFG_INFILES $TURBINE_OUTPUT
 TRANSM_X=$TURBINE_OUTPUT/$( basename $CFG_TRANSM_X )
-echo "TODO: uncomment transm copy: $CFG_TRANSM_X to $TRANSM_X"
-# cp $CFG_TRANSM_X $TRANSM_X
+# echo "TODO: uncomment transm copy: $CFG_TRANSM_X to $TRANSM_X"
+cp $CFG_TRANSM_X $TRANSM_X
 XML_TEMPLATE=$TURBINE_OUTPUT/template.xml
 cp $EMEWS_PROJECT_ROOT/$CFG_XML_TEMPLATE $XML_TEMPLATE
 
@@ -83,7 +83,7 @@ CMD_LINE_ARGS="$* -f=$UPF_FILE -xml_template=$XML_TEMPLATE -transm_x=$TRANSM_X"
 # TODO: Some slurm machines may expect jobs to be run
 # with srun, rather than mpiexec (for example). If
 # so, uncomment this export.
-# export TURBINE_LAUNCHER=srun
+#export TURBINE_LAUNCHER=srun
 
 # TODO: Add any script variables that you want to log as
 # part of the experiment meta data to the USER_VARS array,
