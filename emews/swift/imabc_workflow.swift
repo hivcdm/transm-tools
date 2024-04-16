@@ -35,7 +35,22 @@ string xml_template = argv("xml_template");
 string transm_x = argv("transm_x");
 string instances_dir = turbine_output + "/instances";
 
-tring instance_code_t = """
+
+// string parse_params_template = """
+// import json
+
+// param_list = json.loads('%s')
+// all_params = ''
+// for p_map in param_list:
+//     instance = p_map.pop('ID')
+//     params = '{}!{}'.format(instance, json.dumps(p_map))
+//     if len(all_params) > 0:
+//       all_params = '{};{}'.format(all_params, params)
+//     else:
+//       all_params = params
+// """;
+
+string instance_code_t = """
 import json
 
 params = json.loads('%s')
@@ -49,7 +64,9 @@ import json
 param_str = '%s'
 template_file = '%s'
 instances_dir = '%s'
-xml_file = utils.resolve_template(param_str, template_file, instances_dir)
+
+params = utils.add_derived_params(param_str)
+xml_file = utils.resolve_template(params, template_file, instances_dir)
 """;
 
 string result_code_t = """
@@ -83,6 +100,9 @@ app (void o) make_dir(string dirname) {
     "mkdir" "-p" dirname;
 }
 
+app (void o) rm(string filename) {
+    "rm" filename;
+}
 
 (string res) get_result(string param_str) {
     // TODO: infer the calibration file name from arguments
@@ -94,29 +114,25 @@ app (void o) make_dir(string dirname) {
 
 
 // app function used to run the model
-app (file out, file err) run_model(file shfile, file shfile, string xml_file) {
+app (file out, file err) run_model(file shfile, string xml_file) {
     "bash" shfile transm_x xml_file @stdout=out @stderr=err;
 }
 
-(float result) run_obj(string param_line, int trial, string instance_dir, string instance_id) {
-    file out <instance_dir + "/" + instance_id+"_out.txt">;
-    file err <instance_dir + "/" + instance_id+"_err.txt">;
-    string output_file = "%s/output_%s..csv" % (instance_dir, instance_id);
-    (out,err) = run_model(model_sh, param_line, output_file,  trial, instance_dir) =>
-    result = get_result(output_file);
-}
 
 
 (string result) obj(string params, int me_iter, int param_iter) {
+    // printf(params);
     string instance_code = instance_code_t % params;
     string instance_id = python_persist(instance_code, "str(instance_id)");
     string instance = turbine_output + "/instances/instance_%s" % instance_id;
     make_dir(instance) => {
-        file out_f <instance +"/out.txt">;
-        file err_f <instance+"/err.txt">;
-        string code = stage_code_t % (s, xml_template, instance);
+        string out_f = instance + "/out.txt";
+        string err_f = instance + "/err.txt";
+        file out <out_f>;
+        file err <err_f>;
+        string code = stage_code_t % (params, xml_template, instance);
         string xml_file = python_persist(code, "xml_file");
-        (out_f, err_f) = run_model(model_sh, xml_file) =>
+        (out, err) = run_model(model_sh, xml_file) =>
         result = get_result(params) =>
         rm(out_f) =>
         rm(err_f);
@@ -130,6 +146,7 @@ app (file out, file err) run_model(file shfile, file shfile, string xml_file) {
   {
     // Gets the model parameters from the python ME algorithm
     string params = EQR_get(ME);
+    // printf(params);
     boolean c;
     if (params == "DONE")
     {
@@ -155,15 +172,12 @@ app (file out, file err) run_model(file shfile, file shfile, string xml_file) {
     } else {
         string param_array[] = parse_json_list(params);
         string obj_results[];
-        string log[];
-
+    
         foreach p, j in param_array {
-            obj_results[j], log[j] = obj(p, i, j);
+            obj_results[j] = obj(p, i, j);
         }
 
         string res = join(obj_results, ";");
-        string fname = "%s/result_log_%d.csv" % (turbine_output, i);
-        file results_file <fname> = write(join(log, "\n") + "\n") =>
         EQR_put(ME, res) => c = true;
     }
   }
@@ -171,7 +185,6 @@ app (file out, file err) run_model(file shfile, file shfile, string xml_file) {
 
 
 (void o) start (int ME_rank) {
-    string script_file = "%s/%s" % (emews_root, "R/imabc.R");
     location me_loc = locationFromRank(ME_rank);
     EQR_init_script(me_loc, algo_file) =>
     EQR_get(me_loc) =>

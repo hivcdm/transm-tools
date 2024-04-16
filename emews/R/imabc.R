@@ -45,13 +45,13 @@ b_fun <- function(params, all_parm_names, target_fun, other_inputs) {
   instance <<- instance + nrows
   
   # print(parms_to_run)
-  json_params <- toJSON(parms_to_run, auto_unbox = T, digits = NA, rownames = F)
-  json_lower_bounds <- toJSON(as.list(other_inputs$targets$current_lower_bounds), digits = NA, auto_unbox = T)
-  json_upper_bounds <- toJSON(as.list(other_inputs$targets$current_upper_bounds), digits = NA, auto_unbox = T)
+  # json_lower_bounds <- toJSON(as.list(other_inputs$targets$current_lower_bounds), digits = NA, auto_unbox = T)
+  # json_upper_bounds <- toJSON(as.list(other_inputs$targets$current_upper_bounds), digits = NA, auto_unbox = T)
   # cat(paste0("Out Start ", format(Sys.time(), "%FT%T%z"), "\n"))
   # print(paste0("json: ", json_params))
   # Push string representation of parms.to.run to queue
-  OUT_put(paste0(json_params, "|", json_lower_bounds, "|", json_upper_bounds))
+  json_params <- toJSON(parms_to_run, auto_unbox = T, digits = NA, rownames = F)
+  OUT_put(paste0(json_params))
 
   # ';' separated list of json maps
   res <- IN_get()

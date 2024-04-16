@@ -25,8 +25,8 @@ echo "--------------------------"
 echo "WALLTIME:              $CFG_WALLTIME"
 echo "PROCS:                 $CFG_PROCS"
 echo "PPN:                   $CFG_PPN"
-echo "QUEUE:                 $CFG_QUEUE"
-echo "PROJECT:               $CFG_PROJECT"
+# echo "QUEUE:                 $CFG_QUEUE"
+# echo "PROJECT:               $CFG_PROJECT"
 echo "ME CONFIG FILE:        $CFG_ALGO_PARAMS_FILE"
 echo "--------------------------"
 
@@ -37,12 +37,13 @@ cat $ALGO_PARAMS
 echo "--------------------------"
 
 export PROCS=$CFG_PROCS
-export QUEUE=$CFG_QUEUE
-export PROJECT=$CFG_PROJECT
+# export QUEUE=$CFG_QUEUE
+# export PROJECT=$CFG_PROJECT
 export WALLTIME=$CFG_WALLTIME
 export PPN=$CFG_PPN
 export TURBINE_JOBNAME="${EXPID}_job"
 export TURBINE_MPI_THREAD=1
+
 
 # If your HPC system aborts with a fork() related error when trying to run the job,
 # uncomment this export, and add "-e RDMAV_FORK_SAFE" to the swift-t arguments
@@ -58,12 +59,14 @@ cp $CFG_FILE $TURBINE_OUTPUT/cfg.cfg
 # export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$R_HOME/lib
 
 # EQ/R location
-EQR=$EMEWS_PROJECT_ROOT/ext/EQ-R
+EQR=/data/escudero_lab/sfw/gcc-11.3.0/openmpi-4.1.4/swift-t-04012024/turbine/ext/eqr
 
 # TODO: If Python cannot be found or there are "Cannot find 
 # X package" type errors then these two environment variables
 # will need to be uncommented and set correctly.
 # export PYTHONHOME=/path/to/python
+# post-scripts/grab-calibs
+export PYTHONPATH=$EMEWS_PROJECT_ROOT/python:$EMEWS_PROJECT_ROOT/../post-scripts/grab-calibs:$PYTHONPATH
 
 # Resident task workers and ranks
 export TURBINE_RESIDENT_WORK_WORKERS=1
@@ -71,7 +74,7 @@ export RESIDENT_WORK_RANKS=$(( PROCS - 2 ))
 
 # TODO: Set MACHINE to your schedule type (e.g. pbs, slurm, cobalt etc.),
 # or empty for an immediate non-queued unscheduled run
-MACHINE=""
+MACHINE="slurm"
 
 if [ -n "$MACHINE" ]; then
   MACHINE="-m $MACHINE"
@@ -97,14 +100,23 @@ ALGO_R_FILE=$EMEWS_PROJECT_ROOT/R/imabc.R
 AR_FILE=$TURBINE_OUTPUT/algo.R
 cp $ALGO_R_FILE $AR_FILE
 
-ALGO_PARAMS_FILE=$EMEWS_PROJECT_ROOT/data/algo_params/$CFG_ALGO_PARAMS_FILE
+ALGO_PARAMS_FILE=$EMEWS_PROJECT_ROOT/$CFG_ALGO_PARAMS_FILE
 AP_FILE=$TURBINE_OUTPUT/algo.params.R
 # cp $ALGO_PARAMS_FILE $AP_FILE
 source "${EMEWS_PROJECT_ROOT}/etc/algo_params_utils.sh"
 resolve_algo_params $ALGO_PARAMS_FILE $AP_FILE
 
+echo -e "\n--- SKIPPING COPYING INFILES. UNCOMMENT WHEN READY --\n"
+# cp -r $CFG_INFILES $TURBINE_OUTPUT
 
-CMD_LINE_ARGS="$* --algo_file=$ALGO_PARAMS_CP --algo_params_file=$AP_FILE"
+TRANSM_X=$TURBINE_OUTPUT/$( basename $CFG_TRANSM_X )
+# echo "TODO: uncomment transm copy: $CFG_TRANSM_X to $TRANSM_X"
+cp $CFG_TRANSM_X $TRANSM_X
+XML_TEMPLATE=$TURBINE_OUTPUT/template.xml
+cp $EMEWS_PROJECT_ROOT/$CFG_XML_TEMPLATE $XML_TEMPLATE
+
+CMD_LINE_ARGS="$* -algo_file=$AR_FILE -algo_params_file=$AP_FILE "
+CMD_LINE_ARGS+="-xml_template=$XML_TEMPLATE -transm_x=$TRANSM_X"
 
 # CMD_LINE_ARGS can be extended with +=:
 # CMD_LINE_ARGS+="-another_arg=$ANOTHER_VAR"
@@ -112,7 +124,8 @@ CMD_LINE_ARGS="$* --algo_file=$ALGO_PARAMS_CP --algo_params_file=$AP_FILE"
 # TODO: Some slurm machines may expect jobs to be run
 # with srun, rather than mpiexec (for example). If
 # so, uncomment this export.
-# export TURBINE_LAUNCHER=srun
+export TURBINE_LAUNCHER=srun
+export TURBINE_SBATCH_ARGS="--constraint=$CFG_CPU_CONSTRAINT"
 
 # TODO: Add any script variables that you want to log as
 # part of the experiment meta data to the USER_VARS array,
@@ -122,11 +135,12 @@ USER_VARS=()
 log_script
 # echo's anything following this to standard out
 set -x
-SWIFT_FILE=imabc.swift
+SWIFT_FILE=imabc_workflow.swift
 swift-t -n $PROCS $MACHINE -p -I $EQR -r $EQR \
     -I $EMEWS_EXT -r $EMEWS_EXT \
     -e TURBINE_MPI_THREAD \
     -e TURBINE_OUTPUT \
     -e EMEWS_PROJECT_ROOT \
+    -e PYTHONPATH \
     $EMEWS_PROJECT_ROOT/swift/$SWIFT_FILE \
     $CMD_LINE_ARGS

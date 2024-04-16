@@ -35,6 +35,19 @@ The directories are intended to contain the following:
     scripts used to run the workflow.
  * `swift` - swift code
 
+## Vanderbilt ##
+
+Before running these workflows, the environment needs to be sourced
+to load the various required modules, put swift-t in the PATH and
+set R's library path to the shared location.
+
+```bash
+$ source /data/escudero_lab/env/swift-t-env.sh
+```
+
+This will load GCC/11.3.0, OpenMPI/4.1.4, Python-bundle/3.10.4, and R/4.2.1, and
+add the swift-t binary location (`/data/escudero_lab/sfw/gcc-11.3.0/openmpi-4.1.4/swift-t-04012024/bin`) to the PATH. Lastly, it sets `R_LIBS_USER` to `/data/escudero_lab/R/4.2.1` allowing R to find packages in the shared location. 
+
 ## Sweep Workflow ##
 
 The sweep workflow reads in an "unrolled parameter file" (UPF) where
@@ -138,70 +151,10 @@ The IMABC uses the IMABC R package to iteratively produce sets of parameters for
 The results of the evaluation (model runs) are returned back to IMABC and new sets of parameters
 are produced. The IMABC R package is described here: https://cran.r-project.org/web/packages/imabc/imabc.pdf.
 
+### IMABC Workflow Files ###
 
-### Requirements ###
-
-1. An R enabled swift-t
-2. The EQ-R swift-t extension
-3. The develop version of the IMABC package
-
-
-#### Installing R Enabled Swift-T ####
-
-To compile swift-t with an embedded R interpreter, R must be installed on the HPC system where
-swift-t is to be installed. 
-
-1. Install R Inside.
-
-Assuming an R module is loaded or in the path, we need to install the RInside package, and get
-the location of R.home().
-
-```R
-$ R
-...
-Type 'demo()' for some demos, 'help()' for on-line help, or
-'help.start()' for an HTML browser interface to help.
-Type 'q()' to quit R.
-> install.packages("RInside", repos="https://cloud.r-project.org/")
-...
-# make a note of what R.home() returns
-> R.home()
-```
-
-2. Install Swift-t with R support
-
-Assuming swift-t has been installed from source already, update the swift-t-settings.sh to
-include R. In `dev/build/swift-t-settings.sh` in the "Enable R integration" section:
-
-```
-# Enable R integration
-ENABLE_R=1
-# R_INSTALL is the directory returned in R by R.home()
-R_INSTALL=<what R.home() returned>
-```
-
-Install swift-t as before.
-
-#### Installing the EQ-R extension ####
-
-The source code for the extension is in this repository at `emews/ext/EQ-R/src`. With
-the same set of modules (gcc, swig, tcl) used to compile swift-t loaded or in PATH, 
-
-```bash
-$ cd emews/ext/EQ-R/src
-$ ./bootstrap
-$ ./configure --prefix=$PWD/..
-$ make install
-```
-
-That should create the extension library files in `emews/ext/EQ-R`.
-
-#### Installing the IMABC R Package ####
-
-With the same R installed into swift-t loaded or in the PATH,
-
-```R
-> install.packages("remotes", repos="https://cloud.r-project.org/")
-> remotes::install_github("c-rutter/imabc@develop")
-...
-```
+* `swift/run_imabc_workflow.sh` - a bash script used to configure the workflow, and submit it to the resource.
+This replaces sbatch script submission.
+* `swift/imabc_workflow.swift` - a swift-t script that takes the parameters sets produced by IMABC as input, and concurrently performs transm runs using each line of the upf as input. The script works similarly to the
+sweep script, but rather than iterate over file. The parameters are passed to from IMABC.
+* `R/imabc.R` - an R file that runs IMABC to produce parameters for the swift script. 
