@@ -35,6 +35,19 @@ The directories are intended to contain the following:
     scripts used to run the workflow.
  * `swift` - swift code
 
+## Vanderbilt ##
+
+Before running these workflows, the environment needs to be sourced
+to load the various required modules, put swift-t in the PATH and
+set R's library path to the shared location.
+
+```bash
+$ source /data/escudero_lab/env/swift-t-env.sh
+```
+
+This will load GCC/11.3.0, OpenMPI/4.1.4, Python-bundle/3.10.4, and R/4.2.1, and
+add the swift-t binary location (`/data/escudero_lab/sfw/gcc-11.3.0/openmpi-4.1.4/swift-t-04012024/bin`) to the PATH. Lastly, it sets `R_LIBS_USER` to `/data/escudero_lab/R/4.2.1` allowing R to find packages in the shared location. 
+
 ## Sweep Workflow ##
 
 The sweep workflow reads in an "unrolled parameter file" (UPF) where
@@ -130,3 +143,18 @@ appropriately, but those were just educated guesses.
 * The submission script will use an existing `emews/experiments` directory if one exists. 
 I often symlink the experiments directory to a directory on a "project" file system if
 the resource has such a thing.
+
+
+## IMABC Workflow ##
+
+The IMABC uses the IMABC R package to iteratively produce sets of parameters for evaluation. 
+The results of the evaluation (model runs) are returned back to IMABC and new sets of parameters
+are produced. The IMABC R package is described here: https://cran.r-project.org/web/packages/imabc/imabc.pdf.
+
+### IMABC Workflow Files ###
+
+* `swift/run_imabc_workflow.sh` - a bash script used to configure the workflow, and submit it to the resource.
+This replaces sbatch script submission.
+* `swift/imabc_workflow.swift` - a swift-t script that takes the parameters sets produced by IMABC as input, and concurrently performs transm runs using each line of the upf as input. The script works similarly to the
+sweep script, but rather than iterate over file. The parameters are passed to from IMABC.
+* `R/imabc.R` - an R file that runs IMABC to produce parameters for the swift script. 
