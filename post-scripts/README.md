@@ -2,7 +2,7 @@
 
 ### art_checks.py
 
-This script analyzes the ART output from the CDM code, also known as `ARTRollOut.xls`. It generates two separate txt files, one indicating whether checks have passed or failed (`check_summary_passfail_<demographic_type>.txt`), and the other displaying the numerical outputs (`check_summary_numerics_<demographic_type>.txt`). In addition, the script creates plots that show the simulation results between 2014 and 2019 and compares them to baseline data. The `<demographic_type>` suffix corresponds to the racial demography of interest.
+This script analyzes the ART output from the TRANSM code, also known as `ARTRollOut.xls`. It generates two separate txt files, one indicating whether checks have passed or failed (`check_summary_passfail_<demographic_type>.txt`), and the other displaying the numerical outputs (`check_summary_numerics_<demographic_type>.txt`). In addition, the script creates plots that show the simulation results between 2014 and 2020 and compares them to baseline data. The `<demographic_type>` suffix corresponds to the racial demography of interest.
 
 An example of running the script:
 

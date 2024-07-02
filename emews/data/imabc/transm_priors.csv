@@ -1,0 +1,13 @@
+﻿parameter_name,dist_base_name,min,max
+chance_CSW_F,unif,0.0047,0.011
+prop_high_risk_M,unif,0.0426,0.391
+prop_high_risk_F,unif,0.0088,0.27
+num_acts_per_month_reg,unif,6,8
+high_risk_mult,unif,1,10
+high_risk_mult_CSW,unif,30,100
+part_acq_mult_steady,unif,0,1
+steady_part_acq_rate_low,unif,0.004104,0.01438
+reg_part_acq_rate_low,unif,0.0008,0.01735
+casual_part_acq_rate_low,unif,0.01056,0.03384
+csw_part_acq_rate_low,unif,0.00025,0.001
+risk_assortivity,unif,0,1

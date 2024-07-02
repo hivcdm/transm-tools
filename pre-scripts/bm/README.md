@@ -1,8 +1,9 @@
 # bayesian_melding.py
 
-It's a pre-processing script generating a set of batches each contains numbers of hiv-CDM input files. The script draws random samples from a list of uncertain input parameters (a.k.a BM parametes). The ranges and the distribution (could also be an equation) of each parameter is defined in an input `.bm` file to fill in the parameters of the same name (starts with @) in the template `.XML` file of the same name. The script also creates `BM_list.csv` containging the summary of all files created and their drawn values for each BM parameters.
-![alt text for screen readers](B-Melder.png)
-## Parameters and flags
+This pre-processing script generates batches of TRANSM input files using random sampling from most of known distributions, selecting values for uncertain input parameters (BM parameters). The input `.bm` file defines the parameter ranges and distributions. The script populates the corresponding parameters in the template `.XML` file, marked with '@' symbols. Additionally, it creates `BM_list.csv`, summarizing the generated input files with a unique ID and their BM parameter values. These parameter combinations can then be used in Monte Carlo simulations or Bayesian analyses to evaluate the model's performance and identify optimal parameter ranges that meet specific criteria (a.k.a behavioral check).
+
+![alt text for screen readers](bm_workflow.png)
+## Command line arguments:
 This takes the filename of both the `.bm` and `.xml` template files:
 
 `-r|--runName` `<name_of_template_file>`<br>
@@ -24,7 +25,7 @@ Other flags:
 `--copyCepac` <br>
 `-d|--debug` <br>
 
-## Example
+## Example:
 In the following example, the template XML file is named `example.xml` and the parameter file is named `example.bm`. The script will pull values from the ranges in the parameter file to create 200 batches and 5 input files each (total of 1000 files) in one folder named `MIA_1K`.
 
     python3 bayesian_melding.py -r example -o MIA_1K -n 200 -m 5
