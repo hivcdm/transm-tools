@@ -2,8 +2,8 @@
 #SBATCH -J transm # A single job name for the array
 #SBATCH -n 1 # Number of cores
 #SBATCH -N 1
-#SBATCH -p shared # Partition
-#SBATCH --mem 16000 # Memory request (16Gb)
+#SBATCH -p production # Partition
+#SBATCH --mem 18000 # Memory request (18Gb)
 #SBATCH -t 2-00:00 # Maximum execution time (D-HH:MM)
 #SBATCH -o transm_%A_%a.out # Standard output
 #SBATCH -e transm_%A_%a.err # Standard error
