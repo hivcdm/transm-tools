@@ -50,7 +50,7 @@ cp $CFG_FILE $TURBINE_OUTPUT/cfg.cfg
 # X package" type errors then these two environment variables
 # will need to be uncommented and set correctly.
 # export PYTHONHOME=/path/to/python
-export PYTHONPATH=$EMEWS_PROJECT_ROOT/python:$EMEWS_PROJECT_ROOT/../post-scripts/grab-calibs
+export PYTHONPATH=$EMEWS_PROJECT_ROOT/python:$EMEWS_PROJECT_ROOT/../post-scripts/grab-calibs:$PYTHONPATH
 
 
 # TODO: Set MACHINE to your schedule type (e.g. pbs, slurm, cobalt etc.),
@@ -83,7 +83,9 @@ CMD_LINE_ARGS="$* -f=$UPF_FILE -xml_template=$XML_TEMPLATE -transm_x=$TRANSM_X"
 # TODO: Some slurm machines may expect jobs to be run
 # with srun, rather than mpiexec (for example). If
 # so, uncomment this export.
-#export TURBINE_LAUNCHER=srun
+export TURBINE_LAUNCHER=srun
+export TURBINE_SBATCH_ARGS="--constraint=$CFG_CPU_CONSTRAINT"
+
 
 # TODO: Add any script variables that you want to log as
 # part of the experiment meta data to the USER_VARS array,
