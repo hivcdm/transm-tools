@@ -10,7 +10,7 @@ algo.params <- list(
         N_centers = 10,
         Center_n = 1000,
         N_post = 1000,
-        max_iter = 1,
+        max_iter = 2,
         N_cov_points = 250,
         sample_inflate = 2,
         verbose = TRUE,
