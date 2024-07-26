@@ -28,7 +28,7 @@ import json
 param_str = '%s'
 template_file = '%s'
 instances_dir = '%s'
-xml_file = utils.resolve_template(param_str, template_file, instances_dir)
+xml_file = utils.resolve_template(json.loads(param_str), template_file, instances_dir)
 """;
 
 string result_code_t = """
@@ -98,6 +98,7 @@ main() {
             file out <instance +"/out.txt">;
             file err <instance+"/err.txt">;
             string code = stage_code_t % (s, xml_template, instance);
+            printf(code);
             string xml_file = python_persist(code, "xml_file");
             (out,err) = run_model(model_sh, xml_file) =>
             results[i] = get_result(s);
