@@ -107,7 +107,7 @@ app (void o) rm(string filename) {
 (string res) get_result(string param_str) {
     // TODO: infer the calibration file name from arguments
     // Use dummy for now
-    string calib_file = "/n/holyscratch01/descudero_lab/Lab/emews_test/results/results_MIAMI_BM_10_20_2022_EXP_XXIII_194248/MIAMI_BM_10_20_2022_EXP_XXIII_194248-CalibStats.xls";
+    string calib_file = "/data/escudero_lab/Lab/emews_test/results/MIAMI_BM_10_20_2022_EXP_XXIII_8212_high_prep_calib_on-CalibStats.xls";
     string code = result_code_t % (param_str, calib_file);
     res = python_persist(code, "result_str");
 }
