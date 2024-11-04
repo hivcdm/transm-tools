@@ -7,7 +7,7 @@ This script is used to submit transm runs in Harvard's FASRC slurm taking advant
     
 For example:
 
-    sbatch -array=0-9 transm_array.sbatch MIA_1K MIAMI_test0_
+    sbatch --array=0-9 transm_array.sbatch MIA_1K MIAMI_test0_
   
 submits all the follwing batch jobs at the following directories:
 
