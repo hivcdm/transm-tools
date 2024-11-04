@@ -43,4 +43,4 @@ This script finds all the job IDs that were failed during submission by the sche
 
 Example:
 
-    sbatch -array=34,57,78,86 transm_array.sbatch MIA_1K MIAMI_test0_
+    sbatch --array=34,57,78,86 transm_array.sbatch MIA_1K MIAMI_test0_
