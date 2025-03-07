@@ -69,6 +69,19 @@ if __name__ == '__main__':
     f_pop2021 = open("HIV_pop_2021.txt", 'w')
     f_pop2022 = open("HIV_pop_2022.txt", 'w')
     f_pop2023 = open("HIV_pop_2023.txt", 'w')
+    f_pop2024 = open("HIV_pop_2024.txt", 'w')
+    f_pop2025 = open("HIV_pop_2025.txt", 'w')
+    f_pop2026 = open("HIV_pop_2026.txt", 'w')
+    f_pop2027 = open("HIV_pop_2027.txt", 'w')
+    f_pop2028 = open("HIV_pop_2028.txt", 'w')
+    f_pop2029 = open("HIV_pop_2029.txt", 'w')
+    f_pop2030 = open("HIV_pop_2030.txt", 'w')
+    f_pop2031 = open("HIV_pop_2031.txt", 'w')
+    f_pop2032 = open("HIV_pop_2032.txt", 'w')
+
+
+    f_pop2022 = open("HIV_pop_2022.txt", 'w')
+    f_pop2023 = open("HIV_pop_2023.txt", 'w')
 
     # Creating new diagnosis datasets
     f_diag2014 = open("HIV_diag_2014.txt", 'w')
@@ -79,6 +92,17 @@ if __name__ == '__main__':
     f_diag2019 = open("HIV_diag_2019.txt", 'w')
     f_diag2020 = open("HIV_diag_2020.txt", 'w')
     f_diag2021 = open("HIV_diag_2021.txt", 'w')
+    f_diag2022 = open("HIV_diag_2022.txt", 'w')
+    f_diag2023 = open("HIV_diag_2023.txt", 'w')
+    f_diag2024 = open("HIV_diag_2024.txt", 'w')
+    f_diag2025 = open("HIV_diag_2025.txt", 'w')
+    f_diag2026 = open("HIV_diag_2026.txt", 'w')
+    f_diag2027 = open("HIV_diag_2027.txt", 'w')
+    f_diag2028 = open("HIV_diag_2028.txt", 'w')
+    f_diag2029 = open("HIV_diag_2029.txt", 'w')
+    f_diag2030 = open("HIV_diag_2030.txt", 'w')
+    f_diag2031 = open("HIV_diag_2031.txt", 'w')
+    f_diag2032 = open("HIV_diag_2032.txt", 'w')
     f_diag2022 = open("HIV_diag_2022.txt", 'w')
     f_diag2023 = open("HIV_diag_2023.txt", 'w')
 
@@ -93,6 +117,17 @@ if __name__ == '__main__':
     pop_table_2021 = []
     pop_table_2022 = []
     pop_table_2023 = []
+    pop_table_2024 = []
+    pop_table_2025 = []
+    pop_table_2026 = []
+    pop_table_2027 = []
+    pop_table_2028 = []
+    pop_table_2029 = []
+    pop_table_2030 = []
+    pop_table_2031 = []
+    pop_table_2032 = []
+    pop_table_2022 = []
+    pop_table_2023 = []
 
     # New Diagnosis containers
     new_diag_table_2014 = []
@@ -103,6 +138,18 @@ if __name__ == '__main__':
     new_diag_table_2019 = []
     new_diag_table_2020 = []
     new_diag_table_2021 = []
+    new_diag_table_2022 = []
+    new_diag_table_2023 = []
+    new_diag_table_2024 = []
+    new_diag_table_2025 = []
+    new_diag_table_2026 = []
+    new_diag_table_2027 = []
+    new_diag_table_2028 = []
+    new_diag_table_2029 = []
+    new_diag_table_2030 = []
+    new_diag_table_2031 = []
+    new_diag_table_2032 = []
+
     new_diag_table_2022 = []
     new_diag_table_2023 = []
 
@@ -321,7 +368,7 @@ if __name__ == '__main__':
     hiv_rate_hispanics = []
 
     # Storing HIV+ rates by demographics
-    run_ids = run_ids[0:int(len(run_ids)/8)] # Because the run_ids collects for each year (has to be fixed)
+    run_ids = run_ids[0:int(len(run_ids)/19)] # Because the run_ids collects for each year (has to be fixed)
     for i in range(0, len(run_ids)):
         for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
