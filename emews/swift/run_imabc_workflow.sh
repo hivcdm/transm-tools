@@ -25,7 +25,8 @@ echo "--------------------------"
 echo "WALLTIME:              $CFG_WALLTIME"
 echo "PROCS:                 $CFG_PROCS"
 echo "PPN:                   $CFG_PPN"
-# echo "QUEUE:                 $CFG_QUEUE"
+echo "MEMORY PER CPU:        $CFG_MEM_PER_CPU"
+echo "QUEUE:                 $CFG_QUEUE"
 # echo "PROJECT:               $CFG_PROJECT"
 echo "ME CONFIG FILE:        $CFG_ALGO_PARAMS_FILE"
 echo "--------------------------"
@@ -125,7 +126,7 @@ CMD_LINE_ARGS+="-xml_template=$XML_TEMPLATE -transm_x=$TRANSM_X"
 # with srun, rather than mpiexec (for example). If
 # so, uncomment this export.
 export TURBINE_LAUNCHER=srun
-export TURBINE_SBATCH_ARGS="--constraint=$CFG_CPU_CONSTRAINT"
+export TURBINE_SBATCH_ARGS="--constraint=$CFG_CPU_CONSTRAINT --mem-per-cpu=$CFG_MEM_PER_CPU"
 
 # TODO: Add any script variables that you want to log as
 # part of the experiment meta data to the USER_VARS array,

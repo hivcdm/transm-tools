@@ -45,6 +45,8 @@ set R's library path to the shared location.
 $ source /data/escudero_lab/env/swift-t-env.sh
 ```
 
+NOTE: Pre-loading modules in `.bashrc` will cause conflict and workflows will fail. 
+
 This will load GCC/11.3.0, OpenMPI/4.1.4, Python-bundle/3.10.4, and R/4.2.1, and
 add the swift-t binary location (`/data/escudero_lab/sfw/gcc-11.3.0/openmpi-4.1.4/swift-t-04012024/bin`) to the PATH. Lastly, it sets `R_LIBS_USER` to `/data/escudero_lab/R/4.2.1` allowing R to find packages in the shared location. 
 
