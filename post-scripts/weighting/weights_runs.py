@@ -460,7 +460,7 @@ if __name__ == '__main__':
         plt.xlim([2013, 2025])
         plt.ylim([0, 100])
         for i in range(0, len(run_ids)):
-            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], eval('hiv_rate_' + str(demographic))[i][1:9],
+            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], eval('hiv_rate_' + str(demographic))[i][1:11],
                      color=color, alpha=0.1)
             plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
                      [hiv_rate_2014_targets[index - 1],
