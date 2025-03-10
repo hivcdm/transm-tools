@@ -22,14 +22,17 @@ def extracting_id_from_file(generic, filename, file_ends_with):
 
 # MIAMI-DADE HIV rate per 100K data
 # [Male, Female, Black, Hispanic, White]
-hiv_rate_2014_targets = [77.8, 14.4, 89.3, 38.2, 31.5]
-hiv_rate_2015_targets = [83.7, 18.2, 93.0, 44.4, 30.8]
-hiv_rate_2016_targets = [78.4, 16.6, 84.2, 42.2, 29.0]
-hiv_rate_2017_targets = [69.8, 16.3, 81.6, 37.4, 25.0]
-hiv_rate_2018_targets = [72.7, 13.9, 77.3, 36.7, 34.5]
-hiv_rate_2019_targets = [69.8, 14.3, 70.1, 38.7, 24.8]
-hiv_rate_2020_targets = [49.7, 8.2, 46.8, 26.3, 20.0]
-hiv_rate_2021_targets = [74.1, 11.8, 66.4, 42 , 17.9]
+hiv_rate_2014_targets = [74.4, 13.9, 88.1, 35.8, 30.2]
+hiv_rate_2015_targets = [80.7, 18.2, 92.6, 42.4, 30.0]
+hiv_rate_2016_targets = [75.1, 16.3, 83.5, 40.0, 27.7]
+hiv_rate_2017_targets = [64.7, 15.4, 79.8, 33.7, 23.9]
+hiv_rate_2018_targets = [65.5, 13.2, 76.4, 31.8, 32.1]
+hiv_rate_2019_targets = [62.5, 13.4, 68.3, 33.5, 24.4]
+hiv_rate_2020_targets = [44.4, 7.7, 44.6, 23.1, 18.4]
+hiv_rate_2021_targets = [52.0, 9.9, 62.5, 26.4 , 15.5]
+hiv_rate_2022_targets = [62.9, 11.1, 68.6, 34.2 , 17.0]
+hiv_rate_2023_targets = [63.5, 12.6, 88.8, 31.9 , 16.6]
+
 
 index_whites = 5
 index_hispanics = 4
@@ -77,6 +80,8 @@ if __name__ == '__main__':
     f_pop2032 = open("HIV_pop_2032.txt", 'w')
 
 
+    f_pop2022 = open("HIV_pop_2022.txt", 'w')
+    f_pop2023 = open("HIV_pop_2023.txt", 'w')
 
     # Creating new diagnosis datasets
     f_diag2014 = open("HIV_diag_2014.txt", 'w')
@@ -98,6 +103,8 @@ if __name__ == '__main__':
     f_diag2030 = open("HIV_diag_2030.txt", 'w')
     f_diag2031 = open("HIV_diag_2031.txt", 'w')
     f_diag2032 = open("HIV_diag_2032.txt", 'w')
+    f_diag2022 = open("HIV_diag_2022.txt", 'w')
+    f_diag2023 = open("HIV_diag_2023.txt", 'w')
 
     # Population containers
     pop_table_2014 = []
@@ -119,6 +126,8 @@ if __name__ == '__main__':
     pop_table_2030 = []
     pop_table_2031 = []
     pop_table_2032 = []
+    pop_table_2022 = []
+    pop_table_2023 = []
 
     # New Diagnosis containers
     new_diag_table_2014 = []
@@ -141,6 +150,8 @@ if __name__ == '__main__':
     new_diag_table_2031 = []
     new_diag_table_2032 = []
 
+    new_diag_table_2022 = []
+    new_diag_table_2023 = []
 
     # Grab Passed ids
     passed_ids = pd.read_csv("PassedIDs_list.csv")
@@ -187,7 +198,7 @@ if __name__ == '__main__':
                         white_pop_on_december = np.array(population_white[december_of_i_year]).astype(int)
                         year = year + 1
 
-                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 ,2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032]:
+                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
                             pop_table_year = "pop_table_" + str(year)
                             eval(pop_table_year).append([run_id, male_pop_on_december, female_pop_on_december,
                                                          black_pop_on_december, hispanic_pop_on_december,
@@ -243,7 +254,7 @@ if __name__ == '__main__':
                             int).sum()
                         year = year + 1
 
-                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 ,2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032]:
+                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
                             new_diag_table_year = "new_diag_table_" + str(year)
                             eval(new_diag_table_year).append(
                                 [run_id, sum_male, sum_female, sum_black, sum_hispanic, sum_white])
@@ -269,15 +280,6 @@ if __name__ == '__main__':
     f_pop2021.close()
     f_pop2022.close()
     f_pop2023.close()
-    f_pop2024.close()
-    f_pop2025.close()
-    f_pop2026.close()
-    f_pop2027.close()
-    f_pop2028.close()
-    f_pop2029.close()
-    f_pop2030.close()
-    f_pop2031.close()
-    f_pop2032.close()
 
     # Closing al the new diagnosis data files!
     f_diag2014.close()
@@ -290,15 +292,6 @@ if __name__ == '__main__':
     f_diag2021.close()
     f_diag2022.close()
     f_diag2023.close()
-    f_diag2024.close()
-    f_diag2025.close()
-    f_diag2026.close()
-    f_diag2027.close()
-    f_diag2028.close()
-    f_diag2029.close()
-    f_diag2030.close()
-    f_diag2031.close()
-    f_diag2032.close()
 
     # Calculating HIV rates
     f_hiv_rate2014 = open("HIV_rate_2014.txt", 'w')
@@ -311,15 +304,6 @@ if __name__ == '__main__':
     f_hiv_rate2021 = open("HIV_rate_2021.txt", 'w')
     f_hiv_rate2022 = open("HIV_rate_2022.txt", 'w')
     f_hiv_rate2023 = open("HIV_rate_2023.txt", 'w')
-    f_hiv_rate2024 = open("HIV_rate_2024.txt", 'w')
-    f_hiv_rate2025 = open("HIV_rate_2025.txt", 'w')
-    f_hiv_rate2026 = open("HIV_rate_2026.txt", 'w')
-    f_hiv_rate2027 = open("HIV_rate_2027.txt", 'w')
-    f_hiv_rate2028 = open("HIV_rate_2028.txt", 'w')
-    f_hiv_rate2029 = open("HIV_rate_2029.txt", 'w')
-    f_hiv_rate2030 = open("HIV_rate_2030.txt", 'w')
-    f_hiv_rate2031 = open("HIV_rate_2031.txt", 'w')
-    f_hiv_rate2032 = open("HIV_rate_2032.txt", 'w')
 
     # HIV rates containers
     hiv_rate_2014 = []
@@ -332,20 +316,11 @@ if __name__ == '__main__':
     hiv_rate_2021 = []
     hiv_rate_2022 = []
     hiv_rate_2023 = []
-    hiv_rate_2024 = []
-    hiv_rate_2025 = []
-    hiv_rate_2026 = []
-    hiv_rate_2027 = []
-    hiv_rate_2028 = []
-    hiv_rate_2029 = []
-    hiv_rate_2030 = []
-    hiv_rate_2031 = []
-    hiv_rate_2032 = []
 
     run_ids = []
 
     # Calculating HIV+ rates by year
-    for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 ,2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032]:
+    for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
         for i in eval('new_diag_table_' + str(year)):
             for j in eval('pop_table_' + str(year)):
                 if i[0] == j[0]:
@@ -379,15 +354,6 @@ if __name__ == '__main__':
     f_hiv_rate2021.close()
     f_hiv_rate2022.close()
     f_hiv_rate2023.close()
-    f_hiv_rate2024.close()
-    f_hiv_rate2025.close()
-    f_hiv_rate2026.close()
-    f_hiv_rate2027.close()
-    f_hiv_rate2028.close()
-    f_hiv_rate2029.close()
-    f_hiv_rate2030.close()
-    f_hiv_rate2031.close()
-    f_hiv_rate2032.close()
 
     f_hiv_rate_males = open("HIV_rate_males.txt", 'w')
     f_hiv_rate_females = open("HIV_rate_females.txt", 'w')
@@ -406,7 +372,8 @@ if __name__ == '__main__':
     for i in range(0, len(run_ids)):
         for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
             if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
-                    hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == hiv_rate_2021[i][0]):
+                    hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == hiv_rate_2021[i][0]
+                    == hiv_rate_2022[i][0] == hiv_rate_2023[i][0]):
                 index_demographic = int(eval('index_' + demographic))
                 observed_targets = [hiv_rate_2014_targets[index_demographic - 1],
                                     hiv_rate_2015_targets[index_demographic - 1],
@@ -415,13 +382,18 @@ if __name__ == '__main__':
                                     hiv_rate_2018_targets[index_demographic - 1],
                                     hiv_rate_2019_targets[index_demographic - 1],
                                     hiv_rate_2020_targets[index_demographic - 1],
-                                    hiv_rate_2021_targets[index_demographic - 1]]
+                                    hiv_rate_2021_targets[index_demographic - 1],
+                                    hiv_rate_2022_targets[index_demographic - 1],
+                                    hiv_rate_2023_targets[index_demographic - 1]
+                                    ]
                 simulated_predicts = [hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
                                       hiv_rate_2016[i][index_demographic],
-                                      hiv_rate_2017[i][index_demographic], hiv_rate_2018[i][index_demographic],
+                                      hiv_rate_2017[i][index_demographic], hiv_rate_2018[i][index_demographic], 
                                       hiv_rate_2019[i][index_demographic],
                                       hiv_rate_2020[i][index_demographic],
-                                      hiv_rate_2021[i][index_demographic]]
+                                      hiv_rate_2021[i][index_demographic],
+                                      hiv_rate_2022[i][index_demographic],
+                                      hiv_rate_2023[i][index_demographic]]
                 ss_res = np.sum((np.array(simulated_predicts) - np.array(observed_targets)) ** 2)
                 ss_tot = np.sum((np.array(simulated_predicts) - np.mean(simulated_predicts)) ** 2)
                 r_squared = 1.0 - ss_res / ss_tot
@@ -435,6 +407,8 @@ if __name__ == '__main__':
                                                         hiv_rate_2019[i][index_demographic],
                                                         hiv_rate_2020[i][index_demographic],
                                                         hiv_rate_2021[i][index_demographic],
+                                                        hiv_rate_2022[i][index_demographic],
+                                                        hiv_rate_2023[i][index_demographic],
                                                         r_squared])
 
                 # Writing them into a file
@@ -447,6 +421,8 @@ if __name__ == '__main__':
                                                         + str(hiv_rate_2019[i][index_demographic]) + "\t"
                                                         + str(hiv_rate_2020[i][index_demographic]) + "\t"
                                                         + str(hiv_rate_2021[i][index_demographic]) + "\t"
+                                                        + str(hiv_rate_2022[i][index_demographic]) + "\t"
+                                                        + str(hiv_rate_2023[i][index_demographic]) + "\t"
                                                         + str(r_squared) + "\n")
 
     # Calculating the aggregated R-suqred (average and all demographics considered)
@@ -464,7 +440,7 @@ if __name__ == '__main__':
             all_simulated_predicted = hiv_rate_males[i][1:9] + hiv_rate_females[i][1:9] + hiv_rate_blacks[i][1:9] + \
                                       hiv_rate_hispanics[i][1:9] + hiv_rate_whites[i][1:9]
             for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
-                for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]:
+                for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
                     all_observed_targets.append(eval('hiv_rate_'+str(year)+'_targets')[eval('index_'+demographic)-1])
 
             ss_res = np.sum((np.array(all_simulated_predicted) - np.array(all_observed_targets)) ** 2)
@@ -481,12 +457,12 @@ if __name__ == '__main__':
         index = eval('index_' + demographic)
         plt.xlabel('Year')
         plt.ylabel('HIV+ Rate (per 10K)')
-        plt.xlim([2013, 2022])
+        plt.xlim([2013, 2024])
         plt.ylim([0, 100])
         for i in range(0, len(run_ids)):
-            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021], eval('hiv_rate_' + str(demographic))[i][1:9],
+            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], eval('hiv_rate_' + str(demographic))[i][1:9],
                      color=color, alpha=0.1)
-            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021],
+            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
                      [hiv_rate_2014_targets[index - 1],
                       hiv_rate_2015_targets[index - 1],
                       hiv_rate_2016_targets[index - 1],
@@ -494,7 +470,10 @@ if __name__ == '__main__':
                       hiv_rate_2018_targets[index - 1],
                       hiv_rate_2019_targets[index - 1],
                       hiv_rate_2020_targets[index - 1],
-                      hiv_rate_2021_targets[index - 1]],
+                      hiv_rate_2021_targets[index - 1],
+                      hiv_rate_2022_targets[index - 1],
+                      hiv_rate_2023_targets[index - 1]
+                      ],
             color=color, marker='o', linewidth=5, markersize=8, markerfacecolor="yellow", markeredgewidth=2)
 
         plt.savefig(demographic + '.png')
