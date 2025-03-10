@@ -437,8 +437,8 @@ if __name__ == '__main__':
         if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
                 hiv_rate_whites[i][0] == run_ids[i]):
 
-            all_simulated_predicted = hiv_rate_males[i][1:9] + hiv_rate_females[i][1:9] + hiv_rate_blacks[i][1:9] + \
-                                      hiv_rate_hispanics[i][1:9] + hiv_rate_whites[i][1:9]
+            all_simulated_predicted = hiv_rate_males[i][1:11] + hiv_rate_females[i][1:11] + hiv_rate_blacks[i][1:11] + \
+                                      hiv_rate_hispanics[i][1:11] + hiv_rate_whites[i][1:11]
             for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
                 for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
                     all_observed_targets.append(eval('hiv_rate_'+str(year)+'_targets')[eval('index_'+demographic)-1])
@@ -448,8 +448,8 @@ if __name__ == '__main__':
             r_squared = 1.0 - ss_res / ss_tot
 
             f_hiv_rate_weight.write(str(run_ids[i]) + "\t" +
-                                    str(np.mean([hiv_rate_males[i][9], hiv_rate_females[i][9], hiv_rate_blacks[i][9],
-                                                 hiv_rate_hispanics[i][9], hiv_rate_whites[i][9]])) + "\t" +
+                                    str(np.mean([hiv_rate_males[i][11], hiv_rate_females[i][11], hiv_rate_blacks[i][11],
+                                                 hiv_rate_hispanics[i][11], hiv_rate_whites[i][11]])) + "\t" +
                                     str(r_squared) + "\n")
 
     # Plotting observed against all of predicted runs
@@ -457,7 +457,7 @@ if __name__ == '__main__':
         index = eval('index_' + demographic)
         plt.xlabel('Year')
         plt.ylabel('HIV+ Rate (per 10K)')
-        plt.xlim([2013, 2024])
+        plt.xlim([2013, 2025])
         plt.ylim([0, 100])
         for i in range(0, len(run_ids)):
             plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], eval('hiv_rate_' + str(demographic))[i][1:9],
