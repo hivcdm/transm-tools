@@ -11,6 +11,7 @@ fi
 # TURBINE_DEBUG, and ADLB_DEBUG to 0 to turn off logging
 # export TURBINE_LOG=1 TURBINE_DEBUG=1 ADLB_DEBUG=1
 export EMEWS_PROJECT_ROOT=$( cd $( dirname $0 )/.. ; /bin/pwd )
+# export EMEWS_PROJECT_ROOT="/data/escudero_lab/Lab/transm-tools/emews/"
 # source some utility functions used by EMEWS in this script
 source "${EMEWS_PROJECT_ROOT}/etc/emews_utils.sh"
 
@@ -84,7 +85,7 @@ CMD_LINE_ARGS="$* -f=$UPF_FILE -xml_template=$XML_TEMPLATE -transm_x=$TRANSM_X"
 # with srun, rather than mpiexec (for example). If
 # so, uncomment this export.
 export TURBINE_LAUNCHER=srun
-export TURBINE_SBATCH_ARGS="--constraint=$CFG_CPU_CONSTRAINT"
+export TURBINE_SBATCH_ARGS="--constraint=$CFG_CPU_CONSTRAINT --mem-per-cpu=$CFG_MEM_PER_CPU"
 
 
 # TODO: Add any script variables that you want to log as
