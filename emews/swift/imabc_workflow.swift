@@ -104,10 +104,11 @@ app (void o) rm(string filename) {
     "rm" filename;
 }
 
-(string res) get_result(string param_str) {
+(string res) get_result(string param_str, string instance, string instance_id) {
     // TODO: infer the calibration file name from arguments
     // Use dummy for now
-    string calib_file = "/data/escudero_lab/Lab/emews_test/results/MIAMI_BM_10_20_2022_EXP_XXIII_8212_high_prep_calib_on-CalibStats.xls";
+    string instance_results = instance + "/results_template_%s" % instance_id;
+    string calib_file = instance_results + "/template_%s-CalibStats.xls" % instance_id;
     string code = result_code_t % (param_str, calib_file);
     res = python_persist(code, "result_str");
 }
@@ -133,7 +134,7 @@ app (file out, file err) run_model(file shfile, string xml_file) {
         string code = stage_code_t % (params, xml_template, instance);
         string xml_file = python_persist(code, "xml_file");
         (out, err) = run_model(model_sh, xml_file) =>
-        result = get_result(params) =>
+        result = get_result(params, instance, instance_id) =>
         rm(out_f) =>
         rm(err_f);
     }

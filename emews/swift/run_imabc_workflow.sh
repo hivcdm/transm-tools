@@ -108,7 +108,7 @@ source "${EMEWS_PROJECT_ROOT}/etc/algo_params_utils.sh"
 resolve_algo_params $ALGO_PARAMS_FILE $AP_FILE
 
 echo -e "\n--- SKIPPING COPYING INFILES. UNCOMMENT WHEN READY --\n"
-# cp -r $CFG_INFILES $TURBINE_OUTPUT
+cp -r $CFG_INFILES $TURBINE_OUTPUT
 
 TRANSM_X=$TURBINE_OUTPUT/$( basename $CFG_TRANSM_X )
 # echo "TODO: uncomment transm copy: $CFG_TRANSM_X to $TRANSM_X"

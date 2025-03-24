@@ -4,8 +4,13 @@ from lxml import etree
 import csv
 from typing import Dict
 
-import grab_calib_stats
-
+def check_pass_fail(calib_output_row: list) -> bool:
+    if (calib_output_row[11] == calib_output_row[12] == calib_output_row[13] == calib_output_row[14] ==
+        calib_output_row[15] == calib_output_row[16] == calib_output_row[17] == calib_output_row[18] == 
+        calib_output_row[19] == calib_output_row[20] == calib_output_row[21] == "1"):
+        return True
+    else:
+        return False
 
 def add_derived_params(params_str: str) -> Dict[str, float]:
     params = json.loads(params_str)
@@ -34,13 +39,12 @@ def resolve_template(params: Dict, template_file, instance_dir):
 
     return fname
 
-
 def get_calibration_result(params_str, calib_file):
     params = json.loads(params_str)
     with open(calib_file) as fout:
         reader = csv.reader(fout, delimiter='\t')
         row = list(reader)[2]
-        status = 'PASS' if grab_calib_stats.check_pass_fail(row) else 'FAIL'
+        status = 'PASS' if check_pass_fail(row) else 'FAIL'
 
     return list(params.values()) + row[:-1] + [status]
 
