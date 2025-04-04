@@ -147,16 +147,27 @@ class Node:
     NOTE: Anytime there is a new output this class has to be modified
     """
 
+#    def __init__(self, row_month_data):
+#        # Construct the object with row data
+#        self.__time = row_month_data[0]  # This is the time step = one month!
+#        self.population = row_month_data[1]
+#        self.infected = QoI(row_month_data[6:17])
+#        self.detected = QoI(row_month_data[17:28])
+#        self.in_care = QoI(row_month_data[28:39])
+#        self.new_diagnosis = QoI(row_month_data[39:50])
+#        self.enrolled_in_30 = QoI(row_month_data[50:61])
+#        self.suppressed_VL = QoI(row_month_data[61:72])
+
     def __init__(self, row_month_data):
         # Construct the object with row data
         self.__time = row_month_data[0]  # This is the time step = one month!
         self.population = row_month_data[1]
         self.infected = QoI(row_month_data[6:17])
         self.detected = QoI(row_month_data[17:28])
-        self.in_care = QoI(row_month_data[28:39])
-        self.new_diagnosis = QoI(row_month_data[39:50])
-        self.enrolled_in_30 = QoI(row_month_data[50:61])
-        self.suppressed_VL = QoI(row_month_data[61:72])
+        self.in_care = QoI(row_month_data[39:50])
+        self.new_diagnosis = QoI(row_month_data[50:61])
+        self.enrolled_in_30 = QoI(row_month_data[61:72])
+        self.suppressed_VL = QoI(row_month_data[72:83])
 
     # Getters methods
     def get_year_of_month(self, time):
