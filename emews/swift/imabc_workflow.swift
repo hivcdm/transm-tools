@@ -109,7 +109,7 @@ app (void o) rm(string filename) {
     // Use dummy for now
     string instance_results = instance + "/results_template_%s" % instance_id;
     string calib_file = instance_results + "/template_%s-CalibStats.xls" % instance_id;
-    string code = result_code_t % (param_str, calib_file);
+    string code = result_code_t % (param_str, instance_results);
     res = python_persist(code, "result_str");
 }
 

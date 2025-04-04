@@ -3,6 +3,7 @@ import os
 from lxml import etree
 import csv
 from typing import Dict
+import glob
 
 def check_pass_fail(calib_output_row: list) -> bool:
     if (calib_output_row[11] == calib_output_row[12] == calib_output_row[13] == calib_output_row[14] ==
@@ -11,6 +12,85 @@ def check_pass_fail(calib_output_row: list) -> bool:
         return True
     else:
         return False
+    
+def calc_targets(year: int, demographic: str, measurement_file_ARTRollOut: str, measurement_file_Population: str):
+    """
+    This function calculates the target value based on the year, demographic, and measurement file.
+    For demonstration purposes, let's assume it reads a specific value from the measurement file.
+    """
+    month_of_year_2007 = 603
+    
+    demographic_map = {
+        "male": (39, 12),
+        "female": (40, 11),
+        "white": (46, 18),
+        "black": (44, 16),
+        "hispanic": (47, 19)
+    }
+    ARTFile_coll_num, Population_coll_num = demographic_map.get(demographic, (None, None))
+    
+    # Open the ARTRollOut file and read the data
+    with open(measurement_file_ARTRollOut, 'r') as art_file:
+        art_reader = csv.reader(art_file, delimiter='\t')
+        art_data = list(art_reader)
+    
+    # Find the base row for 2007 and sum the next 14 rows for the given year
+    base_row = month_of_year_2007 + (year - 2007) * 12
+    try:
+        art_sum = sum(float(art_data[base_row + i][ARTFile_coll_num]) for i in range(14))
+    except IndexError:
+        # Return a fictitious high value if the row doesn't exist 
+        # [Short Circuiting the IMABC with a high value due to FAILING behabvior checks]
+        return 999_999
+    
+    # Open the Population file and read the data
+    with open(measurement_file_Population, 'r') as pop_file:
+        pop_reader = csv.reader(pop_file, delimiter='\t')
+        pop_data = list(pop_reader)
+    
+    # Find the population value for the given year
+    try:
+        pop_value = float(pop_data[year - 2007][Population_coll_num])
+    except IndexError:
+        # Return a fictitious high value if the row doesn't exist 
+        # [Short Circuiting the IMABC with a high value due to FAILING behabvior checks]
+        return 999_999
+    
+    # Calculate the target value
+    target_value = art_sum / pop_value
+    
+    return target_value
+
+
+def return_targets(instance_results_dir):
+    years = [2014, 2015, 2016, 2017, 2018, 2019, 2020]
+    demographics = ["male", "female", "white", "black", "hispanic"]
+
+    # This will hold all the result entries
+    results = []
+
+    for year in years:
+        for demo in demographics:
+            name = f"{demo}_{year}"
+            
+            # measurment file is a file in instance_results_dir ending with "-ARTRollout.xls" there is only one
+            measurement_file_ARTRollOut = glob.glob(os.path.join(instance_results_dir, "*-ARTRollout.xls"))[0]
+            measurement_file_Population = glob.glob(os.path.join(instance_results_dir, "*-Population.xls"))[0]
+            
+            # Call your function (assumes it returns a single float-like value)
+            target_value = calc_targets(year, demo, measurement_file_ARTRollOut, measurement_file_Population)
+
+            # Build dictionary for this entry
+            result_entry = {
+                "target_name": name,
+                "target": target_value
+            }
+
+            results.append(result_entry)
+
+    # Dump to JSON string (or write to file)
+    result_json = json.dumps(results, indent=2)
+    return result_json
 
 def add_derived_params(params_str: str) -> Dict[str, float]:
     params = json.loads(params_str)
@@ -24,7 +104,6 @@ def add_derived_params(params_str: str) -> Dict[str, float]:
     params['risk_assort_hispanic'] = 0.5 + params['risk_assortivity'] * 0.14
     params['risk_assort_other'] = params['risk_assort_white']
     return params
-
 
 def resolve_template(params: Dict, template_file, instance_dir):
     tree = etree.parse(template_file)
