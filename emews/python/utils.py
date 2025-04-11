@@ -66,31 +66,19 @@ def return_targets(instance_results_dir):
     years = [2014, 2015, 2016, 2017, 2018, 2019, 2020]
     demographics = ["male", "female", "white", "black", "hispanic"]
 
-    # This will hold all the result entries
-    results = []
+    results = {}
+
+    measurement_file_ARTRollOut = glob.glob(os.path.join(instance_results_dir, "*-ARTRollout.xls"))[0]
+    measurement_file_Population = glob.glob(os.path.join(instance_results_dir, "*-Population.xls"))[0]
 
     for year in years:
         for demo in demographics:
             name = f"{demo}_{year}"
-            
-            # measurment file is a file in instance_results_dir ending with "-ARTRollout.xls" there is only one
-            measurement_file_ARTRollOut = glob.glob(os.path.join(instance_results_dir, "*-ARTRollout.xls"))[0]
-            measurement_file_Population = glob.glob(os.path.join(instance_results_dir, "*-Population.xls"))[0]
-            
-            # Call your function (assumes it returns a single float-like value)
             target_value = calc_targets(year, demo, measurement_file_ARTRollOut, measurement_file_Population)
+            results[name] = target_value
 
-            # Build dictionary for this entry
-            result_entry = {
-                "target_name": name,
-                "target": target_value
-            }
-
-            results.append(result_entry)
-
-    # Dump to JSON string (or write to file)
-    result_json = json.dumps(results, indent=2)
-    return result_json
+    # ensure valid JSON string
+    return json.dumps(results)
 
 def add_derived_params(params_str: str) -> Dict[str, float]:
     params = json.loads(params_str)
