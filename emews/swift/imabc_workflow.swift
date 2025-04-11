@@ -75,9 +75,9 @@ import csv
 import io
 
 param_str = '%s'
-calib_file = '%s'
+instance_results_dir = '%s'
 
-result = utils.get_calibration_result(param_str, calib_file)
+result = utils.get_calibration_result(param_str, instance_results_dir)
 result_io = io.StringIO()
 writer = csv.writer(result_io, quoting=csv.QUOTE_NONNUMERIC)
 writer.writerow(result)
@@ -107,9 +107,9 @@ app (void o) rm(string filename) {
 (string res) get_result(string param_str, string instance, string instance_id) {
     // TODO: infer the calibration file name from arguments
     // Use dummy for now
-    string instance_results = instance + "/results_template_%s" % instance_id;
-    string calib_file = instance_results + "/template_%s-CalibStats.xls" % instance_id;
-    string code = result_code_t % (param_str, instance_results);
+    string instance_results_dir = instance + "/results_template_%s" % instance_id;
+    string calib_file = instance_results_dir + "/template_%s-CalibStats.xls" % instance_id;
+    string code = result_code_t % (param_str, instance_results_dir);
     res = python_persist(code, "result_str");
 }
 

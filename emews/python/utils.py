@@ -118,12 +118,13 @@ def resolve_template(params: Dict, template_file, instance_dir):
 
     return fname
 
-def get_calibration_result(params_str, calib_file):
+def get_calibration_result(params_str, instance_results_dir):
     params = json.loads(params_str)
-    with open(calib_file) as fout:
-        reader = csv.reader(fout, delimiter='\t')
-        row = list(reader)[2]
-        status = 'PASS' if check_pass_fail(row) else 'FAIL'
+    return return_targets(instance_results_dir)
+    # with open(calib_file) as fout:
+    #     reader = csv.reader(fout, delimiter='\t')
+    #     row = list(reader)[2]
+    #     status = 'PASS' if check_pass_fail(row) else 'FAIL'
 
-    return list(params.values()) + row[:-1] + [status]
+    #return list(params.values()) + row[:-1] + [status]
 
