@@ -156,7 +156,7 @@ class Node:
         self.in_care = QoI(row_month_data[28:39])
         self.new_diagnosis = QoI(row_month_data[39:50])
         self.enrolled_in_30 = QoI(row_month_data[50:61])
-        self.suppresed_VL = QoI(row_month_data[61:72])
+        self.suppressed_VL = QoI(row_month_data[61:72])
 
     # Getters methods
     def get_year_of_month(self, time):
@@ -182,14 +182,14 @@ class Node:
 class NodeYearly:
     """This is a similar class to the Node class instead it stores yearly aggregated data (in each row). """
 
-    def __init__(self, year, infected, detected, in_care, new_diagnosis, enrolled_in_30, suppresed_VL):
+    def __init__(self, year, infected, detected, in_care, new_diagnosis, enrolled_in_30, suppressed_VL):
         self.year = year  # this year!
         self.infected = infected
         self.detected = detected
         self.in_care = in_care
         self.new_diagnosis = new_diagnosis
         self.enrolled_in_30 = enrolled_in_30
-        self.suppresed_VL = suppresed_VL
+        self.suppressed_VL = suppressed_VL
 
     # Getters methods:
     def get_precent_incare(self):
@@ -198,7 +198,7 @@ class NodeYearly:
 
     def get_precent_suppressed(self):
         """ Returns the percentage of people with suppressed VL this year """
-        return self.suppresed_VL / self.detected
+        return self.suppressed_VL / self.detected
 
     def get_precent_care_within30(self):
         """ Returns the percentage of people in care within 30 days this year """
@@ -255,6 +255,15 @@ def perform_all_checks(nodal_table_element, year_baselines):
     # Return the outcome both PASS/FAIL and numerics (the simulated numbers)
     # Eeach element of this list contains list of two elements [0] is a string: PASS or FAIL [1] is the simulated
     return [in_care_check, suppressed_VL_check, within_30_check]
+
+def print_to_file(nodal_table, file, demographic):
+    with open('nodal_table_'+file+'_'+demographic+'.txt', 'w') as f:
+        f.write('Year\tInfected\tDetected\tIn Care\tNew Diagnosis\tEnrolled in 30 Days\tSuppressed VL\n')
+        for node in nodal_table:
+            f.write(f"{node.year}\t{node.infected}\t{node.detected}\t{node.in_care}\t{node.new_diagnosis}\t"
+                    f"{node.enrolled_in_30}\t{node.suppressed_VL}\n")
+    return "Stored all years into a nodal_table.txt!"
+    
 
 
 def plotting(all_data, filename, file_format, x_label, y_label):
@@ -406,12 +415,15 @@ if __name__ == '__main__':
                                        nodal_data[i + 2].infected.get_demographic(arg_demographics),
                                        nodal_data[i + 2].detected.get_demographic(arg_demographics),
                                        nodal_data[i + 2].in_care.get_demographic(arg_demographics),
-                                       newdiag, newenroll, nodal_data[i + 2].suppresed_VL.get_demographic(arg_demographics)))
+                                       newdiag, newenroll, nodal_data[i + 2].suppressed_VL.get_demographic(arg_demographics)))
 
                         # reset new diagnosis and enrolled in 30 days for next year
                         newdiag = 0
                         newenroll = 0
-
+                
+                # Printing all the yearly dataset!
+                print_to_file(nodal_table, file, arg_demographics)
+                
                 #  Write out the header!
                 f1.write('Year\t In Care%\t Suppr. VL%\t In Care in 30 days% \n')
                 f2.write('Year\t In Care%\t Suppr. VL%\t In Care in 30 days% \n')
@@ -425,24 +437,93 @@ if __name__ == '__main__':
                 checks_2019 = []
                 checks_2020 = []
 
-                # First loop through all of the yearly data!# Define a list of years to check
-                years = [2014, 2015, 2016, 2017, 2018, 2019, 2020]
+                # First loop through all of the yearly data!
+                for i in range(0, len(nodal_table)):
+                    # Perform Checks!
 
-                # Loop over each year in the list
-                for year in years:
-                    # Loop over each nodal_table object
-                    for nodal in nodal_table:
-                        # Check if the nodal_table object corresponds to the current year
-                        if nodal.year == year:
-                            # Perform the checks for the current year
-                            checks = perform_all_checks(nodal, year)
+                    # 2014 Checks!
+                    if nodal_table[i].year == 2014:
+                        checks_2014 = perform_all_checks(nodal_table[i], year_2014)
 
-                            # Print the results to file f1
-                            f1.write(str(year) + ":\t " + checks[0][0] + "\t\t" + checks[1][0] + "\t\t" + checks[2][0] + "\n")
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2014:\t " + checks_2014[0][0] + "\t\t" + checks_2014[1][0] + "\t\t" +
+                                 checks_2014[2][0] + "\n")
 
-                            # Print the results to file f2
-                            f2.write(str(year) + ":\t " + reduce_digits(checks[0][1]) + "\t\t" + reduce_digits(checks[1][1]) + "\t\t" + reduce_digits(checks[2][1]) + "\n")
+                        # Then outputs the numerics
+                        f2.write("2014:\t " + reduce_digits(checks_2014[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2014[1][1]) + "\t\t" + reduce_digits(checks_2014[2][1]) + "\n")
 
+                    # 2015 Checks!
+                    if nodal_table[i].year == 2015:
+                        checks_2015 = perform_all_checks(nodal_table[i], year_2015)
+
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2015:\t " + checks_2015[0][0] + "\t\t" + checks_2015[1][0] + "\t\t" +
+                                 checks_2015[2][0] + "\n")
+
+                        # Then outputs the numerics
+                        f2.write("2015:\t " + reduce_digits(checks_2015[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2015[1][1]) + "\t\t" + reduce_digits(checks_2015[2][1]) + "\n")
+
+                    # 2016 Checks!
+                    if nodal_table[i].year == 2016:
+                        checks_2016 = perform_all_checks(nodal_table[i], year_2016)
+
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2016:\t " + checks_2016[0][0] + "\t\t" + checks_2016[1][0] + "\t\t" +
+                                 checks_2016[2][0] + "\n")
+
+                        # Then outputs the numerics
+                        f2.write("2016:\t " + reduce_digits(checks_2016[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2016[1][1]) + "\t\t" + reduce_digits(checks_2016[2][1]) + "\n")
+
+                    # 2017 Checks!
+                    if nodal_table[i].year == 2017:
+                        checks_2017 = perform_all_checks(nodal_table[i], year_2017)
+
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2017:\t " + checks_2017[0][0] + "\t\t" + checks_2017[1][0] + "\t\t" +
+                                 checks_2017[2][0] + "\n")
+
+                        # Then outputs the numerics
+                        f2.write("2017:\t " + reduce_digits(checks_2017[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2017[1][1]) + "\t\t" +
+                                 reduce_digits(checks_2017[2][1]) + "\n")
+
+                    # 2018 Checks!
+                    if nodal_table[i].year == 2018:
+                        checks_2018 = perform_all_checks(nodal_table[i], year_2018)
+
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2018:\t " + checks_2018[0][0] + "\t\t" + checks_2018[1][0] + "\t\t" +
+                                 checks_2018[2][0] + "\n")
+
+                        # Then outputs the numerics
+                        f2.write("2018:\t " + reduce_digits(checks_2018[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2018[1][1]) + "\t\t" + reduce_digits(checks_2018[2][1]) + "\n")
+
+                    # 2019 Checks!
+                    if nodal_table[i].year == 2019:
+                        checks_2019 = perform_all_checks(nodal_table[i], year_2019)
+
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2019:\t " + checks_2019[0][0] + "\t\t" + checks_2019[1][0] + "\t\t" +
+                                 checks_2019[2][0] + "\n")
+
+                        # Then outputs the numerics
+                        f2.write("2019:\t " + reduce_digits(checks_2019[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2019[1][1]) + "\t\t" + reduce_digits(checks_2019[2][1]) + "\n")
+
+                    if nodal_table[i].year == 2020:
+                        checks_2020 = perform_all_checks(nodal_table[i], year_2020)
+
+                        # First outputs the Pass/Fail outputs
+                        f1.write("2020:\t " + checks_2020[0][0] + "\t\t" + checks_2020[1][0] + "\t\t" +
+                                 checks_2020[2][0] + "\n")
+
+                        # Then outputs the numerics
+                        f2.write("2020:\t " + reduce_digits(checks_2020[0][1]) + "\t\t" +
+                                 reduce_digits(checks_2020[1][1]) + "\t\t" + reduce_digits(checks_2020[2][1]) + "\n")
 
 
                 # Appending numerics for plotting
