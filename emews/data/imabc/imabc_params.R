@@ -3,7 +3,7 @@ algo.params <- list(
     imabc.args = list(
         target_fun = NULL,
         ${PREV_RESULTS_DIR},
-        N_start = 10,
+        N_start = 500,
         # N_start=28,
         seed = 12345,
         latinHypercube = TRUE,

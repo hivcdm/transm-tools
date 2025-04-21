@@ -78,10 +78,7 @@ param_str = '%s'
 instance_results_dir = '%s'
 
 result = utils.get_calibration_result(param_str, instance_results_dir)
-result_io = io.StringIO()
-writer = csv.writer(result_io, quoting=csv.QUOTE_NONNUMERIC)
-writer.writerow(result)
-result_str = result_io.getvalue().strip()
+result_str = result
 """;
 
 string header_code_t = """
@@ -108,7 +105,7 @@ app (void o) rm(string filename) {
     // TODO: infer the calibration file name from arguments
     // Use dummy for now
     string instance_results_dir = instance + "/results_template_%s" % instance_id;
-    string calib_file = instance_results_dir + "/template_%s-CalibStats.xls" % instance_id;
+    // string calib_file = instance_results_dir + "/template_%s-CalibStats.xls" % instance_id;
     string code = result_code_t % (param_str, instance_results_dir);
     res = python_persist(code, "result_str");
 }

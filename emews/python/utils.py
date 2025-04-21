@@ -108,7 +108,8 @@ def resolve_template(params: Dict, template_file, instance_dir):
 
 def get_calibration_result(params_str, instance_results_dir):
     params = json.loads(params_str)
-    return return_targets(instance_results_dir)
+    result = return_targets(instance_results_dir)
+    return result
     # with open(calib_file) as fout:
     #     reader = csv.reader(fout, delimiter='\t')
     #     row = list(reader)[2]

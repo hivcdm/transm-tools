@@ -55,6 +55,7 @@ b_fun <- function(params, all_parm_names, target_fun, other_inputs) {
 
   # ';' separated list of json maps
   res <- IN_get()
+  print(res)
   res_list <- lapply(unlist(strsplit(res, ";")), function(x) fromJSON(x))
   Ynew <- do.call(rbind, res_list)
   saveRDS(Ynew, file=paste0(turbine_output, "/Ynew_", current.iter, ".RDS"))
