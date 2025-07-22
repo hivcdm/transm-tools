@@ -1,9 +1,23 @@
 import json
+import jinja2
 import os
 from lxml import etree
 import csv
 from typing import Dict
 import glob
+
+
+def stage_infiles(infile_templates: str, params: str, output_dir: str):
+    context = json.loads(params)
+    loader = jinja2.FileSystemLoader(infile_templates)
+    env = jinja2.Environment(loader=loader)
+    # template = env.get_template("63M_14_B44m_EXP4.in")
+    for name in env.list_templates():
+        template = env.get_template(name)
+        print(name)
+        out_f = os.path.join(output_dir, template.name)
+        template.stream(context).dump(out_f)
+
 
 def check_pass_fail(calib_output_row: list) -> bool:
     if (calib_output_row[11] == calib_output_row[12] == calib_output_row[13] == calib_output_row[14] ==
