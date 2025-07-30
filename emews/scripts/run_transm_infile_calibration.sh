@@ -11,7 +11,7 @@ TRANSM_X=$1
 # that contains the scripts, swift, etc. directories and files)
 XML_FILE=$2
 
-INSTANCE_DIRECTORY=$( dirname $XML_FILE)
+INSTANCE_DIRECTORY=$3
 
 cd $INSTANCE_DIRECTORY
 

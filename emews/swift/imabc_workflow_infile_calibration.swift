@@ -31,7 +31,8 @@ string algo_params_file = argv("algo_params_file");
 file model_sh = input(emews_root+"/scripts/run_transm_infile_calibration.sh");
 
 
-string xml_template = argv("xml_template");
+// TODO: path to XML file
+string xml_file = "some/path/some/file.xml"
 string transm_x = argv("transm_x");
 string instances_dir = turbine_output + "/instances";
 string infile_templates = emews_root + "/data/templates/INFILES_template";
@@ -64,7 +65,6 @@ import json
 import os
 
 param_str = '%s'
-template_file = '%s'
 instances_dir = '%s'
 infile_templates = '%s'
 
@@ -72,9 +72,6 @@ infiles = os.path.join(instances_dir, "infiles")
 os.makedirs(infiles, exist_ok=True)
 
 utils.stage_infiles(infile_templates, param_str, infiles)
-
-params = utils.add_derived_params(param_str)
-xml_file = utils.resolve_template(params, template_file, instances_dir)
 """;
 
 string result_code_t = """
@@ -120,8 +117,8 @@ app (void o) rm(string filename) {
 
 
 // app function used to run the model
-app (file out, file err) run_model(file shfile, string xml_file) {
-    "bash" shfile transm_x xml_file @stdout=out @stderr=err;
+app (file out, file err) run_model(file shfile, string instance) {
+    "bash" shfile transm_x xml_file instance @stdout=out @stderr=err;
 }
 
 
@@ -136,9 +133,9 @@ app (file out, file err) run_model(file shfile, string xml_file) {
         string err_f = instance + "/err.txt";
         file out <out_f>;
         file err <err_f>;
-        string code = stage_code_t % (params, xml_template, instance, infile_templates);
-        string xml_file = python_persist(code, "xml_file");
-        (out, err) = run_model(model_sh, xml_file) =>
+        string code = stage_code_t % (params, instance, infile_templates);
+        python_persist(code, "str(0)") =>
+        (out, err) = run_model(model_sh, instance) =>
         result = get_result(params, instance, instance_id) =>
         rm(out_f) =>
         rm(err_f);
