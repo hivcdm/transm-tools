@@ -5,6 +5,38 @@ from lxml import etree
 import csv
 from typing import Dict
 import glob
+import numpy as np
+
+
+def sample(fnames, rng: np.random.Generator, n) -> list[Dict[str, float]]:
+    samples: list[Dict[str, float]] = [{} for _ in range(n)]
+    for fname in fnames:
+        with open(fname) as fin:
+            reader = csv.reader(fin)
+            # skip header
+            next(reader)
+
+            for row in reader:
+                pname = row[0].strip()
+                min = float(row[1])
+                max = float(row[2])
+                vals = rng.uniform(min, max, n)
+                for i in range(vals.shape[0]):
+                    samples[i][pname] = float(vals[i])
+    return samples
+
+
+def samples2upf(samples: list[Dict[str, float]], upf: str):
+    with open(upf, "w") as fout:
+        for sample in samples:
+            fout.write(f"{json.dumps(sample)}\n")
+
+
+def create_infiles_upf(ltfu_file: str, rtc_file: str, n: int, upf_file: str):
+    rng = np.random.default_rng(42)
+    fnames = [ltfu_file, rtc_file]
+    samples = sample(fnames, rng, n)
+    samples2upf(samples, upf_file)
 
 
 def stage_infiles(infile_templates: str, params: str, output_dir: str):
@@ -14,7 +46,6 @@ def stage_infiles(infile_templates: str, params: str, output_dir: str):
     # template = env.get_template("63M_14_B44m_EXP4.in")
     for name in env.list_templates():
         template = env.get_template(name)
-        print(name)
         out_f = os.path.join(output_dir, template.name)
         template.stream(context).dump(out_f)
 

@@ -38,7 +38,7 @@ echo "TODO: actually run it"
 # $? is the exit status of the most recently executed command (i.e the
 # line above)
 RES=$?
-if [ "$RES" -ne 0 ]; then
-	echo "---> Error in $COMMAND"
+if [ "$RES" -ne 0 ]; the
+	echo "---> Error in $$MODEL_CMD ${arg_array[@]}"
 fi
 
