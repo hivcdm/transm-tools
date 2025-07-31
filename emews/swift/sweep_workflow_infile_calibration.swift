@@ -157,11 +157,12 @@ main() {
         }
     }
     
-    string header_code = header_code_t % upf_lines[0];
-    string header = python_persist(header_code, "header");
+    printf("%d", size(results));
+    // string header_code = header_code_t % upf_lines[0];
+    // string header = python_persist(header_code, "header");
 
-    string fname = "%s/calib_results.csv" % (turbine_output);
-    file results_file <fname> = write(header + "\n" + join(results, "\n") + "\n");
+    // string fname = "%s/calib_results.csv" % (turbine_output);
+    // file results_file <fname> = write(header + "\n" + join(results, "\n") + "\n");
     }
 
 }
