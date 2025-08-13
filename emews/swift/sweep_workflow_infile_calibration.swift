@@ -29,14 +29,12 @@ string algo_params_file = argv("algo_params_file");
 
 file model_sh = input(emews_root+"/scripts/run_transm_infile_calibration.sh");
 
-// TODO: path to XML file
-string xml_file = "some/path/some/file.xml";
+string xml_file = argv("xml_file");
 string transm_x = argv("transm_x");
 string instances_dir = turbine_output + "/instances";
 string infile_templates = emews_root + "/data/templates/INFILES_template";
 string ltfu_ranges = argv("ltfu_ranges");
 string rtc_ranges = argv("rtc_ranges");
-string n_samples = argv("n_samples");
 
 
 string upf_code_t = """
@@ -55,6 +53,7 @@ string stage_code_t = """
 import utils
 import json
 import os
+import shutil
 
 param_str = '%s'
 instances_dir = '%s'
@@ -64,6 +63,7 @@ infiles = os.path.join(instances_dir, "infiles")
 os.makedirs(infiles, exist_ok=True)
 
 utils.stage_infiles(infile_templates, param_str, infiles)
+shutil.copyfile("%s", os.path.join(instance_dir, "input.xml"))
 """;
 
 string result_code_t = """
@@ -110,7 +110,7 @@ app (void o) rm(string filename) {
 
 // app function used to run the model
 app (file out, file err) run_model(file shfile, string instance) {
-    "bash" shfile transm_x xml_file instance @stdout=out @stderr=err;
+    "bash" shfile transm_x instance @stdout=out @stderr=err;
 }
 
 
@@ -150,7 +150,7 @@ main() {
         make_dir(instance) => {
             file out <instance +"/out.txt">;
             file err <instance+"/err.txt">;
-            string code = stage_code_t % (s, instance, infile_templates);
+            string code = stage_code_t % (s, instance, infile_templates, xml_file);
             python_persist(code, "str(0)") =>
             (out,err) = run_model(model_sh, instance) =>
             results[i] = s; // get_result(s);

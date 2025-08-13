@@ -9,9 +9,8 @@ TRANSM_X=$1
 
 # Set EMEWS_ROOT to the root directory of the project (i.e. the directory
 # that contains the scripts, swift, etc. directories and files)
-XML_FILE=$2
 
-INSTANCE_DIRECTORY=$3
+INSTANCE_DIRECTORY=$2
 
 cd $INSTANCE_DIRECTORY
 
@@ -21,7 +20,7 @@ MODEL_CMD="$TRANSM_X"
 # TODO: Define the arguments to the MODEL_CMD. Each argument should be
 # surrounded by quotes and separated by spaces. For example,
 # arg_array=("$EMEWS_ROOT/python/my_model.py" "$PARAM_LINE")
-arg_array=( "--cepac" "./infiles" "$XML_FILE" )
+arg_array=( "--cepac" "./infiles" "./input.xml" )
 
 # Turn bash error checking off. This is
 # required to properly handle the model execution

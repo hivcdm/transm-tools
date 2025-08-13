@@ -78,7 +78,7 @@ cp $EMEWS_PROJECT_ROOT/data/$CFG_LTFU_RANGES $LTFU_RANGES
 RTC_RANGES=$TURBINE_OUTPUT/rtc_ranges.csv
 cp $EMEWS_PROJECT_ROOT/data/$CFG_RTC_RANGES $RTC_RANGES
 
-CMD_LINE_ARGS="$* -ltfu_ranges=$LTFU_RANGES --rtc_ranges=$RTC_RANGES --n_samples=$CFG_N_SAMPLES --transm_x=$TRANSM_X"
+CMD_LINE_ARGS="$* -ltfu_ranges=$LTFU_RANGES --rtc_ranges=$RTC_RANGES --n_samples=$CFG_N_SAMPLES --xml_file=$CFG_XML_FILE --transm_x=$TRANSM_X"
 
 # CMD_LINE_ARGS can be extended with +=:
 # CMD_LINE_ARGS+="-another_arg=$ANOTHER_VAR"
