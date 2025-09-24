@@ -35,6 +35,7 @@ string instances_dir = turbine_output + "/instances";
 string infile_templates = emews_root + "/data/templates/INFILES_template";
 string ltfu_ranges = argv("ltfu_ranges");
 string rtc_ranges = argv("rtc_ranges");
+string n_samples = argv("n_samples");
 
 
 string upf_code_t = """
