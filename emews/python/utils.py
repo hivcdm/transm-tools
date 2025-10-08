@@ -108,7 +108,7 @@ def calc_targets(year: int, demographic: str, measurement_file_ARTRollOut: str, 
 
 
 def return_targets(instance_results_dir):
-    years = [2014, 2015, 2016, 2017, 2018, 2019, 2020]
+    years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022] # need to drop 2020
     demographics = ["male", "female", "white", "black", "hispanic"]
 
     results = {}

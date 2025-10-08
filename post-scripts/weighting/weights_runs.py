@@ -1,486 +1,411 @@
-# /usr/bin/python3
+#!/usr/bin/env python3
 
 import sys
 import os
-
-# For numerical computation
 import numpy as np
-
-# Plotting requirements!
 import matplotlib.pyplot as plt
-
-# Press the green button in the gutter to run the script.
 import pandas as pd
+from typing import Dict, List, Tuple, Any
+
+class HIVDataAnalyzer:
+    """Analyzes HIV epidemiological data from simulation results."""
+    
+    def __init__(self, year: int, month: int, path_to_batch: str, generic_filename: str):
+        self.arg_year = year
+        self.arg_month = month
+        self.arg_path_to_batch = path_to_batch
+        self.generic_filename = generic_filename
+        
+        # Years to analyze - split into calibration years (with targets) and projection years
+        self.calibration_years = list(range(2014, 2024))  # Years with target data
+        self.projection_years = list(range(2024, 2033))   # Projection years (2024-2032)
+        self.analysis_years = self.calibration_years + self.projection_years
+        
+        # Demographics configuration
+        self.demographics = {
+            'males': {'index': 1, 'color': 'blue'},
+            'females': {'index': 2, 'color': 'coral'},
+            'blacks': {'index': 3, 'color': 'green'},
+            'hispanics': {'index': 4, 'color': 'purple'},
+            'whites': {'index': 5, 'color': 'orange'}
+        }
+        
+        # Target HIV rates per 100K for Miami-Dade
+        self.target_rates = {
+            2014: [74.4, 13.9, 88.1, 35.8, 30.2],  # [Male, Female, Black, Hispanic, White]
+            2015: [80.7, 18.2, 92.6, 42.4, 30.0],
+            2016: [75.1, 16.3, 83.5, 40.0, 27.7],
+            2017: [64.7, 15.4, 79.8, 33.7, 23.9],
+            2018: [65.5, 13.2, 76.4, 31.8, 32.1],
+            2019: [62.5, 13.4, 68.3, 33.5, 24.4],
+            2020: [44.4, 7.7, 44.6, 23.1, 18.4],
+            2021: [52.0, 9.9, 62.5, 26.4, 15.5],
+            2022: [62.9, 11.1, 68.6, 34.2, 17.0],
+            2023: [63.5, 12.6, 88.8, 31.9, 16.6]
+        }
+        
+        # Data containers
+        self.population_data = {year: [] for year in self.analysis_years}
+        self.diagnosis_data = {year: [] for year in self.analysis_years}
+        self.hiv_rates = {year: [] for year in self.analysis_years}
+        self.demographic_rates = {demo: [] for demo in self.demographics.keys()}
+        
+        # File handles for output
+        self.output_files = {}
+
+    def extract_run_id(self, filename: str, suffix: str) -> int:
+        """Extract run ID from filename."""
+        base_name = filename.split('_')[-1].replace('.xls', '')
+        run_id_str = base_name.replace(suffix, '').replace(self.generic_filename, '')
+        return int(run_id_str)
+
+    def load_passed_ids(self) -> List[int]:
+        """Load list of passed run IDs."""
+        try:
+            passed_ids_df = pd.read_csv("PassedIDs_list.csv")
+            return passed_ids_df["passed_id"].tolist()
+        except FileNotFoundError:
+            print("Warning: PassedIDs_list.csv not found. Processing all files.")
+            return []
+
+    def open_output_files(self):
+        """Open all output files for writing."""
+        file_types = ['pop', 'diag', 'rate']
+        
+        for file_type in file_types:
+            for year in self.analysis_years:
+                filename = f"HIV_{file_type}_{year}.txt"
+                self.output_files[f"{file_type}_{year}"] = open(filename, 'w')
+        
+        # Demographic-specific files
+        for demo in self.demographics.keys():
+            filename = f"HIV_rate_{demo}.txt"
+            self.output_files[f"rate_{demo}"] = open(filename, 'w')
+        
+        # Aggregate weights file
+        self.output_files['weights'] = open("HIV_rate_all_weights.txt", 'w')
+
+    def close_output_files(self):
+        """Close all output files."""
+        for file_handle in self.output_files.values():
+            file_handle.close()
+
+    def process_population_file(self, filepath: str, run_id: int):
+        """Process a population data file."""
+        print(f'Extracting data from Population file: {filepath}')
+        
+        df = pd.read_csv(filepath, delimiter='\t', skiprows=2)
+        
+        # Extract demographic columns
+        pop_data = {
+            'male': df.iloc[:, 12],
+            'female': df.iloc[:, 11], 
+            'black': df.iloc[:, 16],
+            'hispanic': df.iloc[:, 19],
+            'white': df.iloc[:, 18]
+        }
+        
+        # Calculate data for each year
+        num_years = int((len(df) - self.arg_month) / 12)
+        
+        for i in range(num_years):
+            year = self.arg_year + i + 1
+            if year in self.analysis_years:
+                december_idx = self.arg_month + (i + 1) * 12 - 1
+                
+                year_data = [
+                    run_id,
+                    int(pop_data['male'].iloc[december_idx]),
+                    int(pop_data['female'].iloc[december_idx]),
+                    int(pop_data['black'].iloc[december_idx]),
+                    int(pop_data['hispanic'].iloc[december_idx]),
+                    int(pop_data['white'].iloc[december_idx])
+                ]
+                
+                self.population_data[year].append(year_data)
+                
+                # Write to file
+                file_key = f"pop_{year}"
+                if file_key in self.output_files:
+                    self.output_files[file_key].write('\t'.join(map(str, year_data)) + '\n')
+
+    def process_art_file(self, filepath: str, run_id: int):
+        """Process an ART rollout data file."""
+        print(f'Extracting data from ARTRollout file: {filepath}')
+        
+        df = pd.read_csv(filepath, delimiter='\t', skiprows=3)
+        
+        # Extract new diagnosis columns
+        diag_data = {
+            'male': df.iloc[:, 50],
+            'female': df.iloc[:, 51],
+            'black': df.iloc[:, 55],
+            'hispanic': df.iloc[:, 58],
+            'white': df.iloc[:, 57]
+        }
+        
+        # Calculate annual sums
+        num_years = int((len(df) - self.arg_month) / 12)
+        
+        for i in range(num_years):
+            year = self.arg_year + i + 1
+            if year in self.analysis_years:
+                start_idx = self.arg_month + i * 12 - 1
+                end_idx = self.arg_month + (i + 1) * 12 - 1
+                
+                year_data = [
+                    run_id,
+                    int(diag_data['male'].iloc[start_idx:end_idx].astype(int).sum()),
+                    int(diag_data['female'].iloc[start_idx:end_idx].astype(int).sum()),
+                    int(diag_data['black'].iloc[start_idx:end_idx].astype(int).sum()),
+                    int(diag_data['hispanic'].iloc[start_idx:end_idx].astype(int).sum()),
+                    int(diag_data['white'].iloc[start_idx:end_idx].astype(int).sum())
+                ]
+                
+                self.diagnosis_data[year].append(year_data)
+                
+                # Write to file
+                file_key = f"diag_{year}"
+                if file_key in self.output_files:
+                    self.output_files[file_key].write('\t'.join(map(str, year_data)) + '\n')
+
+    def calculate_hiv_rates(self):
+        """Calculate HIV rates per 100,000 population."""
+        for year in self.analysis_years:
+            for diag_entry in self.diagnosis_data[year]:
+                for pop_entry in self.population_data[year]:
+                    if diag_entry[0] == pop_entry[0]:  # Same run ID
+                        run_id = diag_entry[0]
+                        rates = [run_id]
+                        
+                        # Calculate rates for each demographic (skip run_id at index 0)
+                        for i in range(1, 6):
+                            if pop_entry[i] > 0:
+                                rate = (diag_entry[i] / pop_entry[i]) * 100000
+                            else:
+                                rate = 0.0
+                            rates.append(rate)
+                        
+                        self.hiv_rates[year].append(rates)
+                        
+                        # Write to file
+                        file_key = f"rate_{year}"
+                        if file_key in self.output_files:
+                            self.output_files[file_key].write('\t'.join(map(str, rates)) + '\n')
+
+    def calculate_demographic_rates_and_r_squared(self):
+        """Calculate R-squared values for each demographic (only for calibration years)."""
+        # Get unique run IDs
+        if not self.hiv_rates[self.calibration_years[0]]:
+            return
+            
+        run_ids = [entry[0] for entry in self.hiv_rates[self.calibration_years[0]]]
+        
+        for i, run_id in enumerate(run_ids):
+            # Verify run ID consistency across calibration years
+            if not all(self.hiv_rates[year][i][0] == run_id for year in self.calibration_years 
+                      if i < len(self.hiv_rates[year])):
+                continue
+                
+            for demo_name, demo_config in self.demographics.items():
+                index = demo_config['index']
+                
+                # Get observed targets for this demographic (calibration years only)
+                observed = [self.target_rates[year][index - 1] for year in self.calibration_years]
+                
+                # Get simulated values for this demographic (calibration years only)
+                simulated_calibration = [self.hiv_rates[year][i][index] for year in self.calibration_years 
+                                       if i < len(self.hiv_rates[year])]
+                
+                # Get simulated values for projection years
+                simulated_projection = []
+                for year in self.projection_years:
+                    if i < len(self.hiv_rates[year]):
+                        simulated_projection.append(self.hiv_rates[year][i][index])
+                    else:
+                        simulated_projection.append(0.0)  # Default if no data
+                
+                # Combine calibration and projection data
+                all_simulated = simulated_calibration + simulated_projection
+                
+                # Calculate R-squared using only calibration years with targets
+                if len(simulated_calibration) == len(observed):
+                    r_squared = self.calculate_r_squared(simulated_calibration, observed)
+                else:
+                    r_squared = 0.0
+                
+                # Store demographic data (all years + R-squared)
+                demo_data = [run_id] + all_simulated + [r_squared]
+                self.demographic_rates[demo_name].append(demo_data)
+                
+                # Write to file
+                file_key = f"rate_{demo_name}"
+                if file_key in self.output_files:
+                    self.output_files[file_key].write('\t'.join(map(str, demo_data)) + '\n')
+
+    def calculate_r_squared(self, simulated: List[float], observed: List[float]) -> float:
+        """Calculate R-squared value."""
+        simulated = np.array(simulated)
+        observed = np.array(observed)
+        
+        ss_res = np.sum((simulated - observed) ** 2)
+        ss_tot = np.sum((simulated - np.mean(simulated)) ** 2)
+        
+        if ss_tot == 0:
+            return 0.0
+        return 1.0 - (ss_res / ss_tot)
+
+    def calculate_aggregate_weights(self):
+        """Calculate aggregated R-squared values (based on calibration years only)."""
+        if not self.demographic_rates['males']:
+            return
+            
+        num_runs = len(self.demographic_rates['males'])
+        
+        for i in range(num_runs):
+            run_id = self.demographic_rates['males'][i][0]
+            
+            # Verify run ID consistency across demographics
+            if not all(self.demographic_rates[demo][i][0] == run_id for demo in self.demographics.keys()):
+                continue
+            
+            # Collect all individual R-squared values (calculated from calibration years)
+            individual_r_squared = []
+            all_simulated = []
+            all_observed = []
+            
+            for demo_name, demo_config in self.demographics.items():
+                demo_data = self.demographic_rates[demo_name][i]
+                individual_r_squared.append(demo_data[-1])  # Last element is R-squared
+                
+                # Add simulated values from calibration years only (exclude run_id and r_squared)
+                calibration_data = demo_data[1:len(self.calibration_years)+1]
+                all_simulated.extend(calibration_data)
+                
+                # Add corresponding observed values from calibration years
+                demo_index = demo_config['index'] - 1
+                all_observed.extend([self.target_rates[year][demo_index] for year in self.calibration_years])
+            
+            # Calculate average R-squared
+            avg_r_squared = np.mean(individual_r_squared)
+            
+            # Calculate total R-squared across all demographics (calibration years only)
+            total_r_squared = self.calculate_r_squared(all_simulated, all_observed)
+            
+            # Write to weights file
+            if 'weights' in self.output_files:
+                self.output_files['weights'].write(f"{run_id}\t{avg_r_squared}\t{total_r_squared}\n")
+
+    def create_plots(self):
+        """Create plots for each demographic."""
+        for demo_name, demo_config in self.demographics.items():
+            if not self.demographic_rates[demo_name]:
+                continue
+                
+            plt.figure(figsize=(12, 8))
+            plt.xlabel('Year')
+            plt.ylabel('HIV+ Rate (per 100K)')
+            plt.xlim([2013, 2033])
+            plt.ylim([0, 100])
+            
+            color = demo_config['color']
+            demo_index = demo_config['index'] - 1
+            
+            # Plot all simulation runs (full time series)
+            for run_data in self.demographic_rates[demo_name]:
+                # Extract all simulated values (exclude run_id and r_squared)
+                simulated_values = run_data[1:-1]
+                if len(simulated_values) == len(self.analysis_years):
+                    plt.plot(self.analysis_years, simulated_values, color=color, alpha=0.1)
+            
+            # Plot observed targets for calibration years only
+            calibration_values = [self.target_rates[year][demo_index] for year in self.calibration_years]
+            plt.plot(self.calibration_years, calibration_values, color=color, marker='o', 
+                    linewidth=5, markersize=8, markerfacecolor="yellow", markeredgewidth=2, 
+                    label='Observed (Calibration)')
+            
+            # Add vertical line to separate calibration from projection
+            plt.axvline(x=2023.5, color='red', linestyle='--', alpha=0.7, label='Projection Start')
+            
+            # Add shaded region for projection years
+            plt.axvspan(2023.5, 2032.5, alpha=0.1, color='gray', label='Projection Period')
+            
+            plt.title(f'HIV+ Rates: {demo_name.capitalize()} (Calibration: 2014-2023, Projection: 2024-2032)')
+            plt.legend()
+            plt.grid(True, alpha=0.3)
+            plt.xticks(range(2014, 2033, 2), rotation=45)
+            plt.tight_layout()
+            plt.savefig(f'{demo_name}.png', dpi=300, bbox_inches='tight')
+            plt.close()
+
+    def process_data_files(self):
+        """Process all data files in the batch directory."""
+        passed_ids = self.load_passed_ids()
+        
+        for root, dirs, files in os.walk(self.arg_path_to_batch):
+            for filename in files:
+                if not filename.endswith('.xls'):
+                    continue
+                
+                filepath = os.path.join(root, filename)
+                
+                # Process population files
+                if 'Population' in filename:
+                    run_id = self.extract_run_id(filename, '-Population')
+                    if not passed_ids or run_id in passed_ids:
+                        self.process_population_file(filepath, run_id)
+                
+                # Process ART rollout files
+                elif 'ARTRollout' in filename:
+                    run_id = self.extract_run_id(filename, '-ARTRollout')
+                    if not passed_ids or run_id in passed_ids:
+                        self.process_art_file(filepath, run_id)
+
+    def run_analysis(self):
+        """Run the complete analysis pipeline."""
+        print("Starting HIV data analysis...")
+        
+        # Open output files
+        self.open_output_files()
+        
+        try:
+            # Process data files
+            self.process_data_files()
+            
+            # Calculate HIV rates
+            self.calculate_hiv_rates()
+            
+            # Calculate demographic rates and R-squared
+            self.calculate_demographic_rates_and_r_squared()
+            
+            # Calculate aggregate weights
+            self.calculate_aggregate_weights()
+            
+            # Create plots
+            self.create_plots()
+            
+            print("Analysis completed successfully!")
+            
+        finally:
+            # Close output files
+            self.close_output_files()
 
 
-# Extracting run ID
-def extracting_id_from_file(generic, filename, file_ends_with):
-    removed_extension_filename = filename.split('_')[-1].replace(".xls", '')
-    removed_end = removed_extension_filename.replace(file_ends_with, '')
-    return int(removed_end.replace(generic, ''))
+def main():
+    """Main function to run the HIV data analysis."""
+    if len(sys.argv) != 5:
+        print("Usage: python3 hiv_analysis.py <year> <month> <path_to_batch> <generic_filename>")
+        print("Example: python3 hiv_analysis.py 2007 600 results/ MIAMI_test0_")
+        sys.exit(1)
+    
+    year = int(sys.argv[1])
+    month = int(sys.argv[2])
+    path_to_batch = sys.argv[3]
+    generic_filename = sys.argv[4]
+    
+    analyzer = HIVDataAnalyzer(year, month, path_to_batch, generic_filename)
+    analyzer.run_analysis()
 
-
-# MIAMI-DADE HIV rate per 100K data
-# [Male, Female, Black, Hispanic, White]
-hiv_rate_2014_targets = [74.4, 13.9, 88.1, 35.8, 30.2]
-hiv_rate_2015_targets = [80.7, 18.2, 92.6, 42.4, 30.0]
-hiv_rate_2016_targets = [75.1, 16.3, 83.5, 40.0, 27.7]
-hiv_rate_2017_targets = [64.7, 15.4, 79.8, 33.7, 23.9]
-hiv_rate_2018_targets = [65.5, 13.2, 76.4, 31.8, 32.1]
-hiv_rate_2019_targets = [62.5, 13.4, 68.3, 33.5, 24.4]
-hiv_rate_2020_targets = [44.4, 7.7, 44.6, 23.1, 18.4]
-hiv_rate_2021_targets = [52.0, 9.9, 62.5, 26.4 , 15.5]
-hiv_rate_2022_targets = [62.9, 11.1, 68.6, 34.2 , 17.0]
-hiv_rate_2023_targets = [63.5, 12.6, 88.8, 31.9 , 16.6]
-
-
-index_whites = 5
-index_hispanics = 4
-index_blacks = 3
-index_females = 2
-index_males = 1
 
 if __name__ == '__main__':
-    # Command arguments:
-    # Variables have "arg_" prefix showing the values are taken from the command line arguments:
-    #
-    # ~$: python3 run-Weighter.py <arg_year> <arg_month> <arg_path_to_batch> <arg_generic_filename>
-    #
-    #   <arg_year>: is the year and the (e.g. 2007)
-    #   <arg_month>: is the time step that corresponds to that year (e.g. 600)
-    #   <arg_path_to_batch>: is path to the batch results giving the current path (e.g. results/)
-    #   <arg_generic_filename>: is a string to input the generic filenames. (e.g. MIAMI_test0_)
-    arg_year = int(sys.argv[1])
-    arg_month = int(sys.argv[2])
-    arg_path_to_batch = sys.argv[3]
-    arg_generic = sys.argv[4]
-
-    # getting the generic filename
-    generic = arg_generic
-
-    # Creating population datasets
-    f_pop2014 = open("HIV_pop_2014.txt", 'w')
-    f_pop2015 = open("HIV_pop_2015.txt", 'w')
-    f_pop2016 = open("HIV_pop_2016.txt", 'w')
-    f_pop2017 = open("HIV_pop_2017.txt", 'w')
-    f_pop2018 = open("HIV_pop_2018.txt", 'w')
-    f_pop2019 = open("HIV_pop_2019.txt", 'w')
-    f_pop2020 = open("HIV_pop_2020.txt", 'w')
-    f_pop2021 = open("HIV_pop_2021.txt", 'w')
-    f_pop2022 = open("HIV_pop_2022.txt", 'w')
-    f_pop2023 = open("HIV_pop_2023.txt", 'w')
-    f_pop2024 = open("HIV_pop_2024.txt", 'w')
-    f_pop2025 = open("HIV_pop_2025.txt", 'w')
-    f_pop2026 = open("HIV_pop_2026.txt", 'w')
-    f_pop2027 = open("HIV_pop_2027.txt", 'w')
-    f_pop2028 = open("HIV_pop_2028.txt", 'w')
-    f_pop2029 = open("HIV_pop_2029.txt", 'w')
-    f_pop2030 = open("HIV_pop_2030.txt", 'w')
-    f_pop2031 = open("HIV_pop_2031.txt", 'w')
-    f_pop2032 = open("HIV_pop_2032.txt", 'w')
-
-
-    f_pop2022 = open("HIV_pop_2022.txt", 'w')
-    f_pop2023 = open("HIV_pop_2023.txt", 'w')
-
-    # Creating new diagnosis datasets
-    f_diag2014 = open("HIV_diag_2014.txt", 'w')
-    f_diag2015 = open("HIV_diag_2015.txt", 'w')
-    f_diag2016 = open("HIV_diag_2016.txt", 'w')
-    f_diag2017 = open("HIV_diag_2017.txt", 'w')
-    f_diag2018 = open("HIV_diag_2018.txt", 'w')
-    f_diag2019 = open("HIV_diag_2019.txt", 'w')
-    f_diag2020 = open("HIV_diag_2020.txt", 'w')
-    f_diag2021 = open("HIV_diag_2021.txt", 'w')
-    f_diag2022 = open("HIV_diag_2022.txt", 'w')
-    f_diag2023 = open("HIV_diag_2023.txt", 'w')
-    f_diag2024 = open("HIV_diag_2024.txt", 'w')
-    f_diag2025 = open("HIV_diag_2025.txt", 'w')
-    f_diag2026 = open("HIV_diag_2026.txt", 'w')
-    f_diag2027 = open("HIV_diag_2027.txt", 'w')
-    f_diag2028 = open("HIV_diag_2028.txt", 'w')
-    f_diag2029 = open("HIV_diag_2029.txt", 'w')
-    f_diag2030 = open("HIV_diag_2030.txt", 'w')
-    f_diag2031 = open("HIV_diag_2031.txt", 'w')
-    f_diag2032 = open("HIV_diag_2032.txt", 'w')
-    f_diag2022 = open("HIV_diag_2022.txt", 'w')
-    f_diag2023 = open("HIV_diag_2023.txt", 'w')
-
-    # Population containers
-    pop_table_2014 = []
-    pop_table_2015 = []
-    pop_table_2016 = []
-    pop_table_2017 = []
-    pop_table_2018 = []
-    pop_table_2019 = []
-    pop_table_2020 = []
-    pop_table_2021 = []
-    pop_table_2022 = []
-    pop_table_2023 = []
-    pop_table_2024 = []
-    pop_table_2025 = []
-    pop_table_2026 = []
-    pop_table_2027 = []
-    pop_table_2028 = []
-    pop_table_2029 = []
-    pop_table_2030 = []
-    pop_table_2031 = []
-    pop_table_2032 = []
-    pop_table_2022 = []
-    pop_table_2023 = []
-
-    # New Diagnosis containers
-    new_diag_table_2014 = []
-    new_diag_table_2015 = []
-    new_diag_table_2016 = []
-    new_diag_table_2017 = []
-    new_diag_table_2018 = []
-    new_diag_table_2019 = []
-    new_diag_table_2020 = []
-    new_diag_table_2021 = []
-    new_diag_table_2022 = []
-    new_diag_table_2023 = []
-    new_diag_table_2024 = []
-    new_diag_table_2025 = []
-    new_diag_table_2026 = []
-    new_diag_table_2027 = []
-    new_diag_table_2028 = []
-    new_diag_table_2029 = []
-    new_diag_table_2030 = []
-    new_diag_table_2031 = []
-    new_diag_table_2032 = []
-
-    new_diag_table_2022 = []
-    new_diag_table_2023 = []
-
-    # Grab Passed ids
-    passed_ids = pd.read_csv("PassedIDs_list.csv")
-    passed_id_list = passed_ids["passed_id"].tolist()
-
-    # Walking through all the results files!
-    for root, dirs, files in os.walk(arg_path_to_batch):
-        for file in files:
-
-            # Finding population output files
-            if file.endswith('.xls') and file.__contains__("Population"):
-
-                # Hopefully for ART is the same ID !!!
-                run_id = extracting_id_from_file(generic, file, "-Population")
-
-                # Checking if the current file is one of the PASSED runs otherwise forget it!
-                if run_id in passed_id_list:
-
-                    population_file_name_with_path = os.path.join(root, file)
-
-                    print('Extracting data from Population file:', population_file_name_with_path)
-                    curr_pop_dataframe = pd.read_csv(population_file_name_with_path, delimiter='\t', skiprows=2)
-
-                    population_male = curr_pop_dataframe[curr_pop_dataframe.columns[12]]  # Male
-                    population_female = curr_pop_dataframe[curr_pop_dataframe.columns[11]]  # Female
-
-                    population_msw = curr_pop_dataframe[curr_pop_dataframe.columns[13]]  # MSW
-                    population_msmw = curr_pop_dataframe[curr_pop_dataframe.columns[14]]  # MSMW
-                    population_msm = curr_pop_dataframe[curr_pop_dataframe.columns[15]]  # MSM
-
-                    population_black = curr_pop_dataframe[curr_pop_dataframe.columns[16]]  # Black
-                    population_hispanic = curr_pop_dataframe[curr_pop_dataframe.columns[19]]  # Hispanic
-                    population_white = curr_pop_dataframe[curr_pop_dataframe.columns[18]]  # White
-                    population_other = curr_pop_dataframe[curr_pop_dataframe.columns[20]]  # Other
-
-                    number_of_years_after = int((len(curr_pop_dataframe) - arg_month) / 12)
-                    year = arg_year
-                    for i in range(0, number_of_years_after):
-                        december_of_i_year = arg_month + (i + 1) * 12 - 1
-                        male_pop_on_december = np.array(population_male[december_of_i_year]).astype(int)
-                        female_pop_on_december = np.array(population_female[december_of_i_year]).astype(int)
-                        black_pop_on_december = np.array(population_black[december_of_i_year]).astype(int)
-                        hispanic_pop_on_december = np.array(population_hispanic[december_of_i_year]).astype(int)
-                        white_pop_on_december = np.array(population_white[december_of_i_year]).astype(int)
-                        year = year + 1
-
-                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
-                            pop_table_year = "pop_table_" + str(year)
-                            eval(pop_table_year).append([run_id, male_pop_on_december, female_pop_on_december,
-                                                         black_pop_on_december, hispanic_pop_on_december,
-                                                         white_pop_on_december])
-
-                            f_popyear = "f_pop" + str(year)
-
-                            # Writing them into a file
-                            eval(f_popyear).write(str(run_id) + "\t"
-                                                  + str(male_pop_on_december) + "\t"
-                                                  + str(female_pop_on_december) + "\t"
-                                                  + str(black_pop_on_december) + "\t"
-                                                  + str(hispanic_pop_on_december) + "\t"
-                                                  + str(white_pop_on_december) + "\n")
-
-            # This condition makes sure it only takes ARTRollout Excel files
-            if file.endswith('.xls') and file.__contains__("ARTRollout"):
-
-                run_id = extracting_id_from_file(generic, file, "-ARTRollout")
-
-                if run_id in passed_id_list:
-
-                    art_file_name_with_path = os.path.join(root, file)
-
-                    print('Extracting data from ARTRollout file:', art_file_name_with_path)
-                    curr_art_dataframe = pd.read_csv(art_file_name_with_path, delimiter='\t', skiprows=3)
-
-                    new_diagnosis_male = curr_art_dataframe[curr_art_dataframe.columns[39]]  # Male
-                    new_diagnosis_female = curr_art_dataframe[curr_art_dataframe.columns[40]]  # Female
-
-                    new_diagnosis_msw = curr_art_dataframe[curr_art_dataframe.columns[41]]  # MSW
-                    new_diagnosis_msmw = curr_art_dataframe[curr_art_dataframe.columns[42]]  # MSMW
-                    new_diagnosis_msm = curr_art_dataframe[curr_art_dataframe.columns[43]]  # MSM
-
-                    new_diagnosis_black = curr_art_dataframe[curr_art_dataframe.columns[44]]  # Black
-                    new_diagnosis_hispanic = curr_art_dataframe[curr_art_dataframe.columns[47]]  # Hispanic
-                    new_diagnosis_white = curr_art_dataframe[curr_art_dataframe.columns[46]]  # White
-                    new_diagnosis_other = curr_art_dataframe[curr_art_dataframe.columns[48]]  # Other
-
-                    number_of_years_after = int((len(curr_art_dataframe) - arg_month) / 12)
-                    year = arg_year
-                    for i in range(0, number_of_years_after):
-                        january_of_i_year = arg_month + i * 12 - 1
-                        december_of_i_year = arg_month + (i + 1) * 12 - 1
-                        sum_male = np.array(new_diagnosis_male[january_of_i_year:december_of_i_year]).astype(int).sum()
-                        sum_female = np.array(new_diagnosis_female[january_of_i_year:december_of_i_year]).astype(
-                            int).sum()
-                        sum_black = np.array(new_diagnosis_black[january_of_i_year:december_of_i_year]).astype(
-                            int).sum()
-                        sum_hispanic = np.array(new_diagnosis_hispanic[january_of_i_year:december_of_i_year]).astype(
-                            int).sum()
-                        sum_white = np.array(new_diagnosis_white[january_of_i_year:december_of_i_year]).astype(
-                            int).sum()
-                        year = year + 1
-
-                        if year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
-                            new_diag_table_year = "new_diag_table_" + str(year)
-                            eval(new_diag_table_year).append(
-                                [run_id, sum_male, sum_female, sum_black, sum_hispanic, sum_white])
-
-                            f_diagyear = "f_diag" + str(year)
-
-                            # Writing them into a file
-                            eval(f_diagyear).write(str(run_id) + "\t"
-                                                   + str(sum_male) + "\t"
-                                                   + str(sum_female) + "\t"
-                                                   + str(sum_black) + "\t"
-                                                   + str(sum_hispanic) + "\t"
-                                                   + str(sum_white) + "\n")
-
-    # Closing al the population data files!
-    f_pop2014.close()
-    f_pop2015.close()
-    f_pop2016.close()
-    f_pop2017.close()
-    f_pop2018.close()
-    f_pop2019.close()
-    f_pop2020.close()
-    f_pop2021.close()
-    f_pop2022.close()
-    f_pop2023.close()
-
-    # Closing al the new diagnosis data files!
-    f_diag2014.close()
-    f_diag2015.close()
-    f_diag2016.close()
-    f_diag2017.close()
-    f_diag2018.close()
-    f_diag2019.close()
-    f_diag2020.close()
-    f_diag2021.close()
-    f_diag2022.close()
-    f_diag2023.close()
-
-    # Calculating HIV rates
-    f_hiv_rate2014 = open("HIV_rate_2014.txt", 'w')
-    f_hiv_rate2015 = open("HIV_rate_2015.txt", 'w')
-    f_hiv_rate2016 = open("HIV_rate_2016.txt", 'w')
-    f_hiv_rate2017 = open("HIV_rate_2017.txt", 'w')
-    f_hiv_rate2018 = open("HIV_rate_2018.txt", 'w')
-    f_hiv_rate2019 = open("HIV_rate_2019.txt", 'w')
-    f_hiv_rate2020 = open("HIV_rate_2020.txt", 'w')
-    f_hiv_rate2021 = open("HIV_rate_2021.txt", 'w')
-    f_hiv_rate2022 = open("HIV_rate_2022.txt", 'w')
-    f_hiv_rate2023 = open("HIV_rate_2023.txt", 'w')
-
-    # HIV rates containers
-    hiv_rate_2014 = []
-    hiv_rate_2015 = []
-    hiv_rate_2016 = []
-    hiv_rate_2017 = []
-    hiv_rate_2018 = []
-    hiv_rate_2019 = []
-    hiv_rate_2020 = []
-    hiv_rate_2021 = []
-    hiv_rate_2022 = []
-    hiv_rate_2023 = []
-
-    run_ids = []
-
-    # Calculating HIV+ rates by year
-    for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
-        for i in eval('new_diag_table_' + str(year)):
-            for j in eval('pop_table_' + str(year)):
-                if i[0] == j[0]:
-                    run_id = i[0]
-                    hiv_rate_male = (i[1] / j[1]) * 100000
-                    hiv_rate_female = (i[2] / j[2]) * 100000
-                    hiv_rate_black = (i[3] / j[3]) * 100000
-                    hiv_rate_hispanic = (i[4] / j[4]) * 100000
-                    hiv_rate_white = (i[5] / j[5]) * 100000
-                    eval('hiv_rate_' + str(year)).append(
-                        [run_id, hiv_rate_male, hiv_rate_female, hiv_rate_black, hiv_rate_hispanic,
-                         hiv_rate_white])
-
-                    run_ids.append(run_id)
-
-                    # Writing them into a file
-                    eval('f_hiv_rate' + str(year)).write(str(run_id) + "\t"
-                                                         + str(hiv_rate_male) + "\t"
-                                                         + str(hiv_rate_female) + "\t"
-                                                         + str(hiv_rate_black) + "\t"
-                                                         + str(hiv_rate_hispanic) + "\t"
-                                                         + str(hiv_rate_white) + "\n")
-
-    f_hiv_rate2014.close()
-    f_hiv_rate2015.close()
-    f_hiv_rate2016.close()
-    f_hiv_rate2017.close()
-    f_hiv_rate2018.close()
-    f_hiv_rate2019.close()
-    f_hiv_rate2020.close()
-    f_hiv_rate2021.close()
-    f_hiv_rate2022.close()
-    f_hiv_rate2023.close()
-
-    f_hiv_rate_males = open("HIV_rate_males.txt", 'w')
-    f_hiv_rate_females = open("HIV_rate_females.txt", 'w')
-    f_hiv_rate_blacks = open("HIV_rate_blacks.txt", 'w')
-    f_hiv_rate_hispanics = open("HIV_rate_hispanics.txt", 'w')
-    f_hiv_rate_whites = open("HIV_rate_whites.txt", 'w')
-
-    hiv_rate_males = []
-    hiv_rate_females = []
-    hiv_rate_whites = []
-    hiv_rate_blacks = []
-    hiv_rate_hispanics = []
-
-    # Storing HIV+ rates by demographics
-    run_ids = run_ids[0:int(len(run_ids)/19)] # Because the run_ids collects for each year (has to be fixed)
-    for i in range(0, len(run_ids)):
-        for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
-            if (hiv_rate_2014[i][0] == hiv_rate_2015[i][0] == hiv_rate_2016[i][0] == hiv_rate_2017[i][0] ==
-                    hiv_rate_2018[i][0] == hiv_rate_2019[i][0] == hiv_rate_2020[i][0] == hiv_rate_2021[i][0]
-                    == hiv_rate_2022[i][0] == hiv_rate_2023[i][0]):
-                index_demographic = int(eval('index_' + demographic))
-                observed_targets = [hiv_rate_2014_targets[index_demographic - 1],
-                                    hiv_rate_2015_targets[index_demographic - 1],
-                                    hiv_rate_2016_targets[index_demographic - 1],
-                                    hiv_rate_2017_targets[index_demographic - 1],
-                                    hiv_rate_2018_targets[index_demographic - 1],
-                                    hiv_rate_2019_targets[index_demographic - 1],
-                                    hiv_rate_2020_targets[index_demographic - 1],
-                                    hiv_rate_2021_targets[index_demographic - 1],
-                                    hiv_rate_2022_targets[index_demographic - 1],
-                                    hiv_rate_2023_targets[index_demographic - 1]
-                                    ]
-                simulated_predicts = [hiv_rate_2014[i][index_demographic], hiv_rate_2015[i][index_demographic],
-                                      hiv_rate_2016[i][index_demographic],
-                                      hiv_rate_2017[i][index_demographic], hiv_rate_2018[i][index_demographic], 
-                                      hiv_rate_2019[i][index_demographic],
-                                      hiv_rate_2020[i][index_demographic],
-                                      hiv_rate_2021[i][index_demographic],
-                                      hiv_rate_2022[i][index_demographic],
-                                      hiv_rate_2023[i][index_demographic]]
-                ss_res = np.sum((np.array(simulated_predicts) - np.array(observed_targets)) ** 2)
-                ss_tot = np.sum((np.array(simulated_predicts) - np.mean(simulated_predicts)) ** 2)
-                r_squared = 1.0 - ss_res / ss_tot
-
-                eval('hiv_rate_' + demographic).append([run_ids[i],
-                                                        hiv_rate_2014[i][index_demographic],
-                                                        hiv_rate_2015[i][index_demographic],
-                                                        hiv_rate_2016[i][index_demographic],
-                                                        hiv_rate_2017[i][index_demographic],
-                                                        hiv_rate_2018[i][index_demographic],
-                                                        hiv_rate_2019[i][index_demographic],
-                                                        hiv_rate_2020[i][index_demographic],
-                                                        hiv_rate_2021[i][index_demographic],
-                                                        hiv_rate_2022[i][index_demographic],
-                                                        hiv_rate_2023[i][index_demographic],
-                                                        r_squared])
-
-                # Writing them into a file
-                eval('f_hiv_rate_' + demographic).write(str(run_ids[i]) + "\t"
-                                                        + str(hiv_rate_2014[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2015[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2016[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2017[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2018[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2019[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2020[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2021[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2022[i][index_demographic]) + "\t"
-                                                        + str(hiv_rate_2023[i][index_demographic]) + "\t"
-                                                        + str(r_squared) + "\n")
-
-    # Calculating the aggregated R-suqred (average and all demographics considered)
-    f_hiv_rate_weight = open("HIV_rate_all_weights.txt", 'w')
-
-    average_weights = []
-    total_weights = []
-
-    for i in range(0, len(run_ids)):
-        all_observed_targets = []
-        all_simulated_predicted = []
-        if (hiv_rate_males[i][0] == hiv_rate_females[i][0] == hiv_rate_blacks[i][0] == hiv_rate_hispanics[i][0] ==
-                hiv_rate_whites[i][0] == run_ids[i]):
-
-            all_simulated_predicted = hiv_rate_males[i][1:11] + hiv_rate_females[i][1:11] + hiv_rate_blacks[i][1:11] + \
-                                      hiv_rate_hispanics[i][1:11] + hiv_rate_whites[i][1:11]
-            for demographic in ['males', 'females', 'blacks', 'hispanics', 'whites']:
-                for year in [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]:
-                    all_observed_targets.append(eval('hiv_rate_'+str(year)+'_targets')[eval('index_'+demographic)-1])
-
-            ss_res = np.sum((np.array(all_simulated_predicted) - np.array(all_observed_targets)) ** 2)
-            ss_tot = np.sum((np.array(all_simulated_predicted) - np.mean(all_simulated_predicted)) ** 2)
-            r_squared = 1.0 - ss_res / ss_tot
-
-            f_hiv_rate_weight.write(str(run_ids[i]) + "\t" +
-                                    str(np.mean([hiv_rate_males[i][11], hiv_rate_females[i][11], hiv_rate_blacks[i][11],
-                                                 hiv_rate_hispanics[i][11], hiv_rate_whites[i][11]])) + "\t" +
-                                    str(r_squared) + "\n")
-
-    # Plotting observed against all of predicted runs
-    def plotting(hiv_rate, demographic, color):
-        index = eval('index_' + demographic)
-        plt.xlabel('Year')
-        plt.ylabel('HIV+ Rate (per 10K)')
-        plt.xlim([2013, 2025])
-        plt.ylim([0, 100])
-        for i in range(0, len(run_ids)):
-            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], eval('hiv_rate_' + str(demographic))[i][1:11],
-                     color=color, alpha=0.1)
-            plt.plot([2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
-                     [hiv_rate_2014_targets[index - 1],
-                      hiv_rate_2015_targets[index - 1],
-                      hiv_rate_2016_targets[index - 1],
-                      hiv_rate_2017_targets[index - 1],
-                      hiv_rate_2018_targets[index - 1],
-                      hiv_rate_2019_targets[index - 1],
-                      hiv_rate_2020_targets[index - 1],
-                      hiv_rate_2021_targets[index - 1],
-                      hiv_rate_2022_targets[index - 1],
-                      hiv_rate_2023_targets[index - 1]
-                      ],
-            color=color, marker='o', linewidth=5, markersize=8, markerfacecolor="yellow", markeredgewidth=2)
-
-        plt.savefig(demographic + '.png')
-        plt.close()
-
-    plotting(hiv_rate_males, 'males', 'blue')
-    plotting(hiv_rate_females, 'females', 'coral')
-    plotting(hiv_rate_blacks, 'blacks', 'green')
-    plotting(hiv_rate_hispanics, 'hispanics', 'purple')
-    plotting(hiv_rate_whites, 'whites', 'orange')
+    main()
