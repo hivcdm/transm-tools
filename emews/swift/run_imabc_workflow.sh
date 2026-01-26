@@ -45,6 +45,11 @@ export PPN=$CFG_PPN
 export TURBINE_JOBNAME="${EXPID}_job"
 export TURBINE_MPI_THREAD=1
 
+# --- ACCRE + ComputeCanada OpenMPI: force PMI2 and avoid pmix-ext3x ---
+export OMPI_MCA_pmix=^ext3x
+export SLURM_MPI_TYPE=pmi2
+
+
 
 # If your HPC system aborts with a fork() related error when trying to run the job,
 # uncomment this export, and add "-e RDMAV_FORK_SAFE" to the swift-t arguments
@@ -125,8 +130,11 @@ CMD_LINE_ARGS+="-xml_template=$XML_TEMPLATE -transm_x=$TRANSM_X"
 # TODO: Some slurm machines may expect jobs to be run
 # with srun, rather than mpiexec (for example). If
 # so, uncomment this export.
-export TURBINE_LAUNCHER=srun
+export TURBINE_LAUNCHER="srun --mpi=pmi2"
 export TURBINE_SBATCH_ARGS="--constraint=$CFG_CPU_CONSTRAINT --mem-per-cpu=$CFG_MEM_PER_CPU"
+if [[ -n "${CFG_ACCOUNT:-}" ]]; then
+  export TURBINE_SBATCH_ARGS="--account=$CFG_ACCOUNT $TURBINE_SBATCH_ARGS"
+fi
 
 # TODO: Add any script variables that you want to log as
 # part of the experiment meta data to the USER_VARS array,
