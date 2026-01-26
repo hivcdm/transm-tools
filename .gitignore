@@ -129,3 +129,6 @@ dmypy.json
 .pyre/
 
 .vscode
+
+# add xml files everywhere
+*.xml
