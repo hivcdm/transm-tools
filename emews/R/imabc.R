@@ -1,3 +1,16 @@
+# 1) Define both library locations
+user_lib <- "/home/seifis1/R/4.5.0"
+lab_lib  <- "/panfs/accrepfs.vampire/data/escudero_lab/R/4.5.0"
+
+# 2) Ensure your user lib exists (writable)
+dir.create(user_lib, recursive = TRUE, showWarnings = FALSE)
+
+# 3) Point R to BOTH locations (user first, lab second), while keeping any existing defaults too
+.libPaths(c(user_lib, lab_lib, .libPaths()))
+
+# 4) Verify
+.libPaths()
+
 library(data.table)
 .datatable.aware = TRUE
 assignInNamespace("cedta.pkgEvalsUserCode", c(data.table:::cedta.pkgEvalsUserCode,"imabc"), "data.table")
