@@ -1,9 +1,12 @@
 import json
 import jinja2
+# from lxml import etree
 import os
-from lxml import etree
+import xml.etree.ElementTree as ET
+from xml.dom import minidom
+
 import csv
-from typing import Dict
+from typing import Dict, Any
 import glob
 import numpy as np
 
@@ -66,11 +69,11 @@ def calc_targets(year: int, demographic: str, measurement_file_ARTRollOut: str, 
     month_of_year_2007 = 603
     
     demographic_map = {
-        "male": (39, 12),
-        "female": (40, 11),
-        "white": (46, 18),
-        "black": (44, 16),
-        "hispanic": (47, 19)
+        "male": (50, 12),
+        "female": (51, 11),
+        "white": (55, 18),
+        "black": (58, 16),
+        "hispanic": (57, 19)
     }
     ARTFile_coll_num, Population_coll_num = demographic_map.get(demographic, (None, None))
     
@@ -102,13 +105,12 @@ def calc_targets(year: int, demographic: str, measurement_file_ARTRollOut: str, 
         return 999_999
     
     # Calculate the target value
-    target_value = art_sum / pop_value
+    target_value = (art_sum / pop_value) * 100_100
     
     return target_value
 
-
 def return_targets(instance_results_dir):
-    years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022] # need to drop 2020
+    years = [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] # need to drop 2020
     demographics = ["male", "female", "white", "black", "hispanic"]
 
     results = {}
@@ -132,22 +134,59 @@ def add_derived_params(params_str: str) -> Dict[str, float]:
     params['reg_part_acq_rate_hi'] =  params['reg_part_acq_rate_low'] * params['high_risk_mult']
     params['casual_part_acq_rate_hi'] = params['casual_part_acq_rate_low'] * params['high_risk_mult']
     params['csw_part_acq_rate_hi'] = params['csw_part_acq_rate_low'] * params['high_risk_mult_CSW']
-    params['risk_assort_white'] = 0.8 + params['risk_assortivity'] * 0.1
-    params['risk_assort_black'] = 0.74 + params['risk_assortivity'] * 0.04
-    params['risk_assort_hispanic'] = 0.5 + params['risk_assortivity'] * 0.14
-    params['risk_assort_other'] = params['risk_assort_white']
+    # params['risk_assort_white'] = 0.8 + params['risk_assortivity'] * 0.1
+    # params['risk_assort_black'] = 0.74 + params['risk_assortivity'] * 0.04
+    # params['risk_assort_hispanic'] = 0.5 + params['risk_assortivity'] * 0.14
+    # params['risk_assort_other'] = params['risk_assort_white']
     return params
 
-def resolve_template(params: Dict, template_file, instance_dir):
-    tree = etree.parse(template_file)
-    nodes_to_replace = tree.xpath("//*[starts-with(.,'@')]")
-    for node in nodes_to_replace:
-        node.text = str(params[node.text[1:]])
+# def resolve_template(params: Dict, template_file, instance_dir):
+#     tree = etree.parse(template_file)
+#     nodes_to_replace = tree.xpath("//*[starts-with(.,'@')]")
+#     for node in nodes_to_replace:
+#         node.text = str(params[node.text[1:]])
+
+#     basename = os.path.basename(template_file)
+#     fname = os.path.join(instance_dir, f'{basename[:-4]}_{params["ID"]}.xml')
+#     with open(fname, 'wb') as fout:
+#         fout.write(etree.tostring(tree, pretty_print=True))
+
+#     return fname
+
+
+
+
+def resolve_template(params: Dict[str, Any], template_file: str, instance_dir: str) -> str:
+    tree = ET.parse(template_file)
+    root = tree.getroot()
+
+    # lxml XPath equivalent of: "//*[starts-with(.,'@')]"
+    # Your code effectively assumes node.text is exactly "@KEY".
+    for elem in root.iter():
+        if elem.text is None:
+            continue
+        txt = elem.text.strip()
+        if not txt.startswith("@"):
+            continue
+
+        key = txt[1:]  # drop leading "@"
+        if key not in params:
+            raise KeyError(
+                f"Template placeholder '{txt}' refers to missing param '{key}'. "
+                f"Template file: {template_file}"
+            )
+
+        elem.text = str(params[key])
 
     basename = os.path.basename(template_file)
     fname = os.path.join(instance_dir, f'{basename[:-4]}_{params["ID"]}.xml')
-    with open(fname, 'wb') as fout:
-        fout.write(etree.tostring(tree, pretty_print=True))
+
+    # Write pretty-printed XML (minidom adds an XML declaration by default)
+    xml_bytes = ET.tostring(root, encoding="utf-8")
+    pretty = minidom.parseString(xml_bytes).toprettyxml(indent="  ", encoding="utf-8")
+
+    with open(fname, "wb") as fout:
+        fout.write(pretty)
 
     return fname
 
