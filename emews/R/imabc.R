@@ -50,28 +50,33 @@ b_fun <- function(params, all_parm_names, target_fun, other_inputs) {
   nrows <- nrow(params)
   # make a copy so that we can add / remove columns
   # without causing issues in imabc later
-  parms_to_run <- copy(params)
-  current.iter <- parms_to_run[, iter][1]
-  parms_to_run[, c("ID") := list(seq(instance, length.out=nrows))]
-  saveRDS(parms_to_run, file=paste0(turbine_output, "/parms_to_run_", current.iter, ".RDS"))
-  parms_to_run[, c("iter", "draw", "step", "scaled_dist", "sample_wt") := list(NULL, NULL, NULL, NULL, NULL)]
-  instance <<- instance + nrows
-  
-  # print(parms_to_run)
-  # json_lower_bounds <- toJSON(as.list(other_inputs$targets$current_lower_bounds), digits = NA, auto_unbox = T)
-  # json_upper_bounds <- toJSON(as.list(other_inputs$targets$current_upper_bounds), digits = NA, auto_unbox = T)
-  # cat(paste0("Out Start ", format(Sys.time(), "%FT%T%z"), "\n"))
-  # print(paste0("json: ", json_params))
-  # Push string representation of parms.to.run to queue
-  json_params <- toJSON(parms_to_run, auto_unbox = T, digits = NA, rownames = F)
-  OUT_put(paste0(json_params))
+  if (instance == 1) {
+    Ynew <- readRDS("TODO: path to your Ynew_1.RDS file from the previous lhs run here")
+    instance <<- instance + nrows
+  } else {
+    parms_to_run <- copy(params)
+    current.iter <- parms_to_run[, iter][1]
+    parms_to_run[, c("ID") := list(seq(instance, length.out=nrows))]
+    saveRDS(parms_to_run, file=paste0(turbine_output, "/parms_to_run_", current.iter, ".RDS"))
+    parms_to_run[, c("iter", "draw", "step", "scaled_dist", "sample_wt") := list(NULL, NULL, NULL, NULL, NULL)]
+    instance <<- instance + nrows
+    
+    # print(parms_to_run)
+    # json_lower_bounds <- toJSON(as.list(other_inputs$targets$current_lower_bounds), digits = NA, auto_unbox = T)
+    # json_upper_bounds <- toJSON(as.list(other_inputs$targets$current_upper_bounds), digits = NA, auto_unbox = T)
+    # cat(paste0("Out Start ", format(Sys.time(), "%FT%T%z"), "\n"))
+    # print(paste0("json: ", json_params))
+    # Push string representation of parms.to.run to queue
+    json_params <- toJSON(parms_to_run, auto_unbox = T, digits = NA, rownames = F)
+    OUT_put(paste0(json_params))
 
-  # ';' separated list of json maps
-  res <- IN_get()
-  print(res)
-  res_list <- lapply(unlist(strsplit(res, ";")), function(x) fromJSON(x))
-  Ynew <- do.call(rbind, res_list)
-  saveRDS(Ynew, file=paste0(turbine_output, "/Ynew_", current.iter, ".RDS"))
+    # ';' separated list of json maps
+    res <- IN_get()
+    print(res)
+    res_list <- lapply(unlist(strsplit(res, ";")), function(x) fromJSON(x))
+    Ynew <- do.call(rbind, res_list)
+    saveRDS(Ynew, file=paste0(turbine_output, "/Ynew_", current.iter, ".RDS"))
+  }
   return(as.data.frame(Ynew))
 }
 
