@@ -51,7 +51,7 @@ b_fun <- function(params, all_parm_names, target_fun, other_inputs) {
   # make a copy so that we can add / remove columns
   # without causing issues in imabc later
   if (instance == 1) {
-    Ynew <- readRDS("TODO: path to your Ynew_1.RDS file from the previous lhs run here")
+    Ynew <- readRDS("/data/escudero_lab/Lab/transm-tools/emews/experiments/MIAMI_12_30_2025_04/Ynew_1.RDS")
     instance <<- instance + nrows
   } else {
     parms_to_run <- copy(params)

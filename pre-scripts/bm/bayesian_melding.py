@@ -3,13 +3,12 @@
 """
 Generate a batch of CDM input XML files from a template + .bm parameter spec.
 
-Supports three samplers for numeric params:
+Samplers:
   - random : i.i.d. Monte Carlo (no SciPy needed)
   - lhc    : Latin Hypercube (SciPy preferred; falls back to manual centered LHS)
   - sobol  : Sobol (SciPy preferred; falls back to Halton if Sobol unavailable)
 
-Examples:
-  python3 bayesian_melding.py -r example -o OUT -n 20 -m 5 --sampler lhc --seed 42
+Now with multiprocessing for faster file creation (--workers).
 """
 
 import argparse
@@ -17,10 +16,10 @@ import csv
 import os
 import re
 import shutil
-from copy import deepcopy
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from math import sqrt
 from os import path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional
 
 import numpy as np
 from lxml import etree
@@ -28,25 +27,15 @@ from lxml import etree
 # ---------- Optional SciPy (lazy import) ----------
 
 def _lazy_scipy():
-    """
-    Import SciPy components **only** when LHC/Sobol or inverse-CDF mapping is needed.
-    Returns (qmc, norm, beta_dist, lognorm), or raises ImportError if SciPy is absent.
-    """
     from scipy.stats import qmc, norm, beta as beta_dist, lognorm
     return qmc, norm, beta_dist, lognorm
 
-# ---------- .bm parsing ----------
+# ---------- Safe expression eval ----------
 
 def _safe_eval_expr(expr: str, env: dict, debug: bool = False):
-    """
-    Evaluate Const/Equation safely. If it's not valid Python but starts with a number,
-    return the first numeric token. Otherwise re-raise.
-    """
     expr = str(expr).strip()
     if expr == "":
         return 0.0
-
-    # safe builtins & math
     SAFE_GLOBALS = {
         "__builtins__": {},
         "sqrt": sqrt,
@@ -54,13 +43,10 @@ def _safe_eval_expr(expr: str, env: dict, debug: bool = False):
         "min": min,
         "max": max,
         "pow": pow,
-        # add more math as needed:
-        # "exp": math.exp, "log": math.log, "tanh": math.tanh, ...
     }
     try:
         return eval(expr, SAFE_GLOBALS, env)
-    except Exception as e:
-        # tolerate "two numbers" in Const/Equation by using the first
+    except Exception:
         toks = expr.replace(",", " ").split()
         try:
             val = float(toks[0])
@@ -69,6 +55,8 @@ def _safe_eval_expr(expr: str, env: dict, debug: bool = False):
             return val
         except Exception:
             raise
+
+# ---------- .bm parsing ----------
 
 BmEntry = Tuple[str, str, str]  # (dtype, c1, c2)
 NUMERIC_DTYPES = {"Uniform", "Normal", "Beta", "LogNormal", "Integer"}
@@ -120,14 +108,9 @@ def parse_bm_file(bm_path: str, debug: bool = False) -> Tuple[Dict[str, BmEntry]
 
     return bm_data, var_order
 
-# ---------- Mapping U(0,1) -> target distributions (for LHS/Sobol) ----------
+# ---------- U(0,1) -> target distributions ----------
 
 def inverse_map(u, dtype: str, c1: str, c2: str):
-    """
-    Map U(0,1) samples to requested distribution using SciPy PPFs where needed.
-    (Uniform & Integer can be done without SciPy, but we keep the interface uniform.)
-    """
-    # Ensure ndarray
     u = np.asarray(u)
 
     if dtype == "Uniform":
@@ -139,7 +122,6 @@ def inverse_map(u, dtype: str, c1: str, c2: str):
         vals = np.floor(lo + u * (hi - lo + 1)).astype(int)
         return np.clip(vals, lo, hi)
 
-    # The rest need PPFs (SciPy)
     qmc, norm, beta_dist, lognorm = _lazy_scipy()
     if dtype == "Normal":
         mu, sigma = float(c1), float(c2)
@@ -153,7 +135,7 @@ def inverse_map(u, dtype: str, c1: str, c2: str):
     else:
         raise ValueError(f"inverse_map not defined for {dtype}")
 
-# ---------- Sampler strategies ----------
+# ---------- Samplers ----------
 
 class Sampler:
     def __init__(self, bm_data: Dict[str, BmEntry], var_order: List[str], seed=None):
@@ -167,9 +149,6 @@ class Sampler:
         raise NotImplementedError
 
 class RandomSampler(Sampler):
-    """
-    Pure NumPy RNGs; no SciPy required.
-    """
     def sample(self, n: int) -> List[Dict[str, float]]:
         rng = np.random.default_rng(self.seed)
         rows: List[Dict[str, float]] = []
@@ -192,40 +171,31 @@ class RandomSampler(Sampler):
                 elif dtype == "Integer":
                     lo, hi = int(float(c1)), int(float(c2))
                     row[var] = int(rng.integers(lo, hi + 1))
-            # Expressions last (can depend on numerics)
             for var in self.expr_vars:
                 _, expr, _ = self.bm_data[var]
-                env = dict(row); env.update({"sqrt": sqrt})
+                env = dict(row)
                 row[var] = _safe_eval_expr(expr, env)
             rows.append(row)
         return rows
 
 class LHCSampler(Sampler):
-    """
-    Latin Hypercube:
-      * Uses SciPy qmc.LatinHypercube when available.
-      * Falls back to manual centered LHS (version-agnostic).
-    """
     def sample(self, n: int) -> List[Dict[str, float]]:
         d = len(self.numeric_vars)
         U = None
         try:
             qmc, *_ = _lazy_scipy()
-            # Older SciPy has no centered= kwarg; just call without it
             engine = qmc.LatinHypercube(d=d, seed=self.seed)
-            U = engine.random(n)  # [0,1)
+            U = engine.random(n)
         except Exception:
             U = None
 
         if U is None:
-            # Manual centered LHS that works without SciPy
             rng = np.random.default_rng(self.seed)
-            centers = (np.arange(n) + 0.5) / n  # stratum centers
-            U = np.tile(centers, (d, 1)).T      # (n,d)
+            centers = (np.arange(n) + 0.5) / n
+            U = np.tile(centers, (d, 1)).T
             for j in range(d):
                 rng.shuffle(U[:, j])
 
-        # Map to target distributions
         rows: List[Dict[str, float]] = []
         for i in range(n):
             row: Dict[str, float] = {"ID": i}
@@ -234,32 +204,24 @@ class LHCSampler(Sampler):
                 row[var] = float(inverse_map(np.array([U[i, j]]), dtype, c1, c2)[0])
             for var in self.expr_vars:
                 _, expr, _ = self.bm_data[var]
-                env = dict(row); env.update({"sqrt": sqrt})
+                env = dict(row)
                 row[var] = _safe_eval_expr(expr, env)
             rows.append(row)
         return rows
 
 class SobolSampler(Sampler):
-    """
-    Sobol (SciPy) with Halton fallback if Sobol engine not available.
-    Note: Halton is not Sobol but still a low-discrepancy sequence.
-    """
     def sample(self, n: int) -> List[Dict[str, float]]:
         d = len(self.numeric_vars)
-
         U = None
         try:
             qmc, *_ = _lazy_scipy()
             try:
                 engine = qmc.Sobol(d=d, scramble=True, seed=self.seed)
-                # Use first n points from next power-of-two for best balance
                 U = engine.random_base2(int(np.ceil(np.log2(max(1, n)))))[:n, :]
             except Exception:
-                # Fall back to Halton if Sobol unavailable
                 engine = qmc.Halton(d=d, scramble=True, seed=self.seed)
                 U = engine.random(n)
         except Exception:
-            # No SciPy at all: very simple Halton fallback (few dims)
             U = _halton_fallback(n, d, seed=self.seed)
 
         rows: List[Dict[str, float]] = []
@@ -270,12 +232,12 @@ class SobolSampler(Sampler):
                 row[var] = float(inverse_map(np.array([U[i, j]]), dtype, c1, c2)[0])
             for var in self.expr_vars:
                 _, expr, _ = self.bm_data[var]
-                env = dict(row); env.update({"sqrt": sqrt})
+                env = dict(row)
                 row[var] = _safe_eval_expr(expr, env)
             rows.append(row)
         return rows
 
-# ---------- Minimal Halton fallback (when SciPy is absent) ----------
+# ---------- Minimal Halton fallback ----------
 
 def _primes():
     yield 2
@@ -292,7 +254,6 @@ def _primes():
         q += 2
 
 def _van_der_corput(n, base):
-    # radical inverse
     vdc, denom = 0.0, 1.0
     while n:
         n, remainder = divmod(n, base)
@@ -301,11 +262,8 @@ def _van_der_corput(n, base):
     return vdc
 
 def _halton_fallback(n, d, seed=None):
-    # Very simple, unscrambled Halton sequence (last resort)
-    # Use first d primes as bases
     it = _primes()
     bases = [next(it) for _ in range(d)]
-    # cheap "skip" via seed (if provided)
     skip = 0 if seed is None else int(seed) % 1000
     U = np.zeros((n, d), dtype=float)
     for j in range(d):
@@ -314,26 +272,49 @@ def _halton_fallback(n, d, seed=None):
             U[i, j] = _van_der_corput(i + 1 + skip, base)
     return U
 
-# ---------- Factory ----------
+# ---------- Parallel rendering helpers ----------
 
-def make_sampler(kind: str, bm_data: Dict[str, BmEntry], var_order: List[str], seed=None) -> Sampler:
-    kind = kind.lower()
-    if kind == "random":
-        return RandomSampler(bm_data, var_order, seed)
-    if kind in {"lhc", "lhs", "latin", "latin_hypercube"}:
-        return LHCSampler(bm_data, var_order, seed)
-    if kind in {"sobol", "qd", "lowdisc"}:
-        return SobolSampler(bm_data, var_order, seed)
-    raise ValueError(f"Unknown sampler '{kind}'")
+# Set per-process globals to avoid pickling large objects repeatedly
+_TEMPLATE_XML_BYTES = None
 
-# ---------- Core generation ----------
+def _worker_init(xml_bytes: bytes):
+    global _TEMPLATE_XML_BYTES
+    _TEMPLATE_XML_BYTES = xml_bytes
+
+def _render_and_write(task):
+    """
+    task = (i, run_name, num_files_per_dir, out_dir, sample_dict)
+    Writes one XML file; returns (i, out_path) or raises.
+    """
+    i, run_name, num_files_per_dir, out_dir, sample = task
+    batch_dir = path.join(out_dir, f"{run_name}_batch_{i // num_files_per_dir}")
+    # parse template from bytes (avoid disk reads per task)
+    parser = etree.XMLParser(remove_blank_text=False)
+    tree = etree.fromstring(_TEMPLATE_XML_BYTES, parser=parser)
+    doc = etree.ElementTree(tree)
+
+    # Replace @vars
+    for node in doc.xpath("//*[starts-with(.,'@')]"):
+        key = node.text[1:]
+        if key not in sample:
+            raise KeyError(f"Template references @{key} not found in BM vars.")
+        node.text = str(sample[key])
+
+    out_name = f"{run_name}_{i}.xml"
+    out_path = path.join(batch_dir, out_name)
+    with open(out_path, "wb") as f:
+        f.write(etree.tostring(doc, pretty_print=True))
+    return (i, out_path)
+
+# ---------- Core generation (parallel) ----------
 
 def generate_batches(run_path: str,
                      output: str,
                      num_batches: int,
                      num_files_per_dir: int,
                      copy_cepac: bool,
-                     sampler: Sampler):
+                     sampler: 'Sampler',
+                     workers: Optional[int]):
     xml_file_name = run_path + ".xml"
     if not path.isfile(xml_file_name):
         raise FileNotFoundError(f"Template XML not found: {xml_file_name}")
@@ -344,26 +325,39 @@ def generate_batches(run_path: str,
     # Draw all samples up front (preserves LHS/Sobol properties)
     samples = sampler.sample(total)
 
-    # Write XMLs grouped by batches
-    for i, random_vars in enumerate(samples):
-        batch_dir = path.join(output, f"{run_name}_batch_{i // num_files_per_dir}")
-        os.makedirs(batch_dir, exist_ok=True)
+    # Read template once
+    with open(xml_file_name, "rb") as f:
+        xml_bytes = f.read()
 
-        tree = etree.parse(xml_file_name)
-        replace_nodes = tree.xpath("//*[starts-with(.,'@')]")
-        for node in replace_nodes:
-            key = node.text[1:]
-            if key not in random_vars:
-                raise KeyError(f"Template references @{key} not found in BM vars.")
-            node.text = str(random_vars[key])
+    # Pre-create batch directories
+    for b in range(num_batches):
+        os.makedirs(path.join(output, f"{run_name}_batch_{b}"), exist_ok=True)
 
-        out_name = f"{run_name}{i}.xml"
-        with open(path.join(batch_dir, out_name), "wb") as f:
-            f.write(etree.tostring(tree, pretty_print=True))
+    # Pre-copy CEPAC treatment files (once per batch) if requested
+    if copy_cepac:
+        tmp_tree = etree.parse(xml_file_name)
+        cepac_files = tmp_tree.xpath("//cepacTreatmentFiles/treatmentFile/fileName/text()")
+        for b in range(num_batches):
+            batch_dir = path.join(output, f"{run_name}_batch_{b}")
+            for fname in cepac_files:
+                src = fname
+                dst = path.join(batch_dir, os.path.basename(fname))
+                if not path.exists(dst):
+                    shutil.copy(src, batch_dir)
 
-        if copy_cepac:
-            for cepac_file_name in tree.xpath("//cepacTreatmentFiles/treatmentFile/fileName/text()"):
-                shutil.copy(cepac_file_name, batch_dir)
+    # Build tasks
+    tasks = [(i, run_name, num_files_per_dir, output, samples[i]) for i in range(total)]
+
+    # Decide workers
+    if workers is None or workers <= 0:
+        workers = os.cpu_count() or 1
+
+    # Parallel render/write
+    with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init, initargs=(xml_bytes,)) as ex:
+        futures = [ex.submit(_render_and_write, t) for t in tasks]
+        for fut in as_completed(futures):
+            # propagate exceptions early
+            _ = fut.result()
 
     # Write CSV of all draws
     header = ["ID"] + sampler.var_order
@@ -375,6 +369,16 @@ def generate_batches(run_path: str,
             writer.writerow({k: row.get(k, "") for k in header})
 
 # ---------- CLI ----------
+
+def make_sampler(kind: str, bm_data: Dict[str, BmEntry], var_order: List[str], seed=None) -> 'Sampler':
+    kind = kind.lower()
+    if kind == "random":
+        return RandomSampler(bm_data, var_order, seed)
+    if kind in {"lhc", "lhs", "latin", "latin_hypercube"}:
+        return LHCSampler(bm_data, var_order, seed)
+    if kind in {"sobol", "qd", "lowdisc"}:
+        return SobolSampler(bm_data, var_order, seed)
+    raise ValueError(f"Unknown sampler '{kind}'")
 
 def main():
     p = argparse.ArgumentParser()
@@ -388,6 +392,7 @@ def main():
     p.add_argument("--sampler", choices=["random", "lhc", "sobol"], default="random",
                    help="Sampling strategy for numeric parameters")
     p.add_argument("--seed", type=int, default=None, help="Optional RNG seed for reproducibility")
+    p.add_argument("--workers", type=int, default=None, help="Number of worker processes (default: CPU count)")
     args = p.parse_args()
 
     os.makedirs(args.output, exist_ok=True)
@@ -403,6 +408,7 @@ def main():
         num_files_per_dir=int(args.numFilesPerDir),
         copy_cepac=args.copyCepac,
         sampler=sampler,
+        workers=args.workers,
     )
 
 if __name__ == "__main__":
