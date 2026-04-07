@@ -1,16 +1,3 @@
-# 1) Define both library locations
-user_lib <- "/home/seifis1/R/4.5.0"
-lab_lib  <- "/panfs/accrepfs.vampire/data/escudero_lab/R/4.5.0"
-
-# 2) Ensure your user lib exists (writable)
-dir.create(user_lib, recursive = TRUE, showWarnings = FALSE)
-
-# 3) Point R to BOTH locations (user first, lab second), while keeping any existing defaults too
-.libPaths(c(user_lib, lab_lib, .libPaths()))
-
-# 4) Verify
-.libPaths()
-
 library(data.table)
 .datatable.aware = TRUE
 assignInNamespace("cedta.pkgEvalsUserCode", c(data.table:::cedta.pkgEvalsUserCode,"imabc"), "data.table")
@@ -50,10 +37,10 @@ b_fun <- function(params, all_parm_names, target_fun, other_inputs) {
   nrows <- nrow(params)
   # make a copy so that we can add / remove columns
   # without causing issues in imabc later
-  if (instance == 1) {
-    Ynew <- readRDS("/data/escudero_lab/Lab/transm-tools/emews/experiments/MIAMI_12_30_2025_04/Ynew_1.RDS")
-    instance <<- instance + nrows
-  } else {
+  # if (instance == 1) {
+  #   Ynew <- readRDS("/data/escudero_lab/Lab/transm-tools/emews/experiments/MIAMI_12_30_2025_04/Ynew_1.RDS")
+  #   instance <<- instance + nrows
+  # } else {
     parms_to_run <- copy(params)
     current.iter <- parms_to_run[, iter][1]
     parms_to_run[, c("ID") := list(seq(instance, length.out=nrows))]
@@ -76,7 +63,7 @@ b_fun <- function(params, all_parm_names, target_fun, other_inputs) {
     res_list <- lapply(unlist(strsplit(res, ";")), function(x) fromJSON(x))
     Ynew <- do.call(rbind, res_list)
     saveRDS(Ynew, file=paste0(turbine_output, "/Ynew_", current.iter, ".RDS"))
-  }
+  # }
   return(as.data.frame(Ynew))
 }
 
